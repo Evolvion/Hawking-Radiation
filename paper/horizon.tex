@@ -1,0 +1,142 @@
+\section{What the spectrum leaves undetermined}\label{sec:horizon}
+
+The two rigidity results control every compact interval of $r>1$
+and of $(r-1)/t>0$. The spectrum even fixes the limiting mass at
+$r=B/t$ for every fixed $B>0$. At the horizon and at spatial
+infinity there is an exact description of the remaining freedom.
+Write $A_*=e^{-\overline G_{\lambda_*}}$ for the limiting core lapse.
+
+\begin{proposition}\label{prop:freedom}
+Among sequences attaining the
+sharp first correction for the total power, the set of possible
+limits of the horizon lapse and density $(A_h,E_h)$ is
+\[
+ \big\{(a,1/2):0<a\le A_*\big\}
+ \ \cup\ \big\{(0,e):0\le e\le1/2\big\}.
+\]
+Independently, the possible limits of $2M_{\rm ADM}/r_h$ fill
+$[\mu,+\infty]$, including divergence to infinity.
+\end{proposition}
+
+\begin{proof}
+Necessity follows from monotonicity of $A$ and $m$,
+$\tau=A_h(1-2E_h)$ and exterior rigidity. We construct all the
+pairs with a second layer of matter much thinner than the throat
+scale.
+
+\paragraph*{The inner layer.}
+Let $\epsilon\downarrow0$, $\eta=\epsilon^3$, and choose any
+$\gamma\in[\epsilon,1]$. For the moment normalize the lapse to one
+just outside $r_s=1+\eta$. Choose it smooth and nondecreasing from
+$\gamma$ to one on $[1,r_s]$, constant near both ends. Set $S=E$
+and start with $f(1)=0$, $Q(1)=1-\epsilon/\gamma$, $Q=-2P$.
+The regular equations for $F=A^2 f$ and $Z=A(1-Q)$ are
+\[
+ \dot F=AZ-F,\qquad
+ \dot Z=2(A-Z)+5F\dot A/A^2,\qquad Z(1)=\epsilon .
+\]
+They give $F\ge0$, $Z\ge\epsilon$ and
+$F(r)\le\eta A(r)\sup Z$. Therefore
+\[
+ \begin{gathered}
+ \sup Z\le\epsilon+2\eta+5\eta\log(1/\gamma)\sup Z,
+ \\ Z=\epsilon+O(\eta),\quad f=O(\eta).
+ \end{gathered}
+\]
+The bounds are uniform even at $\gamma=\epsilon$.
+The equation $\dot Q=-2Q+(1-5f-Q)\dot A/A$ preserves $Q\ge0$,
+so $E=Q/2+f\dot A/A$ gives the dominant energy condition.
+We have $f>0$ for $r>1$ and
+$\dot{(F/r^2)}=(AZ-3F)/r^2>0$ throughout the layer.
+
+\paragraph*{Matching a virtual charged core.}
+Continue with constant lapse and $S=E$. This gives
+$r^2 f=r^2-Lr+B$ with $L=r_s(1-f_s+Q_s)$ and $B=r_s^2Q_s$.
+At the join $f_s=O(\epsilon\eta)$ and
+$2r_s-L=r_s(1+f_s-Q_s)=\epsilon+O(\eta)$.
+Thus the two roots $r_\pm$ are real,
+\[
+ r_+-r_-=\epsilon+O(\eta),\qquad 0<r_s-r_+=O(\eta).
+\]
+Use the smooth optimizing family of Sec.~\ref{sec:cold-realization}
+in units of its own horizon $r_+$ with
+$\delta=(r_+-r_-)/r_+=\epsilon+O(\eta)$. Its field outside $r_s$
+agrees at the join after multiplying our inner lapse by its core
+lapse $A_c\to A_*$. The metric is smooth and asymptotically
+normalized. The actual horizon is at one and
+\[
+ \tau=A_c\epsilon,\qquad A_h=\gamma A_c,\qquad
+ E_h=(1-\epsilon/\gamma)/2 .
+\]
+
+\paragraph*{Transmission through the added layer.}
+At the same physical frequency $w$ the actual and virtual problems
+have a common outgoing row at $r_s$. Their horizon transfers in
+Eq.~\eqref{eq:transfer} have singular values between
+$(r_{\rm hor}/r_s)^2$ and one, for $r_{\rm hor}=1$ and $r_+$,
+respectively. The inverse normalized transmission is the squared
+row norm after transfer plus $2w^2r_{\rm hor}^2$, by
+Eq.~\eqref{eq:wall} in physical units. Consequently the two
+$\Gamma_0/(4w^2 r_{\rm hor}^2)$ differ by a relative $O(\eta)$,
+uniformly in $w$.
+
+For the virtual family the arguments of Eq.~\eqref{eq:scat-point}
+are $wr_+$ and $k'=k\epsilon r_+/\delta=k(1+O(\eta/\epsilon))$.
+The function $(k/2)\coth(k/2)-1$ has bounded derivative, so this
+change costs $O(\eta)$ in the averaged linear term. The relative
+transfer error is of the same order, and the Planck tail is harmless
+by unitarity. Hence the sharp first correction is unchanged.
+For the higher modes, the increasing inner $Ag/r^2$ required in
+Sec.~\ref{sec:angle} holds on the added layer as proved above
+and continues through the charged core. The uniform lower bound
+away from the horizon and the outer tail are unchanged. Thus even
+the first estimate in Eq.~\eqref{eq:attainment-angular} suffices to give
+$o(t)$ for their contribution.
+
+Finally choose constant $\gamma=a/A_*$ for $a>0$. For $a=0$
+take $\gamma=\epsilon/(1-2e)$ if $e<1/2$ and
+$\gamma=\sqrt\epsilon$ if $e=1/2$. This gives every listed pair.
+The exterior is vacuum past a common radius and
+$2M_{\rm ADM}\to\mu$ for all these examples.
+
+\paragraph*{Matter escaping to infinity.}
+Fix one such black hole at positive temperature. At a large radius
+$R_s$ add any finite mass $b>0$ using
+\[
+ m_{\rm new}(r)=m(r)+b\,\chi(r/R_s),
+\]
+where $\chi$ is smooth, nondecreasing, zero through one and one
+from two onwards. In the new layer take $P=0$. The equations give
+$E=m_{\rm new}'\ge0$, $S=E(1-f)/(4f)$ and $\dot A/A=E/f$.
+For large $R_s$ the dominant energy condition holds and the
+horizon is unchanged. Normalization at infinity multiplies the old
+interior lapse and temperature by a common $\alpha=1+O(b/R_s)$.
+
+For fixed $k>0$ each transmission tends to its old value as
+$R_s\to\infty$. Inside $R_s$ the radial equation at the same $k$
+is unchanged, since both frequency and speed scale by $\alpha$.
+From $R_s$ out, the integral of $|V_\ell|$ in tortoise distance
+is $O((1+\ell^2)/R_s)$ for both metrics, so the change in normalized
+free energy $|Y|^2+|Y'|^2/w^2$ vanishes for each fixed $\ell$.
+For a unit horizon wave its value at infinity is $4/\Gamma_\ell-2$
+by flux conservation.
+
+The convergence passes to total power. In fact for $\ell\ge1$
+the tail beyond a sufficiently large fixed $R_b$ still has
+decreasing $V_\ell$, uniformly for large $R_s$. Directly,
+$|1-A|+|1-g|+|\dot A|+|\dot g|+|\ddot g|=O(1/R_b+b/R_s)$
+there, so the centrifugal term controls the derivative. The
+fixed-interval argument of Sec.~\ref{sec:angle} on
+$[R_b,2R_b]$ is unchanged, with the same inner turning-point
+argument. For $w\le c\sqrt{\ell(\ell+1)}$ it gives a summable
+geometric upper bound on $(2\ell+1)D_\ell(w)$. For the other modes
+use unitarity as in that section. For the spherical mode alone,
+$p(k)/(4\alpha^2 t^2 k^2)$ is integrable at fixed $t>0$.
+Dominated convergence now applies.
+
+On the cold sequence choose any desired added masses $b_n$, possibly
+diverging. At each step send the layer far enough out that the
+change in normalized total power is at most $t_n^2$ and
+$1-\alpha_n\le t_n^2$. The limiting horizon pair and the slope are
+unchanged. This proves the claimed independence.
+\end{proof}

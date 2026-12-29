@@ -1,0 +1,150 @@
+\subsection{The outer layer}\label{sec:outer-layer}
+
+Let $\Delta=\mathcal P_0-\mathcal P_{0,\mathrm{RN}}$.
+For the piecewise arc of Sec.~\ref{sec:cold-realization},
+the slope difference $\Delta/\tau$ changes sign between
+$0.04909598$ and $0.04909599$ in direct wave integrations.
+The larger logarithmic and finite coefficients in
+Table~\ref{tab:coefficients} work against the initial advantage
+of the arc. A different family still wins at $\tau=0.05$.
+To describe it let
+\[
+ \chi(x)=
+ \begin{cases}
+  1,&x\le-1,\\
+  [1+\exp(2x/(1-x^2))]^{-1},&|x|<1,\\
+  0,&x\ge1 .
+ \end{cases}
+\]
+In Fig.~\ref{fig:response}(a) take $S=E$ and
+$B=(1-\delta)[1-\alpha+\alpha\chi((r-s)/\delta)]$.
+Adjust the core parameter $\delta$ for $\tau=A(1)\delta$ as in
+Appendix~\ref{sec:ode-check}. For $\alpha=1$ and $s=6$ at
+$\tau=0.05$ the power slope is $3.722697$, compared with
+$3.727227$ for Reissner--Nordstr\"om. At $\tau=0.056$ releasing
+only $24\%$ at $s=6.4$ gives $3.805648$ against $3.805735$.
+
+In the infinitesimal test a unit fractional decrease of $B$
+at $s$ multiplies $K_c$ by
+\[
+ \frac{q}{4s^2-5(1+q)s+6q}.
+\]
+This follows from Eq.~\eqref{eq:response-fields} and is positive
+for the radii in Fig.~\ref{fig:response}(b). In a scan over
+$4\le s\le10$ the smallest sampled $K_c$ changes sign between
+$\tau=0.056789$ and $0.056790$, at $s=6.391$ to the grid
+resolution. Averaging the fractional release over the smooth
+transition at $6.4$ instead gives a sign change between $0.056788$
+and $0.056789$. These are numerical diagnostics. Sampling cannot
+establish positivity over an annulus or exclude other directions.
+
+\paragraph*{A verified crossing for a fixed smooth lapse.}
+For a comparison with an error bound prescribe the lapse itself,
+\begin{equation}\label{eq:lapse-layer}
+ A=\exp[-L\chi((r-s)/h)],\qquad S=E .
+\end{equation}
+These profiles need not have the same $B$ as in panel (a).
+Put $a_0=e^{-L}$, $q_0=1-\tau/a_0$, $H=rf$ and $u=A'/A$.
+For $1\le r\le s-h$ use $B=q_0$ and
+$H=(r-1)(1-q_0/r)$. Over $[s-h,s+h]$ integrate
+\begin{equation}\label{eq:finite-layer}
+ H'=1-B/r^2-2Hu,\qquad B'=(r^2-5rH-B)u .
+\end{equation}
+Beyond $R=s+h$ the solution is
+$f=1-\mu/r+\nu/r^2$ with $\nu=B(R)$ and $\mu=R+\nu/R-H(R)$.
+
+At $s=6.4$, $h=0.05$, for $0.056\le\tau\le0.0568$ and
+$0\le L\le0.002$ one has $0.94<q_0<0.95$. While $0.7<B<0.95$,
+integrating $(A^2H)'=A^2(1-B/r^2)$ gives $4.5<H<4.7$ across
+the layer. Hence $-113<r^2-5rH-B<0$, and $q_0-113L\le B\le q_0$,
+closing the estimates. The tail has $H'>0$. The solution is
+smooth with the required temperature and energy inequalities,
+since $P=-B/(2r^2)\le0$ and $E=S=-P+Hu$.
+
+The interval calculations in the Supplemental Material give
+\begin{equation}\label{eq:outer-comparisons}
+ \begin{array}{ccc}
+  \tau & L & 10^9\Delta\\ \hline
+  0.05600 & 0.0020 & (-4882,-4874)\\
+  0.05675 & 0.0001 & (-16,-8)\\
+  0.05680 & 0.0001 & (14,22)
+ \end{array}
+\end{equation}
+where the last column gives enclosing intervals.
+At fixed $L$ the metric depends continuously on $\tau$ by
+Eq.~\eqref{eq:finite-layer}. The same wave continuity argument as
+above applies, using the exact charged core and tail and the flux
+bound $D\le1/(4w^2)$ for the thermal integral. The last two rows
+therefore prove a crossing between $0.05675$ and $0.05680$ for
+this smooth family. Neither uniqueness of this zero nor a change
+of global minimizer follows.
+
+\subsection{Layers close to the horizon}\label{sec:counterexample}
+
+Near the horizon the same lapse change can \emph{increase}
+$B$ and the response can change sign [Fig.~\ref{fig:response}(c)].
+
+\begin{theorem}[Upper endpoint for $\ell=0$]\label{thm:hot}
+The smooth exterior of Eq.~\eqref{eq:lapse-layer} at $\tau=9/10$ with
+\[
+ s=1.0001,\qquad h=0.00005,\qquad L=0.1
+\]
+satisfies $-1262<10^9\Delta<-1258$ for the spherical mode.
+There exists $\tau_0<1$ such that for every $\tau_0<\tau<1$
+there are smooth exteriors of arbitrarily small positive size
+with $\Delta<0$. At $\tau=1$ the only exterior is Schwarzschild.
+\end{theorem}
+
+\begin{proof}
+For the stated smooth layer $0.005<q_0<0.006$. While
+$0<B<0.11$, Eq.~\eqref{eq:finite-layer} gives
+$4\cdot10^{-5}<H<1.5\cdot10^{-4}$ across the layer. Indeed
+$H\ge a_0^2H(s-h)$ and $H'\le1$. Thus $B'\ge0$ and
+$B\le q_0+R^2 L<0.11$. As before the tail has $H'>0$ and the
+energy inequalities hold. The interval calculation gives
+\begin{align*}
+ 1.792953093&<\mathcal P_{0,\mathrm{RN}}<1.792953098,\\
+ 1.792951833&<\mathcal P_0<1.792951838 .
+\end{align*}
+We enclose the difference before rounding the two powers. Dividing
+the saving by $\mathcal P_{0,\mathrm{RN}}$ gives about $0.70$ parts
+per million. The calculation uses the smooth layer itself.
+Appendix~\ref{sec:ode-check} also reports independent wave integrations.
+
+For the interval assertion evaluate the \emph{limiting} response
+at $\tau=1$, $s=1+\eta$, $\eta=10^{-4}$. Equation~\eqref{eq:speed-response}
+gives the optical variation
+\begin{equation}\label{eq:endpoint-tangent}
+ v_c=-h_c/F_1^2=
+ \begin{cases}
+  1,&r<s,\\
+  \eta\left[\dfrac{1+4\eta}{(r-1)^2}
+                  -\dfrac{2}{r-1}\right],&r\ge s .
+ \end{cases}
+\end{equation}
+The endpoint calculation in the Supplemental Material gives
+\begin{equation}\label{eq:endpoint-sign}
+ -27626<10^9 K_c(1,1.0001)<-27610 .
+\end{equation}
+Both calculations propagate the two waves to a common radius
+and interpolate their matching product in thermal frequency.
+At the endpoint the linearized equations with source $wv_cJ$
+give Eq.~\eqref{eq:response-kernel}. The Supplemental Material
+bounds the errors in the end series, transfers, interpolation,
+thermal integral and omitted tails.
+
+By continuity $K_c(\tau,1.0001)<0$ sufficiently near one from
+below. Apply Proposition~\ref{prop:response} on a fixed annulus
+about this radius. The allowed size can shrink with $1-\tau$.
+
+Finally, if $\tau=1$, Eq.~\eqref{eq:einstein} and monotonicity give
+$A\equiv1$, $P(1)=0$ and $E=-P$. Hence
+$(P/r^2)'=2(S-P)/r^3\ge0$. Since $P\le0$, it must vanish,
+so $E=S=0$ and $f=1-1/r$.
+\end{proof}
+
+Thus no threshold strictly below one makes Reissner--Nordstr\"om
+a spherical minimizer at every higher temperature. The proof
+does not locate the lower edge of the interval near one. In
+particular, the example at $0.9$ and the limiting sign at one
+are separate results.

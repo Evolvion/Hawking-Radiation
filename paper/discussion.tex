@@ -1,0 +1,105 @@
+\section{Discussion}\label{sec:discussion}
+
+Exterior matter lowers the first correction to the Hawking
+power at fixed area and temperature. Relative to
+Reissner--Nordstr\"om, the exterior reduces the linear
+coefficient by $0.079950$ and the throat adds back $0.019827$.
+The net decrease of $2.004\%$ in the coefficient produces a
+fractional saving in luminosity that vanishes in the cold limit.
+At $\tau=10^{-3}$ direct integration gives
+$\mathcal P_0=1.00302388$ for Reissner--Nordstr\"om and
+$1.00296565$ for the layer before smoothing, a saving of 58
+parts per million (Appendix~\ref{sec:ode-check}).
+
+For Reissner--Nordstr\"om a temperature shift absorbs the first
+correction to the normalized spectrum. Along a minimizing
+sequence, the two energy quartiles shift by different fractions.
+Their ratio detects the change of shape without an absolute
+frequency calibration. The horizon data and total mass can still
+vary (Sec.~\ref{sec:horizon}).
+
+Two spectral integrals determine all the logarithmic losses.
+By Eq.~\eqref{eq:log-trace}, $\mathcal J_0$ measures
+$\int_1^\infty g\,dr/r^2$ and $\mathcal J_1-\mathcal J_0$
+measures $\int_1^\infty A\,dr/r^2$. Along minimizing sequences,
+spherical transmission decreases to first order in each fixed
+thermal band. The increase in Proposition~\ref{prop:trace} occurs in a band
+fixed in horizon units, deep in the Planck tail.
+
+\paragraph*{How far apart are the infima?}
+The two infima agree through quadratic order and differ at
+every positive temperature. Corollary~\ref{cor:gap} gives a lower
+bound that decays exponentially in $1/\sqrt{\tau}$, since
+$z\sim\sqrt{2M_1(\tau)}$. The dipole term of
+Sec.~\ref{sec:dipole-families} suggests an actual gap of
+$0.02113\,\tau^4$ to leading order. This is a conjecture.
+Proposition~\ref{prop:order} controls the spherical excess of the
+comparison family only to $o(\tau^2)$. To resolve a fourth-order
+gap one could estimate the higher modes along sequences within
+$o(\tau^4)$ of each infimum. This requires control of dipole
+growth across $t\ll r-1\ll1$ and of the remaining angular sum.
+
+\paragraph*{Comparing two exteriors.}
+The cold layer loses its advantage before a weaker, more
+distant layer does. A layer close to the horizon can still
+lower the spherical power at $\tau=0.9$. Each exterior's dipole
+power then exceeds the saving in Theorem~\ref{thm:hot} by a factor
+greater than $3\times10^4$. Only the difference of the dipole
+powers enters the comparison. An increase of $4.21\times10^{-7}$
+per magnetic substate in the units of Eq.~\eqref{eq:units}
+would reverse the sign through $\ell=1$. The total change
+remains open and also depends on the higher modes.
+
+\paragraph*{Scale of quantum corrections.}
+Restore $\ell_{\rm P}$ and put $S_0\simeq\pi r_h^2/\ell_{\rm P}^2$,
+$E_b\simeq\pi/(r_h S_0)$. For energy above extremality
+$E_i\simeq 2\pi^2T_H^2/E_b\gg E_b$, Eq.~(2.34) of
+Ref.~\cite{Emparan} gives a fractional correction to
+zero-frequency absorption of order
+$\sqrt{E_b/(2E_i)}/(2\pi)\simeq E_b/(4\pi^2 T_H)$.
+Equating it to the leading saving $(3-\sigma_*)\tau$ gives
+\[
+ t\sim\frac{\ell_{\rm P}/r_h}
+ {\sqrt{16\pi^3(3-\sigma_*)}}\simeq0.18\,\ell_{\rm P}/r_h .
+\]
+This is well below $0.05/(4\pi)$ for a macroscopic hole.
+The quantum correction to the power difference requires the
+spectra of both geometries at $\omega\sim T_H$~\cite{Brown,Biggs,Heun}.
+
+The matter model can vary. Dynamical stability and realization
+of the layer by a specified material remain open. Other fields,
+direct scalar coupling to matter and backreaction require
+separate calculations.
+
+\paragraph*{Formal verification.}
+Lean~4 takes the radial equations, energy and boundary
+conditions and stationary emission law as inputs. It proves
+Theorems~\ref{thm:main}--\ref{thm:hot}, the rounded coefficients,
+Eq.~\eqref{eq:all-temperatures}, the $\ell=0$ case of
+Proposition~\ref{prop:trace} and Proposition~\ref{prop:response}.
+The partial-wave extension to $\ell\ge1$, Corollary~\ref{cor:gap}
+and the dipole coefficient in Sec.~\ref{sec:dipole-families}
+are analytic results outside this formalization.
+
+For Eq.~\eqref{eq:outer-comparisons}, the crossing and
+Theorem~\ref{thm:hot}, Lean proves all five finite-band bounds.
+It checks polynomial residuals on intervals of radius and
+frequency and propagates the errors through the thermal integral.
+The interval programs in the Supplemental Material independently
+check the bounds and give the tighter enclosure in
+Eq.~\eqref{eq:endpoint-sign}.
+
+The audit covered 31\,585 declarations in 993 modules, including
+6016 named theorems and lemmas. The Lean kernel replayed all
+993 modules independently. The only axioms used are propositional extensionality,
+classical choice and the quotient axiom. The Lean installation
+and compiled dependencies are trusted.
+
+\section*{Data availability}
+The source files, Lean proofs, numerical code and data
+are at \href{https://github.com/Evolvion/Hawking-Radiation}{\mbox{github.com/Evolvion/Hawking-Radiation}}.
+The \href{https://evolvion.github.io/Hawking-Radiation/}{\mbox{interactive guide}}
+links the article and supplement to the proofs and data.
+The Git tree for \texttt{lean/} is \texttt{fe53f580b03a}.
+The tree for \texttt{checks/}, including the numerical data, is
+\texttt{3305e8de3bdd}.

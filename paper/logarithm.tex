@@ -1,0 +1,124 @@
+\subsection{A comparison that retains the constant shift}
+
+Use a dimensionless inward distance $s$, starting at $s_a=t\Pi$.
+Follow the harmonic coordinate down to $s=1$, then use the usual
+optical coordinate,
+\begin{equation}\label{eq:mixed-coordinate}
+ s=t\left(\Pi+\int_r^\rho\frac{du}{u^2g}\right)
+ \quad(s\le1),\qquad \frac{ds}{dr}=-\frac t g\quad(s>1).
+\end{equation}
+Set $x(s)=r(s)-1$, $s_d=s(d)$.
+The switch avoids any need to bound the total harmonic phase error
+arbitrarily close to the horizon. Since $s\le t\Pi+s_\rho(r)$,
+the one-switch bound of Sec.~\ref{sec:throat} gives
+\begin{equation}\label{eq:mass-of-x}
+ \int_{s_a}^\infty \min(1,s^2)(-dx)=O(t),\qquad x(1)=O(t).
+\end{equation}
+
+\begin{lemma}\label{lem:shift}
+For some fixed $K$ and numbers $b_n\to b_*$ we have, almost everywhere,
+\begin{equation}\label{eq:shift}
+ \begin{gathered}
+ -x'(s)\ge h_*(s),\qquad W(z)=\frac{\beta^2 e^{\beta z}}{(e^{\beta z}-1)^2},\\
+ h_*(s):=\frac{t\,W((1+Kt)s-t b_n)}{\alpha(1+Kt)}
+ \,\mathbb I_{s\ge s_d}.
+ \end{gathered}
+\end{equation}
+The right side is defined to be zero below $s_d$ and is bounded by
+$K't/s^2$. Here $\beta=4\pi$.
+\end{lemma}
+
+\begin{proof}
+With the notation of Eq.~\eqref{eq:shift-system}, put
+\[
+ q(D_c)=\frac2\tau\operatorname{arsinh}\frac{\tau}{2\sqrt{D_c}} .
+\]
+Then $D_c=t^2 W(t q)$, and with $p=s/t$, $dq/dp=J_c/L_c$
+before the coordinate switch and $J_c/(r^2L_c)$ after it.
+Recall that $J_c\le r^6L_c$.
+Thus $dq/dp\le1+Kt$ on $1<r\le1+t$. On $[1+t,d]$ we need to
+bound the accumulated error above this rate.
+
+On each component $(l,u)$ of $J_c>L_c$ in that interval,
+$D_c$ increases. We have
+\[
+ (J_c^2-L_c^2)'\le8rJ_c f A',\qquad
+ (J_c^2-L_c^2)(l)\le Kt L_c(l)^2 ,
+\]
+where the initial excess vanishes unless $l=1+t$.
+Since $A$ is bounded below there, $f\le K D_c$, and thus
+\[
+ (J_c/L_c-1-Kt)_+
+ \le\frac{K'}{L_c(r)^2}\int_l^r D_c(v)L_c(v)\,dA(v).
+\]
+Also $|dp|\le d^2\,dD_c/(D_c J_c)$ on the component.
+Interchanging integrals and using
+\[
+ \int_z^\infty\frac{dD}{D(\tau^2+4D)^{3/2}}
+ \le\frac1{2z\sqrt{\tau^2+4z}}
+\]
+bounds the integrated positive excess by $K''[A(u)-A(l)]$.
+Summing costs $O(A(d)-A(1+t))=o(1)$.
+
+By fixed-radius convergence,
+$q(D_c(d))-p(d)\to-b_*$. We have proved throughout $1<r\le d$
+that $t q\le(1+Kt)s-tb_n$ with $b_n\to b_*$. The argument of
+$W$ on the right is bounded below by a positive multiple of $s$,
+since $p(d)\to b_*+1/[A_*(d-1)]>0$.
+Finally $-x'=D_c/(t A)$ up to $s=1$ and $D_c/(tr^2 A)$
+thereafter, when $r=1+O(t)$. Use $A\le\alpha$ and the decrease of
+$W$ to obtain Eq.~\eqref{eq:shift}.
+\end{proof}
+\subsection{The wall density and the wave incident on it}
+
+Let $N_s$ denote the comparison wall density for
+$g_s(r)=1-\mu_a/r$ on $r\ge\rho$. The shift $\Pi$ in
+Eq.~\eqref{eq:mixed-coordinate} was chosen from the limiting exterior.
+We need the following two facts.
+
+First, the heat comparison and the outer part of
+Sec.~\ref{sec:harmonic} give
+\begin{multline}\label{eq:wall-log}
+ \langle N_a\rangle\ge\langle N_s\rangle=1+t C\mu_a\\
+ {}+2\langle k^2\rangle\frac{11}6\mu_*^2\,t^2\log(1/t)
+ +o(t^2\log(1/t)).
+\end{multline}
+Indeed, at the comparison wall set
+$z=(\int_\rho^\infty dr/(r^2g_s))^{-1}$. With the notation of
+Eqs.~\eqref{eq:harmonic}--\eqref{eq:impedance},
+$F=Y_+(z)-zY_+'(z)$ and
+$N_s=\Re Z_+(z)/|1-iwz Z_+(z)|^2$.
+The same proof as Lemma~\ref{lem:sine}, starting at the bounded
+$z$ in place of one, gives the sine transform of $H_+$ alone.
+The tail above fixed small $w=tk$ contributes exponentially little,
+since $N_s$ is bounded by the disk estimate with $g_s\ge h_0$.
+
+Second, put $J_t=[K_0\sqrt t,6\log(1/t)]$ for a sufficiently
+large fixed $K_0$. Uniformly there,
+\begin{equation}\label{eq:row-log}
+ \begin{gathered}
+ |N_a-1|\le Kt(k+k^{-2})\le\tfrac12,\\
+ m:=M/\rho^2=kt(\Pi+o(1))+O(k^2t^2),\\ \Im m=O(k^2t^2).
+ \end{gathered}
+\end{equation}
+In the middle estimate the $o(1)$ is real.
+For the first bound repeat the proof of Eq.~\eqref{eq:negative}
+with the two-sided estimate
+$|\mathcal E_s(B)-1|\le Kt/B$ at $B=\min(1,1/k)$.
+It follows directly from Eq.~\eqref{eq:energy} using the bound
+$1-\Phi^2\le K\min(1,u^2)$ in that formula.
+
+For the other estimates, the decrease of $(1-A^2 f)/R^2$ and
+$m_T(1)=O(t)$ give $g\ge h_0$ from $a$ through $B_0=c/\sqrt t$
+for small fixed $c>0$. Choose $K_0$ so $h_0/k\le B_0$ on $J_t$.
+Use Eq.~\eqref{eq:disk} at $R=h_0/k$ with
+$\Phi_a=1+O(k^2R^2)$ along the interval. This gives
+\[
+ m=kt\int_\rho^{h_0/(kt)}\frac{dr}{r^2g(r)}+O(k^2t^2).
+\]
+The integral tends uniformly to $\Pi$ by local convergence and
+the common speed floor. Moreover Eq.~\eqref{eq:negligible} with $B=B_0$
+gives $\langle(N_a-D)_+\rangle=O(t^2)$, including both ends of
+the frequency range.
+\input{shared-wave}
+\input{order-end}

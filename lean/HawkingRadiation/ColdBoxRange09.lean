@@ -1,0 +1,168 @@
+import HawkingRadiation.ColdBoxAssembly
+
+/-! # Verified numerical tests for one wall bracket
+The slabs are (right radius, lower speed, variation upper bound).
+The bins are (upper frequency, number of slabs to reach the cut).
+Numerical units are millionths.
+-/
+namespace HawkingRadiation.Uniform.ColdBox
+open ColdWall
+open ColdWall.Checker (Slab Bin)
+
+set_option maxHeartbeats 10000000
+set_option maxRecDepth 22000
+
+private def steps19 : List Slab :=
+  [(45000,350000,17821300),(52000,390000,14930059),(61000,450000,12426117),
+  (71000,510000,10582430),(85000,560000,8892453),(100000,600000,7705687),
+  (125000,620000,6416686),(150000,660000,5632018),(190000,660000,4789209),
+  (240000,660000,4078133),(300000,650000,3506048),(400000,610000,2907297),
+  (500000,580000,2485045),(570000,570000,2267307),(630000,560000,2116178),
+  (680000,540000,2006408),(750000,510000,1869907),(850000,460000,1699788),
+  (1000000,390000,1486169),(1200000,310000,1260418)]
+
+private def bins19 : List Bin :=
+  [(489222,21),(771479,20),(1216584,19),(1768724,16),(2345823,14),
+  (2930110,13),(3504205,12),(4028324,12),(4562703,11),(5053323,10),
+  (5565055,10),(6021863,10),(6501559,9),(6960902,9),(7397086,8),
+  (7833609,8),(8231500,8),(8602323,7),(9001653,7),(9395185,7),
+  (9759476,7),(10115855,6),(10485247,6),(10845831,6),(11176638,6),
+  (11527917,5),(11912641,5),(12322312,5),(12733548,5),(13184786,4),
+  (13711585,4),(14293309,4),(14956821,3),(15866346,3),(16987323,3),
+  (18656728,2),(21131645,2),(25799836,1),(26000000,1)]
+
+private lemma disk19 : Checker.check 31000 35000 27564330 4080817 333333 643080
+    ((39000,350000,21317028)::steps19) bins19 = true := by decide +kernel
+private lemma var19 : verified ((39000,350000,21317028)::steps19) = true := by decide +kernel
+
+private lemma floor19_1 : above (tests 31000 35000 1200000 0) 45000 52000 610000 :=
+  (raise (by decide) (exclude (s := 96) (m := 10) (n := 49)
+      (ts := [14242858636762,13708504207761,12772267600205,12359111066700,11621357462636,10980588017818,10417562205417,9688408457424,9264246600734,8702026789393])
+      (by decide) (by decide +kernel)))
+
+private lemma floor19_2 : above (tests 31000 35000 1200000 0) 52000 61000 550000 :=
+  (raise (by decide) (exclude (s := 96) (m := 10) (n := 55)
+      (ts := [14302639286561,13767905592417,12830081079544,12415844360523,11675595404252,11032102584328,10466303461575,9733123330930,9306448011550,8740773670694])
+      (by decide) (by decide +kernel)))
+
+private lemma floor19_3 : above (tests 31000 35000 1200000 0) 61000 71000 490000 :=
+  (raise (by decide) (exclude (s := 96) (m := 10) (n := 46)
+      (ts := [14318063350356,13783287426266,12845149669239,12430672342222,11689836883553,11045679452352,10479190512320,9744997895462,9317687764481,8751140137921])
+      (by decide) (by decide +kernel)))
+
+private lemma floor19_4 : above (tests 31000 35000 1200000 0) 71000 85000 440000 :=
+  (raise (by decide) (exclude (s := 96) (m := 12) (n := 72)
+      (ts := [14356155548991,13820558992055,12880300146099,12464635457902,11721355410070,11074802624256,10506061681069,9768839036238,9339749067252,8770866571398])
+      (by decide) (by decide +kernel)))
+
+private lemma floor19_5 : above (tests 31000 35000 1200000 0) 85000 100000 400000 :=
+  (raise (by decide) (exclude (s := 96) (m := 10) (n := 55)
+      (ts := [14388639679026,13852853142003,12911807282977,12495621432870,11751171377705,11103382632258,10533414708281,9794447684708,9364280746644,8793919541884])
+      (by decide) (by decide +kernel)))
+
+private lemma floor19_6 : above (tests 31000 35000 1200000 0) 100000 125000 380000 :=
+  (raise (by decide) (exclude (s := 96) (m := 10) (n := 51)
+      (ts := [14409283569119,13873096113978,12931008979341,12514245179930,11768619300768,11119694687647,10548669692425,9808288816681,9377291208773,8805833994027])
+      (by decide) (by decide +kernel)))
+
+private lemma floor19_7 : above (tests 31000 35000 1200000 0) 125000 150000 340000 :=
+  (raise (by decide) (exclude (s := 96) (m := 12) (n := 68)
+      (ts := [14414292797996,13877568211416,12934375735126,12517083077158,11770491916757,11120740949815,10549023424347,9807818815622,9376389096781,8804419572120])
+      (by decide) (by decide +kernel)))
+
+private lemma floor19_8 : above (tests 31000 35000 1200000 0) 150000 190000 340000 :=
+  (raise (by decide) (exclude (s := 96) (m := 12) (n := 78)
+      (ts := [14424416920056,13887428082328,12943581954872,12525943374028,11778677293246,11128303844571,10556027704143,9814100885883,9382257865728,8809753504263])
+      (by decide) (by decide +kernel)))
+
+private lemma floor19_9 : above (tests 31000 35000 1200000 0) 190000 240000 340000 :=
+  (raise (by decide) (exclude (s := 96) (m := 12) (n := 78)
+      (ts := [14429974334694,13892833863507,12948605137840,12530765154737,11783110540143,11132384031543,10559795033375,9817468647334,9385399157058,8812603794232])
+      (by decide) (by decide +kernel)))
+
+private lemma floor19_10 : above (tests 31000 35000 1200000 0) 240000 300000 350000 :=
+  (raise (by decide) (exclude (s := 88) (m := 12) (n := 79)
+      (ts := [15126614396497,14575111037817,13603595674884,13172856333610,12400878401180,11727715569762,11134444588357,10364058033564,9915040704704,9319118294778])
+      (by decide) (by decide +kernel)))
+
+private lemma floor19_11 : above (tests 31000 35000 1200000 0) 300000 400000 390000 :=
+  (raise (by decide) (exclude (s := 88) (m := 12) (n := 81)
+      (ts := [15128544649401,14576990624289,13605335472643,13174521815565,12402401851319,11729112011798,11135730123864,10365203917707,9916108286031,9320086002007])
+      (by decide) (by decide +kernel)))
+
+private lemma floor19_12 : above (tests 31000 35000 1200000 0) 400000 500000 420000 :=
+  (raise (by decide) (exclude (s := 88) (m := 12) (n := 73)
+      (ts := [15129116551505,14577550964470,13605854580991,13175017844789,12402853375497,11729523804440,11136107447369,10365538227139,9916418684908,9320366129502])
+      (by decide) (by decide +kernel)))
+
+private lemma floor19_13 : above (tests 31000 35000 1200000 0) 500000 570000 430000 :=
+  (raise (by decide) (exclude (s := 88) (m := 10) (n := 67)
+      (ts := [15142058092044,14590639435615,13619058305511,13188214772237,12415950157506,11742442302405,11148800056828,10377844493707,9928453249590,9331989977964])
+      (by decide) (by decide +kernel)))
+
+private lemma floor19_14 : above (tests 31000 35000 1200000 0) 570000 630000 440000 :=
+  (raise (by decide) (exclude (s := 88) (m := 12) (n := 80)
+      (ts := [15129445599382,14577870020825,13606146470546,13175295741459,12403105286331,11729753184838,11136317602246,10365724664207,9916592024989,9320522941315])
+      (by decide) (by decide +kernel)))
+
+private lemma floor19_15 : above (tests 31000 35000 1200000 0) 630000 680000 460000 :=
+  (raise (by decide) (exclude (s := 88) (m := 12) (n := 76)
+      (ts := [15129144716613,14577590885233,13605901491153,13175064593519,12402897342397,11729564063370,11136144121984,10365570299952,9916448221600,9320392527440])
+      (by decide) (by decide +kernel)))
+
+private lemma floor19_16 : above (tests 31000 35000 1200000 0) 680000 750000 490000 :=
+  (raise (by decide) (exclude (s := 88) (m := 12) (n := 77)
+      (ts := [15129293182598,14577730058083,13606024401994,13175180541073,12403001367234,11729658337704,11136230313847,10365646691632,9916519247747,9320456805407])
+      (by decide) (by decide +kernel)))
+
+private lemma floor19_17 : above (tests 31000 35000 1200000 0) 750000 850000 540000 :=
+  (raise (by decide) (exclude (s := 88) (m := 10) (n := 70)
+      (ts := [15142331469916,14590894560467,13619278729160,13188419947607,12416129317635,11742600603478,11148941527995,10377966265977,9928564608789,9332088643800])
+      (by decide) (by decide +kernel)))
+
+private lemma floor19_18 : above (tests 31000 35000 1200000 0) 850000 1000000 610000 :=
+  (raise (by decide) (exclude (s := 88) (m := 12) (n := 82)
+      (ts := [15129243115704,14577670196126,13605951343278,13175103350235,12402919277160,11729574357643,11136146266229,10365564439167,9916438864780,9320379671004])
+      (by decide) (by decide +kernel)))
+
+private lemma floor19_19 : above (tests 31000 35000 1200000 0) 1000000 1200000 690000 :=
+  (raise (by decide) (exclude (s := 88) (m := 12) (n := 89)
+      (ts := [15129243145687,14577668428788,13605947058340,13175098248641,12402913151381,11729567743789,11136139479520,10365557709846,9916432282586,9320373380177])
+      (by decide) (by decide +kernel)))
+
+private lemma levels19 : Levels (tests 31000 35000 1200000 0) 1200000 39000 steps19 := by
+  refine .bare (by decide) (by decide) ?_
+  refine .extra (by decide) (by decide) floor19_1 ?_
+  refine .extra (by decide) (by decide) floor19_2 ?_
+  refine .extra (by decide) (by decide) floor19_3 ?_
+  refine .extra (by decide) (by decide) floor19_4 ?_
+  refine .extra (by decide) (by decide) floor19_5 ?_
+  refine .extra (by decide) (by decide) floor19_6 ?_
+  refine .extra (by decide) (by decide) floor19_7 ?_
+  refine .extra (by decide) (by decide) floor19_8 ?_
+  refine .extra (by decide) (by decide) floor19_9 ?_
+  refine .extra (by decide) (by decide) floor19_10 ?_
+  refine .extra (by decide) (by decide) floor19_11 ?_
+  refine .extra (by decide) (by decide) floor19_12 ?_
+  refine .extra (by decide) (by decide) floor19_13 ?_
+  refine .extra (by decide) (by decide) floor19_14 ?_
+  refine .extra (by decide) (by decide) floor19_15 ?_
+  refine .extra (by decide) (by decide) floor19_16 ?_
+  refine .extra (by decide) (by decide) floor19_17 ?_
+  refine .extra (by decide) (by decide) floor19_18 ?_
+  refine .extra (by decide) (by decide) floor19_19 ?_
+  exact .nil
+
+private lemma block19 : Block 31000 35000 1200000 0 :=
+  block (by decide) (by decide) (by decide) levels19 var19 disk19
+    (by norm_num [read,scale]) (by norm_num [read,scale,score])
+
+theorem range9 : Span 31000 35000 := by
+  apply span
+  apply Block.expand (B := 1200000)
+  · exact (raise (by decide) (exclude (s := 88) (m := 10) (n := 60)
+      (ts := [15140237735557,14588929951118,13617529453791,13186761506536,12414626932465,11741227499862,11147677287061,10376836485394,9927509675235,9331129109763])
+      (by decide) (by decide +kernel)))
+  exact block19
+
+end HawkingRadiation.Uniform.ColdBox

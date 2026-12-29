@@ -1,0 +1,252 @@
+\section{The finite coefficient}\label{sec:finite}
+
+We compute the two quadratic terms on the reference family and
+on Reissner--Nordstr\"om. Proposition~\ref{prop:order} transfers
+the first calculation to the infimum. The remaining geometric
+information reduces to a single convergent integral.
+
+In this section let $\mu,A,b,\nu$ denote the \emph{limits} of
+the mass parameter, core lapse, harmonic shift and outer charge
+parameter in Sec.~\ref{sec:attainment-scattering}. Set
+\[
+ \begin{gathered}
+ c_+=2\mu,\qquad c_-=\frac4A,\\
+ B_+=\frac{11}6\mu^2-\frac43\nu,\qquad
+ B_-=\frac6{A^2}+c_-b .
+ \end{gathered}
+\]
+Thus $(\mu,A,b,\nu)=(\mu_*,A_*,b_*,0)$ on the optimal family,
+and $(2,1,0,1)$ for Reissner--Nordstr\"om. In both cases the
+actual mass parameter is $\mu+\mu_1\tau+O(\tau^2)$ with
+$\mu_1=-\mu/(2A)$, and the lapse is $A+O(\tau^2)$.
+Using the limiting harmonic profiles of Eq.~\eqref{eq:harmonic}, define
+\begin{multline}\label{eq:finite-moment}
+ \mathcal M=\int_1^\infty s\Bigg(
+ H_+^{\rm lim}(s)+H_-^{\rm lim}(s)\\
+       -\frac{c_++c_-}s-\frac{B_++B_-}{s^2}\Bigg)\,ds .
+\end{multline}
+The integrand is $O(s^{-2})$. Put
+\[
+ \begin{gathered}
+ a=\frac{k}{2\pi},\quad m=\langle a\rangle=\frac{180\zeta(5)}{\pi^5},
+ \quad h=\langle a^2\rangle=\frac{10}{21},\\
+ d_0=h\left(\frac{137}{60}-\log(2\pi)+\frac{\zeta'(6)}{\zeta(6)}\right).
+ \end{gathered}
+\]
+
+\begin{proposition}\label{prop:finite}
+For both families and both powers,
+\begin{align}
+ \mathcal P_j
+ &=1+\sigma\tau+\kappa\tau^2\log(1/\tau)+\gamma\tau^2+o(\tau^2),
+ \nonumber\\
+ \sigma&=\frac{C\mu+H/A}{4\pi},\qquad
+ \kappa=\frac5{21}(B_++B_-),\label{eq:finite-coeff}\\
+ 4\gamma
+ &=\Big[2(\mathcal M-c_+-c_-)-4\nonumber\\
+ &\qquad+\frac{\pi^2}{12}(c_+^2+c_-^2-3c_+c_-)\Big]h
+ \nonumber\\
+ &\quad+2(B_++B_-)(h-d_0)-\frac{B_-}6\nonumber\\
+ &\quad+\frac{9c_-^2}8+\frac{7\pi m}{8}c_-(c_+-c_-).
+ \label{eq:finite-gamma}
+\end{align}
+For Reissner--Nordstr\"om $\mathcal M=9$, since at zero
+temperature $r(p_*)=1+1/p_*$. Hence
+\[
+ 4\gamma_{\rm RN}=17+(22-4\pi^2/3)h-24d_0 .
+\]
+\end{proposition}
+
+\subsection{The two ends of the wave equation}
+
+We retain the terms of order $w^2$ in
+Lemma~\ref{lem:sine}, with $w=\tau a/2$. Let $J_{\pm,1}$ be
+the linear integral for $J_\pm$ in that lemma. Its estimates imply
+\[
+ J_\pm(1)=J_{\pm,1}(1)+iw\int_1^\infty e^{2iw(s-1)}
+                 J_{\pm,1}(s)^2\,ds+O(w^3).
+\]
+Indeed the weighted norm of $J_\pm-J_{\pm,1}$ is $O(w)$ on
+the contraction ball. The corresponding change in the nonlinear
+integral is $O(w^3)$ since $\log^2(1+1/u)$ is integrable.
+Expanding Eq.~\eqref{eq:impedance} through second order therefore gives
+\begin{align*}
+ D_0(w)={}&1+\sum_\pm w\int_1^\infty\sin(2ws)H_\pm(s)\,ds\\
+ &-4w^2+\Re J_{+,1}(1)\Re J_{-,1}(1)\\
+ &+\sum_\pm\Re\left[iw\int_1^\infty e^{2iw(s-1)}
+                         J_{\pm,1}(s)^2\,ds\right]\\
+ &+o(w^2).
+\end{align*}
+The algebraic remainder is $O(w^3\log^2(e/w))$.
+The higher angular modes cost $O(t^4)$ after averaging.
+
+\paragraph*{The linear integrals.}
+For clarity define
+\[
+ \begin{gathered}
+ S(a)=\tfrac12\left(\pi\coth(\pi a)-1/a\right),\\
+ d(a)=\sum_{n\ge1}\frac{a^2}{n(n^2+a^2)}
+     =\gamma_E+\Re\psi(1+ia).
+ \end{gathered}
+\]
+Here $\psi$ is the digamma function and $\gamma_E$ Euler's
+constant~\cite{Binet}. Subtract the tails in
+Sec.~\ref{sec:harmonic}, with their actual temperature-dependent
+coefficients. The two residuals contribute $2w^2\mathcal M+o(w^2)$
+together by dominated convergence. The leading tails, integrated
+from zero, give
+\[
+ \pi(\mu+\mu_1\tau)w+c_-w S(a)+c_-b\tau wS(a)+o(w^2)
+\]
+for fixed $a>0$. Removing $[0,1]$ costs
+$2(c_++c_-)w^2+o(w^2)$. The quadratic tails give
+\begin{align*}
+ &w\int_1^\infty s^{-2}\sin(2ws)\,ds\\
+ &\quad=2w^2[\log(1/\tau)+1-\gamma_E-\log a]+o(w^2),\\
+ &w\int_1^\infty L_\tau(s)^2\sin(2ws)\,ds\\
+ &\quad=2w^2[\log(1/\tau)+1-d(a)-S(a)/a]+o(w^2).
+\end{align*}
+For the first identity, integration by parts reduces the
+calculation to the cosine integral,
+\[
+ \int_x^\infty\frac{\cos u}{u}\,du=-\gamma_E-\log x+O(x^2).
+\]
+For the second identity, insert $L_\tau^2=-L_\tau'-\tau L_\tau$
+and integrate by parts. The sine integral is
+$\int_0^\infty L_\tau\sin(2ws)\,ds=S(a)$. The cosine integral is
+\begin{multline*}
+ \int_1^\infty L_\tau(s)\cos(2ws)\,ds\\
+ =-\log(1-e^{-\tau})+\int_\tau^\infty\frac{\cos(av)-1}{e^v-1}\,dv .
+\end{multline*}
+The last integral tends to $-d(a)$ by geometric expansion.
+The coefficients of both quadratic tails differ from their
+limits by $O(\tau)$ and so can be replaced by those limits here.
+In particular $\Re J_{+,1}(1)/w\to\pi c_+/2$ and
+$\Re J_{-,1}(1)/w\to c_- S(a)$.
+
+\paragraph*{The quadratic Riccati integrals.}
+Rescale by $u=ws$. The quantities $J_{\pm,1}(u/w)/w$ are bounded
+by $K\log(1+1/u)$. At fixed $u>0$ only the leading tails
+$c_+/s$ and $c_-L_\tau(s)$ survive, since the $s^{-2}$ tails
+are absolutely integrable there. Thus the limits of the quadratic
+integrals divided by $w^2$ can be computed with those profiles alone.
+
+For the inner tail set $z=-ia$. With $v=\tau s$ the linear solution
+for the leading profile is
+$-iwc_-\sum_{n\ge1}e^{-nv}/(n+z)$.
+Termwise integration of its square is absolutely justified by
+$\sum_{m,n\ge1}1/[mn(m+n)]<\infty$.
+The resulting real limit divided by $c_-^2$ is
+\begin{multline}\label{eq:riccati-finite}
+ \frac12\Re\sum_{m,n\ge1}
+       \frac{z}{(m+z)(n+z)(m+n+z)}\\
+ =\frac{\pi^2}{12}-\frac1{4a^2}+\frac{\pi^2}{4\sinh^2(\pi a)} .
+\end{multline}
+To verify the sum, truncate at $m+n\le N$ and write
+$z=(m+z)+(n+z)-(m+n+z)$. The truncated sum becomes
+\[
+ \sum_{\substack{1\le m,n\le N\\m+n>N}}
+       \frac1{(m+z)(n+z)}-\sum_{j=1}^N\frac1{(j+z)^2}.
+\]
+The first term tends to
+$\int_0^1-\log(1-x)\,dx/x=\pi^2/6$ by Riemann sums.
+The two corner strips where either index is below $\epsilon N$
+cost $O(\epsilon)$ by summing $1/(mn)$ there.
+The real part of the second tends to $S'(a)$ by differentiating
+the partial fractions of $\coth$. This gives
+Eq.~\eqref{eq:riccati-finite}. The outer tail corresponds to $a\to\infty$
+in this calculation with $c_-$ replaced by $c_+$, giving
+$c_+^2\pi^2/12$. Indeed $L_\tau$ increases to $1/s$ as
+$\tau/w\to0$ in the rescaled integral. Integration by parts
+on a remote tail gives uniform convergence of the oscillatory
+linear integrals at each $u>0$, and the squared logarithmic
+majorant above is integrable.
+
+All expansions can be averaged at order $\tau^2$.
+Below a fixed small $w$ the residual moments are uniformly bounded
+by the $O(s^{-3})$ remainders. The two cosine formulas above
+give a bound by $K(1+|\log a|+a^2)$ after removing the logarithm
+and dividing the quadratic integrals by $w^2$, using
+$|1-\cos(av)|\le a^2v^2/2$ in the second. The errors in the
+leading coefficients after division by $\tau^2$ grow at most
+linearly in $a$. The Riccati integrals divided by $w^2$ are
+uniformly bounded. These bounds suffice for Planck domination.
+The omitted region $w$ above the cutoff is exponentially small.
+
+\paragraph*{The single exterior wall.}
+The same calculation supplies the refinement used in
+Eq.~\eqref{eq:difference}, without any expansion rate for $\mu_a$.
+For the wall $z$ of Eq.~\eqref{eq:wall-log}, use only the outer
+linear and quadratic integrals, replace $-4w^2$ by $-z^2 w^2$
+and omit the cross product. The leading term is $\pi\mu_a w$
+with the actual mass parameter. Removing $[0,z]$ from the
+linear tail changes the finite term continuously with $z,\mu_a$.
+The quadratic tail starts at $z$ and the coefficient of its
+logarithm in $\tau$ is $2(11\mu_a^2/6)\langle k^2\rangle t^2$.
+For clarity set $c=2\mu_a$, $B=11\mu_a^2/6$ and
+$M_z=\int_z^\infty s(H_+(s)-c/s-B/s^2)\,ds$ for this exterior.
+The result after averaging is
+\begin{align*}
+ \langle N_s\rangle={}&1+t C\mu_a+
+ \frac{\tau^2}4\big[2Bh\log(1/\tau)\\
+ &+h(2M_z-2cz-z^2+\pi^2c^2/12)\\
+ &+2B((1-\log z)h-d_0)\big]+o(\tau^2).
+\end{align*}
+The finite part is continuous in $z,\mu_a$ by the same domination,
+since both tend to fixed positive limits and $\rho>\mu_*$.
+Moreover $|\mu_a-\mu_{a,\circ}|=O(\sqrt{t\Lambda})$ in
+Eq.~\eqref{eq:rates}, so the difference of the logarithmic terms is
+$o(t^2)$. This proves the claimed cancellation at the two walls.
+
+\subsection{Evaluating the thermal averages}
+
+The Planck density for $a$ is proportional to $a^3 n(a)$,
+where $n(a)=(e^{2\pi a}-1)^{-1}$. The standard integral for
+$\Gamma(s)\zeta(s)$ and its derivative give
+$\langle a^2(\log a+\gamma_E)\rangle=d_0$.
+Integration by parts using $n'=-2\pi n(1+n)$ gives the first two
+identities below, and expansion in exponentials gives the third,
+\[
+ \begin{gathered}
+ \langle a S\rangle=\frac{3-\pi m}{2},\qquad
+ \langle a^2 S\rangle=2m-\frac{\pi h}{2},\\
+ \left\langle\frac{a^2}{\sinh^2(\pi a)}\right\rangle
+       =\frac5\pi\left(\frac2\pi-m\right).
+ \end{gathered}
+\]
+There remains one digamma average,
+\begin{equation}\label{eq:binet}
+ \langle a^2 d(a)\rangle=d_0+1/12 .
+\end{equation}
+Use Binet's formula~\cite{Binet} for $\Re z>0$,
+\[
+ \psi(1+z)=\log z+\frac1{2z}
+                -2\int_0^\infty\frac{v n(v)}{v^2+z^2}\,dv .
+\]
+Set $z=\epsilon+ia$, $\epsilon>0$. Multiply the real part by
+$a^5 n(a)$ and symmetrize the double integral in $a,v$.
+After factoring out $av n(a)n(v)$ its kernel including the sign is
+\[
+ \frac{(a^2+v^2)(a^2-v^2)^2-\epsilon^2(a^4+v^4)}
+ {((a-v)^2+\epsilon^2)((a+v)^2+\epsilon^2)} .
+\]
+Its absolute value is at most $2(a^2+v^2)$, and its limit off the
+diagonal is $a^2+v^2$. For the other terms, dominated convergence
+follows from the digamma series for
+$\psi(1+z)$ and $|1/z|\le1/a$. After division by
+$\int a^3n(a)\,da$ the extra term is $2\int a n(a)\,da=1/12$,
+proving Eq.~\eqref{eq:binet} without a principal-value interchange.
+
+For clarity, before simplification the contributions to $4\gamma$
+are
+\begin{align*}
+ &2\pi\mu_1 m+[2(\mathcal M-c_+-c_-)-4]h\\
+ &\quad+2B_+(h-d_0)+2B_-(h-d_0-1/12)\\
+ &\quad-\tfrac38 c_-^2(3-\pi m)+\tfrac{\pi}2 c_+c_-(2m-\pi h/2)\\
+ &\quad+(c_+^2+c_-^2)\pi^2h/12+c_-^2(9-5\pi m)/4 .
+\end{align*}
+The shift and the inner quadratic tail
+combine through $B_--c_-b=6/A^2$.
+Since $\mu_1=-c_+c_-/16$, this gives Eq.~\eqref{eq:finite-gamma}.
+Together with Proposition~\ref{prop:order} this completes
+Theorem~\ref{thm:main}.

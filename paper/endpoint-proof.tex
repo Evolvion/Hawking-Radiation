@@ -1,0 +1,271 @@
+\section{The sign at the Schwarzschild endpoint}\label{sec:endpoint-proof}
+
+We evaluate $K_c(1,R)$ at $R=1+d$ with $d=10^{-4}$. Here
+$d$ denotes the radius offset. The direction is the lapse
+variation of the article. Its optical coefficient is
+$v_c=-h_c/f^2$ in Eq.~(\mainref{eq:endpoint-tangent}),
+with $f=1-1/r$. We compute the limiting kernel only. No
+nontrivial exterior at $\tau=1$ is needed.
+
+\subsection{The inhomogeneous matching equation}
+
+Use $Y,C,W$ from Eqs.~\eqref{eq:s-wave} and~\eqref{eq:s-flux}.
+Then $K_c=\int_0^\infty p(k)F(k)\,dk$ with
+\begin{equation}\label{eq:s-F}
+ F=-2wD\int_1^\infty v_c(r)\Re\frac{C\cdot JY}{W}\,dr ,
+ \qquad w=\frac{k}{4\pi}.
+\end{equation}
+We will bound the absolute double integral below. The radial
+integral can be computed by adjoining two forced equations to
+the unperturbed system. Use
+\begin{align*}
+ U_r&=(wJ/f-2D_2/r)U+w v_c JY,\quad 1<r<R,\\
+ T_r&=(wJ/f+2D_2/r)T+w v_c JC,\quad R<r<r_b .
+\end{align*}
+Take $U\to0$ at the horizon. For $r>r_b$, remove the variation
+of the free phase by replacing $JC$ in the second source by
+$(J-iI)C$, with $T$ continuous at $r_b$. The construction below
+gives $T=o(r)$ at infinity. Since $C$ is bounded near the
+horizon and $Y=O(1/r)$ at infinity, the boundary terms vanish.
+
+The derivatives of $C\cdot U$ and $T\cdot Y$ are $w v_c C\cdot JY$
+and its negative, respectively, with an additional $-iw v_c W$
+above $r_b$. The latter has zero real part after division by $W$.
+Integrating on either side of $R$ gives
+\begin{equation}\label{eq:s-Z}
+ Z=(T\cdot Y+C\cdot U)(R),\qquad
+ F=-2\frac{\Re(\overline W Z)}{|W|^4}.
+\end{equation}
+In particular the sign follows from the inhomogeneous equations.
+No differentiation under the infinite frequency integral is
+required.
+
+We use 200 bands as in Sec.~\ref{sec:hot-proof}, now with
+$K=42$, $r_b=38/w_0$. Thus $w_0<2.8$, $|w|<4$,
+$|\Im w|\le w_0/3$ and $76/3\le|z_b|\le152/3$ on the disk.
+On the real segment $z_*=152/5\le z_b\le z^*=228/5$.
+
+\subsection{Controlling the two end expansions}
+
+\paragraph*{Horizon.}
+Write $Y=\rho^{-iw}V$ and $U=\rho^{-iw}\dot V$,
+where $\rho=r-1$ and the dot here denotes the formal variation.
+At $\delta=1$ in Eq.~\eqref{eq:s-core} only $h_0=1$ is nonzero.
+The coefficients of $\dot V$ obey the same recurrence with
+$\dot V_0=0$ and the additional term $wJV_{n-1}$ on the
+right. The inverse matrix norm is bounded by $3/(2n)$.
+As $(3/2)(2\cdot4+2)/(1-1/20)<20$, induction gives
+$\|V_n\|+\|\dot V_n\|\le\sqrt2\,20^n$. At $\rho=d$ both the
+finite and the full series have combined norm below two,
+and the error through degree eight is at most $2(20d)^9$.
+Removing the common phase $d^{-iw}$ in both $W$ and $Z$
+preserves Eq.~\eqref{eq:s-Z} for real frequency.
+
+\paragraph*{Infinity.}
+Use the variables of Eq.~\eqref{eq:s-far}, with $y(r_b)=0$.
+In the Laurent recurrence the coefficients and variations at
+fixed $z$ are
+\[
+ a_1=w,\quad a_2=0,\quad
+ \dot a_1=-2dw,\quad \dot a_2=-(3+4d)dw^2 .
+\]
+This gives $\dot f=h_c$ on the outer side. Put $u=fm_z$ and
+$\mathcal V=f_z/z$. The equations are
+\begin{align*}
+ m_z&=u/f,\quad u_z=-2iu/f+\mathcal V m,\\
+ \dot m_z&=\dot u/f+v_c u,\\
+ \dot u_z&=-2i\dot u/f-2iv_c u+\mathcal V\dot m+\dot{\mathcal V}m.
+\end{align*}
+At infinity $(m,u)\to(1,0)$ and $(\dot m,\dot u)\to(0,0)$.
+Substitution shows that the required pair and tangent are
+\begin{align*}
+ C&=e^{iwy}\big((f-iz)m-zu,zm\big),\\
+ T&=e^{iwy}\big((f-iz)\dot m+\dot f m-z\dot u,z\dot m\big).
+\end{align*}
+With $\mathcal V$ omitted, the free transfer for $(m,u)$ has
+diagonal entries $1,\lambda$ and upper entry
+$(1-\lambda)/(2i)$ with $|\lambda|=1$. The maximum norm of
+the response to a source is bounded by the integral of the
+sum of the two source moduli. The integrable potential restores
+a factor at most $\exp(\int|\mathcal V|\,dz)$ by iteration.
+In particular $m$ stays bounded and $u=O(z^{-2})$. The
+tangent source is integrable since $v_c=O(z^{-1})$ and
+$\dot{\mathcal V}=O(z^{-3})$. This constructs the required
+solution by the backward Volterra series and gives $T=o(r)$.
+
+Take $n=32$ and differentiate Eq.~\eqref{eq:s-recur}.
+To majorize $|b_j|+|\dot b_j|$ use the recurrence with absolute
+values and the bounds $|a_1|+|\dot a_1|<4$,
+$|a_2|+|\dot a_2|<1$. Set the coefficient majorants $B_j$ to
+zero outside $[0,n]$ and let $R_j$ denote the right-hand sides
+before division by $2j$. The bounds
+\begin{gather*}
+ M_0=\sum B_j(3/76)^j,\qquad M_1=\sum jB_j(3/76)^j,\\
+ (2+2\cdot152/3)M_0+2M_1<220
+\end{gather*}
+control the sum of the two row norms at $r_b$. Here $f(r_b)<1$
+and $|\dot f(r_b)|<1$.
+
+For real $z\ge z_b$ put
+\[
+ \eta(z)=\sum_{j=n+1}^{n+3}\frac{R_j}{jz^j}.
+\]
+This bounds the sum of the absolute integrals of the two
+residuals. In using the triangular estimate above we take
+$u_n=fm_{n,z}$ and its full variation, so the residuals occur
+only in the second components. The program checks
+\begin{gather*}
+ \exp\left(\int_{z_b}^\infty|\mathcal V|\,dz\right)
+ \le\exp\left(\frac{w}{2z_*^2}\right)<2,\\
+ |v_c|\le1/z,\qquad |\dot{\mathcal V}|\le1/z^3 .
+\end{gather*}
+The maximum-norm error for $(m,u)$ is at most $2\eta(z)$.
+This gives an additional tangent source of size at most
+$2\eta(z)(3|v_c|+|\dot{\mathcal V}|)$. For $v\ge z$,
+$\eta(v)\le\eta(z)(z/v)^{n+1}$, so the error for the
+tangent pair is at most
+\[
+ 2\eta(z)\left(1+\frac6{n+1}+\frac1{z^2}\right)<3\eta(z).
+\]
+The combined row error at $r_b$ is consequently bounded by
+$6(1+3z^*)\eta(z_*)$. This uses the residual of a finite series
+at the outer end, without assuming convergence of the expansion
+as its degree grows.
+
+\subsection{Propagation and interpolation of the variation}
+
+In the sum norm on $(C,T)$, variation of constants adds a
+factor $1+|w|\int|v_c|\,dr$ to the homogeneous propagation
+bound. Integrating from $R$ to $r_b$ gives
+\begin{align*}
+ w_0\int_R^{r_b}\frac{dr}f
+ &\le38+w_0\log\frac{38}{w_0d}<72,\\
+ |w|\int_R^{r_b}|v_c|\,dr
+ &\le \frac{4w_0}3\left(1+4d+2d\log\frac{38}{w_0d}\right)<4 .
+\end{align*}
+Indeed $w_0\log(38/(w_0d))$ is increasing up to $2.8$
+and $\log(38/(2.8d))<12$. At real frequencies the end errors
+in either product are bounded by
+\[
+ 5\left[12(1+3z^*)\eta(z_*)+440(20d)^9\right]<10^{-12}.
+\]
+On the frequency disk both analytic products with truncated end
+data have modulus at most $M=2\cdot220\cdot5\exp(24)$.
+Equation~\eqref{eq:s-interpolation} applies to each of them.
+
+For the real radial steps write $r=r_0-lv$ and
+$\Pi=r^2 f$. Use the definitions of $e,\Omega,\alpha,\beta$
+in Sec.~\ref{sec:hot-proof} and set
+\begin{align*}
+ q&=\Pi(r)/\Pi(r_0)=1-\alpha v+\beta v^2,\\
+ u_0+u_1v&=-\dot\Pi(r)/\Pi(r_0)=-d(2r-3-4d)/\Pi(r_0),\\
+ \mathcal L X&=(X_{1,v},X_{2,v}+2eX_2/(1-ev)).
+\end{align*}
+The program takes coefficients of
+\begin{align*}
+ q\mathcal L C&=-\Omega(1-ev)^2JC,\\
+ q\mathcal L T&=-\Omega(1-ev)^2JT+(u_0+u_1v)\mathcal L C .
+\end{align*}
+In the last equation the source arises from varying the
+unscaled $\Pi(r)$. Put $m_0=1-4\alpha-16\beta$,
+$L_0=\Omega(1+4e)^2/m_0$. Require $4e<1$, $m_0>0$ and
+\[
+ L_0+\frac{2e}{1-4e}<\frac94,\qquad
+ L_0\frac{|u_0|+4u_1}{m_0}<16 .
+\]
+Each recentered initial vector has norm below 256. Along rays
+of length at most four, the two solution bounds are
+$256\exp(9)$ and $256(1+4\cdot16)\exp(9)$, respectively.
+The combined degree-42 remainder at one is bounded by
+$256\cdot66\exp(9)/(3\cdot4^{42})<2^{-54}$.
+If $E_C,E_T$ are the sums of rounding and Taylor errors in
+the two vectors, the propagated errors are at most $E_C$ and
+$E_T+4E_C$. Hence the two products cost at most $2E_C$ and
+$2(E_T+5E_C)$ plus the final arithmetic errors.
+
+Let $P,G$ interpolate the complex centers for $W,Z$. Let
+$\epsilon,\delta$ be twelve times their respective maximum
+node errors plus $2\cdot10^{-12}$, as in
+Sec.~\ref{sec:interpolation}. Form the real polynomials
+\[
+ Q=|P|^2,\quad A=-2\Re(\overline P G),\quad S=|G|^2 .
+\]
+After rescaling, require Eq.~\eqref{eq:s-reciprocal} with
+lower bound $m_Q$ on the disk of radius two and
+$m=\sqrt{m_Q}-\epsilon>0$. Put $G_0=\sqrt{\sum|S_j|}$ in
+terms of the rescaled coefficients. Then on the real segment
+\[
+ \left|F-\frac{A}{Q^2}\right|\le
+ E_F=\frac{2\delta}{m^3}+\frac{6\epsilon G_0}{m^4}.
+\]
+The first term replaces $Z$ by $G$. For the second,
+$W\mapsto W/|W|^4$ as a real map has derivative norm
+$3/|W|^4$. On the straight segment between the two matching
+products the norm of the argument stays above $m$.
+Integrate the degree-44 Taylor polynomial of $pA/Q^2$ in
+each panel $k=z+av$. With the Planck bounds $M_j$ of
+Sec.~\ref{sec:interpolation} the absolute error is at most
+\[
+ 2a\left[M_2\frac{\sum_j2^j|A_j|}{m_Q^2\,2^{44}}
+           +M_1 E_F\right].
+\]
+
+\subsection{The omitted frequencies and the numerical sign}
+
+The integral of $|v_c|$ from 1 to $R$ is $d$. For $r\ge R$,
+\[
+ |v_c|\le d(1+4d)/(r-1)^2+2R/r .
+\]
+The first term has integral $1+4d$. Consequently the integral
+of $|v_c|$ over $wr\le1$ for $w<1$ is at most
+$2+3\log(1/w)$. The integral of $|v_c|/\sqrt{wr}$ over
+$wr\ge1$ is at most six. With $\gamma=4\pi$,
+Eq.~(\mainref{eq:kernel-bounds}) thus gives
+\begin{align*}
+ |F(k)|\le{}&\frac{30300\gamma}k\\
+ &+\mathbf1_{k<\gamma}\frac{50\gamma^2}{k^2}
+                      [2+3\log(\gamma/k)] .
+\end{align*}
+The same bound holds with absolute values inside the radial
+integral, justifying the interchange of integrations.
+
+The 200 bands cover $[\kappa,42]$,
+$\kappa=42(2/3)^{200}$. At the lower end use $e^k-1\ge k$
+and $\log(\gamma/\kappa)<80$. At the upper end use
+$(e^k-1)^{-1}\le e^{-k}/(1-e^{-42})$. The resulting errors are
+\begin{align*}
+ |K_{\rm low}|&\le\frac{15}{\pi^4}
+  [50\gamma^2\kappa(5+3\cdot80)+15150\gamma\kappa^2]\\
+ &<10^{-28},\\
+ |K_{\rm high}|&\le\frac{15}{\pi^4}
+    \frac{30300\gamma(42^2+2\cdot42+2)}{e^{42}-1}<10^{-10}.
+\end{align*}
+The program \texttt{endpoint-certificate.cpp} uses 1529
+integration panels. It verifies
+\[
+ -27624<10^9 K_{\rm band}<-27612
+\]
+before the omitted frequencies are included. In particular
+$K_{\rm band}<-27/10^6$. Including the tails gives
+Eq.~(\mainref{eq:endpoint-sign}). For Theorem~\mainref{thm:hot}, Lean independently proves
+$K_{\rm band}\le-27/10^6$ and bounds the absolute contribution of
+the omitted frequencies by $2\cdot10^{-6}$. These bounds suffice
+for the sign of the limiting response.
+
+\subsection{Arithmetic and reproduction}
+
+All three wave programs use 256-bit ball arithmetic in
+FLINT~\cite{FLINT,Arb} for the end series, geometry and thermal
+integration. For the radial wave steps they use integer intervals
+in units of $2^{-54}$. The four products of signed 64-bit
+endpoints are evaluated in signed 128-bit arithmetic, which
+also accommodates the rounding adjustment. The extrema are
+rounded outward and conversions to the narrower type are
+range checked. The sum of the four real component radii bounds
+the complex pair error after recentering.
+
+Run \texttt{python3 verify.py --certify} from the root of
+the source package. The programs require assertions to be
+enabled. They take no input from the direct scattering data.
+The Lean proofs check the five finite-band estimates directly,
+without using the output of these programs.

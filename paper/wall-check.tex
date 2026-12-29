@@ -1,0 +1,276 @@
+\subsection{A stronger estimate of the exterior transfer}
+
+The coarse constant in Eq.~(\mainref{eq:tail}) can be reduced and the
+verified floors retained. Define
+$\Delta=A-g$, $J=A(1-f+2P)$ and $\Psi=1.2+(1-0.8A)g$.
+We claim
+\begin{equation}\label{eq:variation-sharp}
+ \begin{gathered}
+ V_R\le\frac{\Psi(R)}R-\int_R^\infty
+       \mathcal B\big(g(v),g(1.5v)\big)\,\frac{dv}{v^2},\\
+ \Psi\le1.5125,\\
+ \mathcal B(x,y)=\max\{1.8x-0.4,\ 0.2x+1.2\min(x,y)\}.
+ \end{gathered}
+\end{equation}
+Indeed $J\ge-2\Delta$ by Eq.~(\mainref{eq:dip-identity}), and
+\[
+ \dot g=J-f\dot A,\qquad
+ \dot\Delta=(1+f)\dot A-J,\qquad
+ \dot J\le6f\dot A+2\Delta-3J .
+\]
+Solving the last two equations with the inequality treated as a
+nonpositive source gives
+$\Delta(1.5r)\ge(2\Delta(r)-J(r)/2)/2.25$.
+The two homogeneous exponents are $-1,-2$. At
+$w=v/(1.5r)\in[2/3,1]$ the coefficient of $dA(v)$ is
+$w[2-w+(5w-4)f]\ge0$, and the nonpositive source in $\dot J$
+only increases the final $\Delta$. In particular
+\[
+ \begin{aligned}
+ -J(r)&\le\min\{2\Delta(r),4.5\Delta(1.5r)-4\Delta(r)\}\\
+      &\le1.5(1-g(1.5r)).
+ \end{aligned}
+\]
+Since $\dot{(Ag)}=AJ$,
+$\Psi-\dot\Psi-|\dot g|=\Psi+0.8AJ-2(\dot g)_+$.
+For $J\ge0$, use $(\dot g)_+\le\min(J,\Delta)$ and
+$\Psi\ge(2-0.8A)\Delta+1.4g$ to get at least $1.4g$.
+For $J<0$, use $\Psi\ge1.2+0.2g$ and both bounds on $-J$.
+This proves the lower bound $\mathcal B$ in both cases.
+Integration proves Eq.~\eqref{eq:variation-sharp}, where
+$\Psi\le1.2+g-0.8g^2\le1.5125$.
+For a slab the checker takes the minimum floor over all slabs
+intersecting its dilation by $1.5$, or zero beyond the controlled
+region, for the second argument of $\mathcal B$.
+
+For $kR\le1.2$ we also have
+\begin{equation}\label{eq:row-sharp}
+ |kR^2\psi(R)|<3.23 .
+\end{equation}
+Transfer inward from $R_c=1.2/k$ as in Sec.~\mainref{sec:transfer}.
+Writing $x=g(R_c)$ and $c=1.2$, the shear from reduced variables
+at the cut and the exterior norm give the bound
+\[
+ \begin{aligned}
+ \frac{\sqrt{4c^2+x^2}+x}{2}
+    \exp\left(\frac{1.2+x-0.8x^2}{2c}\right)
+ &\le1.8\,e^{7/12}\\
+ &<3.23 .
+ \end{aligned}
+\]
+The product is increasing for $0\le x\le1$ by logarithmic
+differentiation.
+
+\subsection{Bounds throughout continuous frequency and radius boxes}
+
+Use the disk in Eq.~(\mainref{eq:disk}) with Eq.~\eqref{eq:variation-sharp} and,
+where applicable, the alternative numerator $[3.23/(kR)]^2$
+from Eq.~\eqref{eq:row-sharp}. Write $T_1=\theta/x$, $x=ka$ and
+$H_1=H_R$. Maximizing $|M+iq|^2-q^2$ on the disk yields
+\[
+ \begin{gathered}
+ \Sigma-1\le x^2 Q,\qquad S_1=q+H_1x^2/2,\\
+ Q=T_1^2+H_1\left(S_1+\sqrt{x^2T_1^2+S_1^2}\right).
+ \end{gathered}
+\]
+Let $\ell\le a\le A_1$ and $k_-\le k\le k_+$.
+Use piecewise constant speed floors $h$ on $[\ell,b_0]$, merging
+initial slabs through $A_1$ with their minimum $h_1$.
+Before the true wall only the comparison solution uses the floor.
+Solve from $\ell$ at $k_+$ to get a lower bound $\Phi_\ell$ for
+$\Phi_a$ by the Riccati comparison of Sec.~\mainref{sec:exterior}.
+On each slab $R\Phi_\ell$ is sinusoidal. Use only steps of phase
+at most $2.81<\pi$ with positive endpoints, allowing the regular
+start at zero. This ensures positivity between endpoints.
+
+A single companion formula covers $\ell=0$ as well.
+On the first slab, with $d=k_+(R-\ell)/h_1$, take
+\[
+ U=R\Phi_\ell=\ell\cos d+h_1\sin d/k_+,\qquad Z=-\cos d/h_1.
+\]
+Continue both as reduced solutions. Then
+$(Z/U)'=1/(hU^2)$ in $R$ and $-aZ(a)/U(a)\le1/h_1$ since
+$\sin d\ge d\cos d$ for $0\le d\le\pi$. Since $\Phi_a$ is bounded
+below by the comparison solution at $k_+$,
+\[
+ \begin{aligned}
+ T_1&=a\int_a^R\frac{du}{g(u)u^2\Phi_a(u)^2}\\
+ &\le a\left[\frac{Z(R)}{U(R)}-\frac{Z(a)}{U(a)}\right]\\
+ &\le\frac1{h_1}+
+    \max\{\ell\,Z(R)/U(R),A_1 Z(R)/U(R)\}.
+ \end{aligned}
+\]
+Evaluate $H_1$ at $k_-$ and use $k_+A_1$ in $Q$. For $q$ take
+the smaller of $0.193$ and $(0.00876/\ell)^2$, omitting the second
+bound at $\ell=0$.
+
+For two positive coefficients supplied by the witness define
+\[
+ P_1=1+a^2[c_0+c_2 k^2(1+k^2/50)],\qquad k_0=0.20/b_0.
+\]
+On each subinterval of $[k_0,26]$ of endpoint ratio at most
+$1.006$, the verifier finds a cut $R\ge A_1$ for which
+\[
+ k_+^2 Q\le c_0+c_2 k_-^2(1+k_-^2/50).
+\]
+Thus $D\ge N_a/P_1$. All 58,868 subintervals pass with slack
+above $0.1004$.
+
+\paragraph*{The low tail.}
+For $0<k<k_0$ take $R=b_0$. The verified lower bound
+$\Phi_a(b_0)\ge p_0>0.538$ is obtained at $k_0$.
+The same tests give $\theta+2q<0.4$ and $P_1\ge1+\theta^2$
+by $c_0\ge(k_0 T_1(k_0))^2$ with the upper bound just proved.
+Put $K_1=3.23a/(p_0 b_0^2)$ and $U_1=K_1^2/k^2$.
+The disk has diameter at most $U_1$ and
+$\Sigma\le1+\theta^2+0.4U_1+U_1^2$. Therefore
+\[
+ N_a/P_1-D\le N_a\frac{0.4U_1+U_1^2}{1+0.4U_1+U_1^2}
+ \le1.25 N_a\frac{U_1}{1+U_1}.
+\]
+Evaluate the diagonal resolvent at $b_0$ with $s=K_1$.
+Equations~(\mainref{eq:spectral}) and~(\mainref{eq:diag}) bound the
+Planck integral of the loss by
+\[
+ \frac{1.25\pi K_1}{2I p_0^2 b_0^2}<\frac{0.98a}{p_0^3 b_0^4}.
+\]
+
+\paragraph*{The high tail.}
+For $k\ge26$ take $R=\max(a,0.65/k)$.
+For $x\le0.65$ one has speed at least $0.35$ up to the cut,
+so $\Phi_a\ge\operatorname{sinc}(0.65/0.35)>0.516$.
+Thus $H_1<92$, $T_1<10.74$ and
+$Q\le T_1^2+H_1(2q+H_1x^2+xT_1)<4500$.
+For $x\ge0.65$ take $T_1=0$ and $H_1\le e^{1.5125/x}/x^2$,
+giving the same bounds. Hence
+\[
+ N_a/P_1-D\le92\frac{4500x^2}{1+4500x^2}\le46\sqrt{4500}\,ak .
+\]
+The Planck integral above 26 costs less than $0.0015a$.
+Altogether
+\begin{equation}\label{eq:certified-loss}
+ \mathcal P_0\ge\langle N_a/P_1\rangle
+             -a[0.98/(p_0^3 b_0^4)+0.0015] .
+\end{equation}
+
+\subsection{The gain on the comparison exterior}
+
+The modified Planck weight $f_0(k)/P_1$ is completely monotone
+in $k^2$. To check this put $\alpha=c_2 a^2/(1+c_0a^2)<0.005$
+and $\eta=\sqrt{50/\alpha-625}$.
+By Eq.~(\mainref{eq:planck}) and the two roots of the quadratic in $k^2$,
+the inverse Laplace density of the negative logarithmic derivative
+of the weight in $k^2$ is
+\[
+ \frac1{4\sqrt{\pi u}}+\sum_{j\ge1}e^{-4\pi^2 j^2u}
+                 +2e^{-25u}\cos(\eta u).
+\]
+After multiplication by $e^{25u}$ the first term is at least $1.64$.
+For $u\le0.06$ the first summand adds more than $0.419$.
+For $u>0.06$ the first term alone exceeds $2.5$.
+Thus the negative logarithmic derivative is completely monotone,
+which implies the same for the weight by differentiation.
+Lemma~\mainref{lem:heat} permits the upper speed $g_s=1-0.65a/R$.
+
+For the comparison energy in Eq.~(\mainref{eq:energy}) let $z=kR$, $x=ka$,
+$m=0.65x$ and $v=ky$. We use
+\begin{equation}\label{eq:Y}
+ \begin{gathered}
+ \mathcal E(\infty)\le1-xY(x),\\
+ Y(x)=\begin{cases}
+  \min(1.95,2.1-2.4x),&x\le1.1,\\
+  -x,&x>1.1 .
+ \end{cases}
+ \end{gathered}
+\end{equation}
+The last case follows at once from Eq.~(\mainref{eq:energy}).
+
+\paragraph*{Near zero.}
+For $0<x\le0.001$, the solution $U=z\Phi$ starts from
+$(U,U_v)=(x,0.35)$ and stays positive up to $z=3$ by Sturm
+comparison. Its potential is nonnegative, and the optical phase
+to that point is at most
+$3+0.65x\log(3/(0.35x))<\pi-\arctan(x/0.35)$.
+Riccati comparison with unit speed then gives
+\[
+ \begin{aligned}
+ 0\le\Phi(u)&\le\frac{\sin(u-x)+x\cos(u-x)}{u}\\
+ &\le\operatorname{sinc}u+x^2/2\qquad (x\le u\le3).
+ \end{aligned}
+\]
+For the last inequality differentiate the numerator in $x$.
+Compare the loss integral of Eq.~(\mainref{eq:energy}) at infinity with
+$3\int_0^\infty(1-\operatorname{sinc}^2 u)\,du/u^2=\pi$.
+The losses in this comparison on $[0,x]$, $[x,3]$ and $[3,\infty)$
+are at most, respectively,
+\[
+ x,\quad
+ (4m/3)\log(3/x)+3x(1+x^2/4),\quad
+ (1+x^2)/27+2m/9.
+\]
+Use $1-\operatorname{sinc}^2 u\le u^2/3$ and, on the last interval,
+$\Phi^2\le(1+x^2)/u^2$. Their sum is less than $0.049$.
+The gain divided by $x$ is at least $0.65(\pi-0.049)-x>2$.
+
+\paragraph*{The middle interval.}
+For $0.001\le x\le1.1$ we use the integer verifier
+\texttt{schwarzschild.cpp}. Integrating the inequality
+$\mathcal E_z\le m\mathcal E/z^3$ gives
+$\mathcal E(\infty)\le\mathcal E(4)/(1-m/32)$.
+For $X=(\Phi,-\Phi_v)$ integrate the contracting system
+\[
+ X_z=\begin{pmatrix}0&-1/g_s\\1/g_s&-2/z\end{pmatrix}X .
+\]
+The verifier uses fixed-point intervals at scale $2^{54}$, steps
+$\Delta\le(z-m)/8$ and degree 28 Taylor series in the normalized
+step. Multiplying by $z-m$ and expanding $1/z$ by a geometric
+series gives the coefficient recurrences. On the complex circle
+of radius four in step units the integrated matrix norm along a
+radius is at most $1.5z+2\le8$. Indeed the radius in $z$ is at
+most $(z-m)/2$, the modulus of $1/g_s$ at most $3z/(z-m)$ and
+$2/|z_{\rm complex}|\le4/z$. The starting norm is checked below
+two. Cauchy's estimate bounds the omitted series at one by
+$2e^8/(3\cdot4^{28})$. Recentering costs at most
+$\sqrt2(5001)2^{-54}$ per step. Contraction sums both errors
+over at most 100 steps. The deduction $10^{-7}$ in the final
+gap covers this error since the map to $(U,U_v)$ at four has
+norm below five.
+
+For interpolation, differentiation and real contraction give
+\[
+ \|\partial_x X(4)\|\le1/0.35+0.65\int_x^4
+            \frac{z\,dz}{(z-m)^2}<10.2 .
+\]
+The first term includes movement of the starting wall. With
+$\mathcal E(4)\le1+x^2$ the absolute derivative of
+$1-x\min(1.95,2.1-2.4x)-\mathcal E(4)/(1-m/32)$ is below 170
+on either smooth piece. Successive sample separations are at most
+$x/3000$. All 21,013 samples pass with gap at least $0.074 x$
+after the deduction, exceeding $170x/3000$. The first sample
+is just below $0.001$ and the final step covers $1.1$.
+
+\paragraph*{Integration and conclusion.}
+Set $M_1=c_0+c_2 k^2(1+k^2/50)$ and $F_1=kY(ka)$.
+The gain in $N_s/P_1$ over one, divided by $a$, is bounded below by
+\[
+ \frac{F_1/(1-aF_1)-aM_1}{1+a^2 M_1}.
+\]
+In each bin of width $0.01$ up to 32 take the minimum $Y$ over
+the possible $ka$ range and the lower $k$ for positive $Y$ or
+the higher for negative $Y$. The fraction $F_1/(1-aF_1)$
+increases in both variables. Subtract the largest $aM_1$.
+For a positive numerator use the largest denominator and for a
+negative one the smallest. Bound the Planck density by numerator
+and denominator endpoints separately, using
+$k^3/(e^k-1)\le k^2$ in the first bin. Since $c_0\le250$ and
+$c_2\le13$, the omitted negative tail is bounded by
+\[
+ 0.042\int_{32}^\infty p(k)(250+14k^2+0.26k^4)\,dk<10^{-6}.
+\]
+The verifier deducts $0.00011$. After Eq.~\eqref{eq:certified-loss}
+the smallest certified gain per $a$ exceeds $0.7918$.
+Rounding the verified coefficient down to $0.70$ yields
+\[
+ \mathcal P_0>1+0.70a\ge1+0.70(2.28)\frac{\tau}{4\pi}>1+\tau/8 .
+\]
+This completes the computer-assisted part of the proof.

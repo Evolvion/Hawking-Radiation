@@ -1,0 +1,147 @@
+\section{Cold dipole power on the comparison families}
+\label{sec:dipole-match}
+
+We consider Reissner--Nordstr\"om and the smoothed family
+of Sec.~\mainref{sec:cold-realization} at $\lambda_*$. In horizon
+units set $w=tk$, $a=w/\tau=k/(4\pi)$ and $\delta=\tau/A_0$,
+with $A_0$ the core lapse at each temperature. Fix $k>0$.
+Normalize the ingoing horizon amplitude to one. The dipole
+equation is
+\begin{equation}\label{eq:dip-wave}
+ (r^2g\phi_r)_r+(w^2r^2/g-2A)\phi=0 .
+\end{equation}
+We match this solution to the static field $u$ of
+Sec.~\mainref{sec:dipole-families} and then to a free dipole.
+
+\paragraph*{Charged core.}
+Put $z=(r-1)/\delta$ and $p=z(1+z)$. On $1<r\le2$,
+\[
+ (p\phi_z)_z+\left[\frac{a^2(1+\delta z)^4}{p}-2\right]\phi=0 .
+\]
+At $\delta=0$ the ingoing solution is
+\[
+ U(z)=\left(\frac{z}{1+z}\right)^{-ia}(1+bz),
+ \qquad b=\frac{2}{1-2ia}.
+\]
+Choose the phase of $\phi$ to agree at the horizon. On $0<z\le1$
+use $v=\log[z/(1+z)]$. The pair $U,\overline U$ and their
+$v$ derivatives are bounded and their Wronskian has modulus $2a$.
+The perturbation in the equation in $v$ is
+$a^2[(1+\delta z)^4-1]$, with $L^1(dv)$ norm $O_k(\delta)$.
+Variation of constants therefore gives an $O_k(\delta)$ error
+in both data at $z=1$.
+
+On $1\le z\le1/\delta$ put $X=(\phi,z\phi_z)^\top/z$.
+Differentiation in $\log z$ gives a system with matrix
+\[
+ \begin{pmatrix}
+ -1&1\\
+ 2z^2/p-a^2(1+\delta z)^4z^2/p^2 &-zp'/p
+ \end{pmatrix}.
+\]
+This differs by $O_k(\delta/z)$ from the matrix at $\delta=0$
+and by $O_k(1/z)$ from the constant matrix
+\[
+ D=\begin{pmatrix}-1&1\\2&-2\end{pmatrix}
+\]
+with eigenvalues $0,-3$.
+Since $e^{sD}$ is bounded for $s\ge0$ and the remainders
+are integrable in $\log z$, Gronwall's inequality keeps the
+error in $X$ at $O_k(\delta)$ up to $z=1/\delta$. Thus
+$\delta(\phi,\phi_r)\to b(1,1)$ at $r=2$.
+
+\paragraph*{Static propagation.}
+On each fixed $[2,R]$ the fields $A,g$ converge uniformly and
+$g$ stays bounded away from zero. Using $(\phi,r^2g\phi_r)$
+in Eq.~\eqref{eq:dip-wave} gives $\delta\phi\to bu$ in $C^1$.
+The static solution is positive and increasing because
+$(r^2g_{\rm lim}u')'=2A_{\rm lim}u$. In the charged case
+$u=r-1$ everywhere. On the limiting Schwarzschild tail,
+\begin{align*}
+ u&=B_1(r-\mu/2)+C_1 Q_1(2r/\mu-1),\\
+ Q_1(x)&=\frac{x}{2}\log\frac{x+1}{x-1}-1 .
+\end{align*}
+Here $\mu$ is the limiting mass parameter. The second solution
+decays as $r^{-2}$, so $B_1>0$.
+
+\paragraph*{Exterior matching.}
+For $R$ beyond the layer, on $R\le r\le1/w$ the system for
+$\delta(\phi,r\phi_r)^\top/r$ in $\log r$ has matrix
+\[
+ D+\begin{pmatrix}0&0\\-(wr)^2&0\end{pmatrix}+O(1/r).
+\]
+Indeed $A=1$, $g=1+O(1/r)$ and $rg'=O(1/r)$ uniformly.
+Omitting the last term gives the flat equation. Its regular
+solution with the required slope is
+$\delta\phi_{\rm flat}=3bB_1 j_1(wr)/w$, where
+$j_1(s)=\sin(s)/s^2-\cos(s)/s$.
+Since $j_1(s)\sim s/3$, the scaled data differ at $R$ by
+$O_k(1/R)+o_{w\to0}(1)$ for fixed $R$. The integral of
+$(wr)^2$ in $d\log r$ is at most $1/2$ and the omitted term
+has integral $O(1/R)$. The same error bound therefore holds
+at $r=1/w$. Take $w\to0$ and then $R\to\infty$.
+
+For $r\ge1/w$ set $\xi=1+w[r_*(r)-r_*(1/w)]$ and
+$Y=w^2\delta r\phi$. The preceding data for $Y,Y_\xi$ at
+$\xi=1$ converge to those of $3bB_1\xi j_1(\xi)$.
+In $Y_{\xi\xi}+(1-V_1/w^2)Y=0$ the potential tends to
+$2/\xi^2$ in $L^1[1,\infty)$. Indeed $wr\to\xi$ pointwise and
+$wr\ge1+(\xi-1)/4$ since $g\ge1/4$ on the tail.
+Removing the free rotation leaves an integrable matrix, so
+the incoming coefficient converges by variation of constants.
+As $\xi j_1(\xi)=-\cos\xi+O(1/\xi)$, its limiting modulus
+for $Y$ is $3|b|B_1/2$. Flux conservation gives
+\[
+ \Gamma_1(T_H k)\sim
+ \frac{w^4\delta^2}{9B_1^2}(1+4a^2).
+\]
+
+\paragraph*{Thermal average.}
+The geometric series in Sec.~\mainref{sec:angle} of the article
+bounds $D_1(w)/\tau^4$ by $Ck^2(1+k)^2$ at small $w$ and
+the sum starting at $\ell=2$ by $Cw^4(w+\delta)^4$ before
+division by $\tau^4$. At larger $w$ the thermal tail is
+exponentially small by Eq.~(\mainref{eq:attainment-angular}).
+The $\ell\ge2$ power is therefore $O(\tau^8)$. For the three
+dipole states, dominated convergence in
+Eq.~(\mainref{eq:flux-normalized}) gives
+\begin{align*}
+ \lim_{\tau\to0}\frac{\mathcal P_{\rm tot}-\mathcal P_0}{\tau^4}
+ &=\frac{5}{64\pi^6(A_{\rm c}B_1)^2}
+ \int_0^\infty\frac{k^5(1+k^2/(4\pi^2))}{e^k-1}\,dk\\
+ &=\frac{41}{2016(A_{\rm c}B_1)^2}.
+\end{align*}
+Here $A_{\rm c}=\lim A_0$ and the two moments are
+$5!\,\zeta(6)$ and $7!\,\zeta(8)$.
+
+\paragraph*{Numerical check.}
+We integrate the static equation across the limiting layer in
+\texttt{dipole.cpp} and eliminate $Q_1$ at the outer edge.
+Increasing the number of Runge--Kutta steps from 128 to 256
+changes $B_1$ by less than $3\times10^{-12}$. For $\tau>0$ we
+integrate Eq.~\eqref{eq:dip-wave} and match to the outgoing wave
+using the Wronskian. Table~\ref{tab:dipole} uses the layer before
+smoothing, which has the same static limit. On refinement we
+double the Gauss order from 48 to 96, raise the cutoff in $k$
+from 52 to 56 and halve the radial step. The largest change
+is below $4\times10^{-11}$. These checks use floating-point
+arithmetic.
+
+\begin{table}[htbp]
+\caption{\label{tab:dipole}Power in the three dipole states,
+in units of $4P_{\rm BB}\tau^4$. The last row uses the static
+formula.}
+\begin{ruledtabular}
+\begin{tabular}{ccc}
+$\tau$ & Reissner--Nordstr\"om & Cold layer\\
+\hline
+$10^{-2}$ & 0.02141229 & 0.02222295\\
+$3\times10^{-3}$ & 0.02064809 & 0.02144371\\
+$10^{-3}$ & 0.02043968 & 0.02123190\\
+$10^{-4}$ & 0.02034748 & 0.02113831\\
+$10^{-5}$ & 0.02033832 & 0.02112902\\
+\hline
+Limit & 0.02033730 & 0.02112799\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}

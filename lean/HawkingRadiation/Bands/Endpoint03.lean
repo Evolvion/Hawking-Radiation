@@ -1,0 +1,15 @@
+import HawkingRadiation.PackSlice
+
+/-! # The signed endpoint response, bins 10 through 15 -/
+
+namespace HawkingRadiation.Pack.Bands
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 8192
+set_option exponentiation.threshold 50000
+set_option Elab.async false
+
+def endpoint03 : Slice .endpoint 10 16 := by
+  run_tac Replay.verify .endpoint 10 16
+
+end HawkingRadiation.Pack.Bands

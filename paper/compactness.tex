@@ -1,0 +1,189 @@
+\section{The thermal scale of a nearly minimizing exterior}
+\label{sec:compact}
+
+The radius $R$ resolves the wavelength of the radiation. The horizon
+shrinks to $R=0$ on this scale. Matter may drift with the temperature,
+so passing to a fixed background in a low-frequency formula is
+unjustified.
+
+\begin{proposition}[Thermal scale]\label{prop:leading}
+Every cold sequence with $t_n\downarrow0$ satisfies
+$\liminf\mathcal P_0\ge1$. If $\mathcal P_0\to1$, then $g_n(R)\to1$
+locally uniformly on $0<R<\infty$.
+\end{proposition}
+
+The proof is analytic. It needs no uniform control of narrow spectral
+peaks at a moving wall.
+
+\subsection{Finding a reflecting wall}
+
+Take a subsequence realizing a finite limit of $\mathcal P_0$.
+For dyadic $b=2^{-j}$ with $2t<b\le1/4$ let
+\[
+ \ell_j=\int_b^{2b}\frac{dR}{g},\qquad T_j=T(b/2,4b).
+\]
+We claim that
+\begin{equation}\label{eq:dyad}
+ \sum_j\min(1,\ell_j^2)\le C_2
+\end{equation}
+uniformly along the sequence. To see the cost of a long optical
+interval, fix $k$ and start the transfer on the expanded annulus with
+a maximizing real unit vector. Write its components as $(u_1,u_2)$
+and set $L=1-\|T_j\|^2$. By Eq.~\eqref{eq:transfer},
+$4\int u_2^2\,d\log R=L$. Between any two points the deviation from
+free rotation is bounded by $\sqrt{L\log 8}$, by Duhamel's formula
+and Cauchy--Schwarz. For $R_1\in[b/2,b]$, $R_2\in[2b,4b]$,
+$\theta=k(y(R_2)-y(R_1))$ therefore satisfies
+\[
+ \begin{aligned}
+ |u_1(R_1)\sin\theta|&\le |u_2(R_1)|+|u_2(R_2)|+\sqrt{L\log8},\\
+ 1-u_1(R_1)^2&\le L+u_2(R_1)^2 .
+ \end{aligned}
+\]
+Average $\sin^2\theta$ in both logarithmic radii, then over
+$1\le k\le2$. Since $\int_1^2\sin^2(kz)\,dk\ge c\min(1,z^2)$
+by continuity and its two endpoint limits, the result gives
+$\int_1^2 L\,dk\ge c'\min(1,\ell_j^2)$.
+
+In each residue class of $j$ modulo three the expanded annuli
+have disjoint interiors. The full transfer $T$ up to $R=1$ has
+$\det T=t^2\le\|T\|^2$. By Eq.~\eqref{eq:wall} and the uniform bound
+on the outgoing row there,
+\[
+ D^{-1}\le C_3\|T\|^2\le C_3\prod_{j\ {\rm in\ class}}\|T_j\|^2 .
+\]
+The losses in that class thus sum to at most $\log(C_3D)$.
+Integrating on $[1,2]$ proves Eq.~\eqref{eq:dyad}, since the Planck
+density is bounded below there and $\langle D\rangle$ is bounded.
+
+Extract a diagonal subsequence on which each truncated summand
+converges. Its limits are summable. We can choose $J_n\to\infty$
+so slowly that $a=2^{-J_n}$ satisfies $t/a\to0$, and the errors
+in the first $J_n$ summands have sum tending to zero. Consequently
+for dyadic $d\downarrow0$,
+\begin{equation}\label{eq:tiny}
+ \lim_{d\downarrow0}\limsup_n L_n(d)=0,\qquad
+ L_n(d)^2=\sum_{a\le2^{-j}<d}\ell_j^2 .
+\end{equation}
+Indeed, eventually no summand on this tail reaches the truncation.
+
+For bounded real or imaginary $k$, $\Phi_a$ stays close to one up
+to a sufficiently small $d$. Its integral equation is
+\[
+ \Phi_a(R)=1-k^2\int_a^R\int_a^u
+          (v_1/u)^2\Phi_a(v_1)\,dy(v_1)\,dy(u).
+\]
+The double integral operator has sup norm at most $C_4 L_n(d)^2$.
+On dyads separated by $j$ steps the kernel is bounded by $4\cdot4^{-j}$,
+and one sums by Cauchy--Schwarz. The corresponding single weighted
+integral has bound $C_4 L_n(d)$. For the second transfer column
+replace the source one by $k\int_a^R(a/u)^2dy(u)$, with vertical
+source $(a/R)^2$. Thus the second column tends to zero at every
+fixed $d$ for real $k$ in a compact interval. First estimate it at
+a smaller dyad by these bounds, then contract to $d$ and send the
+smaller dyad to zero.
+
+On any compact frequency interval in $(0,\infty)$ choose $d$ small
+enough for $\Phi_a(d)\ge1/2$. The row $C_d$, regarded as a real
+two-by-two map, is bounded with determinant of magnitude $k^2d^2$.
+Since $C_a=C_d T(a,d)$, the first entry of $C_a$ stays away from zero
+and the second tends to zero. It follows from Eq.~\eqref{eq:wall} that
+\begin{equation}\label{eq:compactD}
+ D\ge N_a-o(1)\qquad\text{locally uniformly for }k>0 .
+\end{equation}
+
+\subsection{Passing to heat without assuming uniform spectral tails}
+
+The small wall can support large peaks outside a chosen frequency
+interval. We sample first at a fixed $b>0$. There
+$|\Phi_a(b,k)|\le1$ for real $k$, and Eq.~\eqref{eq:diag} bounds the
+spectral integral with weight $(1+k^2)^{-1}$. The high-frequency
+tail with weight $f_0(k)$ is therefore uniformly negligible.
+For $k<\epsilon$, use the same bound at $s=\epsilon$, obtaining a
+cost $O(\epsilon/b^2)$. It follows from Eq.~\eqref{eq:compactD} that,
+for any continuous $0\le h_1\le h$ compactly supported in $u>0$,
+\begin{equation}\label{eq:fixed-b}
+ \lim_n\mathcal P_0\ \ge\
+ \frac{\pi}{2I}\limsup_n\int h_1(u)K_a(b,u)\,du .
+\end{equation}
+
+Fix a dyad $d>b$. Subtract the heat kernel of $[a,d]$ with a
+Dirichlet endpoint at $d$ and the same reflecting wall $a$.
+Denote the difference at $b$ by $\mathcal R_b$. Its Laplace
+transform in heat time at $s^2$ is
+\begin{equation}\label{eq:residue}
+ \widehat{\mathcal R}_b(s^2)=
+ \left(\frac{\Phi_a(b,is)}{\Phi_a(d,is)}\right)^2 G_a(d;s) .
+\end{equation}
+Indeed, the resolvent correction solves the homogeneous left problem
+in both variables with boundary value $G_a(d;s)$ at $(d,d)$.
+The quotient in parentheses is the transform of a probability
+measure. It solves the left equation with value one at $d$.
+Differentiation in $s^2$ and the maximum principle with homogeneous
+boundary data for each derivative give alternating signs, and its
+value at zero is one. Thus $\mathcal R_b$ is a positive convolution.
+The subtracted diagonal heat kernel is nonnegative as well.
+
+At fixed $d$ the right side of Eq.~\eqref{eq:fixed-b} can now use
+$\mathcal R_a$ in place of $K_a(b,\cdot)$. First discard the
+Dirichlet term. The measures $e^{-u}\mathcal R_b(u)\,du$ and
+$e^{-u}\mathcal R_a(u)\,du$ have mass at most $1/d^2$ by
+Eq.~\eqref{eq:diag}. Their moments in $e^{-u}$ differ by quantities
+tending to zero as $b\downarrow0$ after $n\to\infty$, by
+Eqs.~\eqref{eq:residue} and~\eqref{eq:tiny}. Polynomial approximation on
+$[0,1]$ applies to the test $e^u h_1(u)$.
+
+\subsection{A persistent defect has positive cost}
+
+Replace the exterior $R\ge d$ by a faster model, leaving $[a,d]$
+unchanged. We use $v=1$, or $v=1+\sigma$ on a fixed slab $[D_1,2D_1]$
+and one elsewhere, with $0<\sigma\le1/2$ and $2d<D_1$.
+Use the slab only when the true $v$ dominates it.
+By Lemma~\ref{lem:heat}, the wall residual $\mathcal R_a$ can only
+decrease under this replacement, because the subtracted Dirichlet
+term is common. For the model, Eq.~\eqref{eq:residue} at $b=a$ writes
+the residual as the convolution of the model diagonal at $d$ with a
+probability of transform $\Phi_a(d,is)^{-2}$. The latter concentrates
+at zero by Eq.~\eqref{eq:tiny} as $d\downarrow0$ after $n\to\infty$.
+For a lower bound one may remove this delay. In detail, integrate
+against $\min_{0\le v_1\le\eta}h_1(u+v_1)$ on the diagonal and
+multiply by the probability of delay at most $\eta$, then let
+$\eta\downarrow0$ after the limits.
+
+We explain why this last operation is harmless even though the
+resolvent at $d$ diverges. Denote the model resolvent at $d$ with
+the left interval omitted by $G_d^R(s)$, imposing Neumann data at
+$d$. It satisfies $G_d^R(s)\le\int_d^\infty v\,dR/R^2\le 1.5/d$
+by the zero-energy solution. The full model diagonal is
+\begin{multline*}
+ \left(\frac{1}{G_d^R(s)}
+  +s^2\int_a^d R^2\,\frac{\Phi_a(R,is)}{\Phi_a(d,is)}\,dy\right)^{-1}\\
+ =G_d^R(s)+O_s(L_n(d)).
+\end{multline*}
+The ratio is at most one, and the integral is $O(d^2 L_n(d))$.
+For the flat exterior $G_d^R(s)=1/[d(1+sd)]$. The slab adds a
+nonnegative completely monotone difference in $s^2$ bounded by
+$\int_{D_1}^{2D_1}\sigma\,dR/R^2$, by Eq.~\eqref{eq:variation}.
+For the diagonal heat measures multiplied by $e^{-u}-e^{-2u}$,
+masses are therefore uniformly bounded in the iterated limit and
+all moments in $e^{-u}$ agree up to vanishing errors. Polynomial
+approximation again gives agreement for tests on compact positive
+heat times. In particular removing the delay in the lower bound
+costs nothing in the limit.
+
+The flat right wall has $N_d=(1+k^2d^2)^{-1}$ and limiting heat
+density $1/(2\sqrt\pi\,u^{3/2})$. For a slab the excess has a
+uniformly positive integral against any fixed nonzero, continuous,
+nonnegative test of compact support at positive heat times, for
+all sufficiently small $d$. Indeed apply Lemma~\ref{lem:slab}
+with $a=d$, $B=D_1$ and $v_0=1$. The joint limit allows us to
+choose a sufficiently small fixed height $\theta\le\sigma$, then
+use monotonicity for the full height $\sigma$.
+
+Exhausting $h$ by the tests $h_1$ in Eq.~\eqref{eq:fixed-b} now gives
+$\lim\mathcal P_0\ge1$, with a strict increase for any such slab by
+positivity of $h$. If $g_n(D_1)\le1-\epsilon$ along a subsequence,
+Eq.~\eqref{eq:mass-g} supplies the slab with $\sigma=\epsilon/2$.
+The same monotonicity makes pointwise convergence to one uniform
+on compact intervals, by bounding $R(1-g_n)$ at their right end.
+This proves Proposition~\ref{prop:leading}.

@@ -1,0 +1,369 @@
+\section{Transmission and power at fixed temperature}\label{sec:response}
+
+\subsection{Integrated transmission loss}\label{sec:trace}
+
+At fixed area and temperature define the logarithmic loss of a
+single partial wave by
+\[
+ \mathcal J_\ell=\int_0^\infty-\log\Gamma_\ell(T_H k)\,dk .
+\]
+Write $\Gamma(k)=\Gamma_0(T_H k)$ for the spherical mode.
+Set $q=1-\tau$ and write $F_\tau=(1-1/r)(1-q/r)$ for the
+Reissner--Nordstr\"om speed. The two nonnegative controls
+\begin{equation}\label{eq:controls}
+ c=A'=\frac{A(E+P)}{rf},\qquad d=\frac{2A(E-S)}r
+\end{equation}
+measure the increase in lapse and the deficit of tangential
+pressure from the energy density. Both vanish for
+Reissner--Nordstr\"om.
+
+\begin{proposition}[Logarithmic loss]\label{prop:trace}
+At fixed $0<\tau\le1$, for every $\ell=0,1,\ldots$,
+\begin{align}
+ \mathcal J_\ell
+ &=\frac{2\pi^2}{\tau}\int_1^\infty
+          \frac{g(r)+\ell(\ell+1)A(r)}{r^2}\,dr
+ \nonumber\\
+ &\le \frac{\pi^2}{3\tau}\big[2+\tau+6\ell(\ell+1)\big]
+ =:M_\ell(\tau).
+ \label{eq:log-trace}
+\end{align}
+Equality for any one $\ell$ characterizes the Reissner--Nordstr\"om
+metric. Every other exterior has greater transmission on a set
+of positive measure in each partial wave. In a wave that carries
+less power it also has smaller transmission on a set of positive
+measure.
+
+For the spherical mode, along every cold sequence attaining the
+optimal linear coefficient for either power, one eventually has
+\begin{equation}\label{eq:fixed-band}
+ \int_{10^{-4}}^{100}
+ \log\frac{\Gamma(w/t)}{\Gamma_{\rm RN}(w/t)}\,dw>10^{-3},
+ \qquad w=\omega r_h .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For the potential in Sec.~\ref{sec:attainment-scattering} put
+$\mathcal D=\partial_{r_*}-g/r$. Then
+\[
+ -\partial_{r_*}^2+V_\ell
+ =\mathcal D^\dagger\mathcal D+\ell(\ell+1)Ag/r^2 .
+\]
+Thus there are no negative eigenvalues. The potential is real
+and integrable in $r_*$ by Eq.~\eqref{eq:tail} and
+$\int_1^\infty A\,dr/r^2\le1$. At positive frequencies
+$0<\Gamma_\ell\le1$. The first trace formula for integrable
+potentials~\cite{Hryniv} gives
+$t\mathcal J_\ell=(\pi/2)\int V_\ell\,dr_*$, since $w=tk$.
+For related scattering moments see Ref.~\cite{Lenzi}.
+Using $dr_*=dr/g$ and integrating $g'/r$ by parts gives
+the identity in Eq.~\eqref{eq:log-trace}. The same potential
+integral appears in Ref.~\cite{Dirty}. Fixing the temperature
+sharpens its upper bound in horizon units from
+$\ell(\ell+1)+1/2$ to $\ell(\ell+1)+(2+\tau)/6$.
+The Supplemental Material also derives the $\ell=0$ identity
+directly from radial transfer.
+
+For the geometric inequality define
+\[
+ U(r)=\frac{g/2+A(1+2P)/6+A/3}{r}+\frac{1-A}3 .
+\]
+Then $U(1)=(2+\tau)/6$ and $U\ge0$, since
+$U=g/r+D_1/(6r)+(1-A)/3$ with $D_1=A[3(1-f)+2P]\ge0$
+by Eq.~\eqref{eq:dip-identity}. Direct differentiation gives
+\begin{equation}\label{eq:trace-defect}
+ -U'=\frac{g}{r^2}+\frac{(r-1-f)c+d}{3r} .
+\end{equation}
+The second term is nonnegative since $f\le1-1/r<r-1$ for
+$r>1$. Hence $\int_1^\infty g\,dr/r^2\le(2+\tau)/6$.
+Together with $A\le1$ this proves the bound for every $\ell$.
+Equality requires $c=d=0$ throughout the exterior. Thus
+$A=1$, $S=E=-P$ and $(r^2P)'=0$. The temperature and horizon
+conditions give $f=F_\tau$, which saturates both bounds.
+
+Strict inequality for $\mathcal J_\ell$ requires increased
+transmission on a set of positive measure for that $\ell$.
+Lower power in the same wave requires a decrease elsewhere,
+since the thermal weight is positive.
+
+To locate the increase in the spherical mode, put
+\begin{equation}\label{eq:defect}
+ \mathfrak d=\frac{2+\tau}6-\int_1^\infty g(r)\,\frac{dr}{r^2}.
+\end{equation}
+Over $0<w<\infty$ the integral in Eq.~\eqref{eq:fixed-band}
+equals $(\pi/2)\mathfrak d$. For $r\ge4$ we have
+$(r-1-f)/(3r)\ge(1-1/r)^2/3\ge3/16$. Integrating
+Eq.~\eqref{eq:trace-defect} gives
+\[
+ \mathfrak d\ge\frac{3}{16}[1-A(4)] .
+\]
+On a minimizing sequence $A(4)\to A_0=0.982035\ldots$,
+so $\mathfrak d>0.003$ eventually. In fact $\mathfrak d$
+has a universal limit by fixed-radius convergence and
+$0<g\le1$.
+
+It suffices to bound the omitted integrals of
+$-\log\Gamma_{\rm RN}$. At $0<w<1$ take the wall at $a=1/k$.
+The free energy estimate in Eq.~\eqref{eq:tail} gives
+$\|C_a\|^2\le6e^3$ since $ka=1$. The row identity after
+Eq.~\eqref{eq:wall} then gives $\Gamma\ge(w/100)^2$.
+The loss below $b=10^{-4}$ is at most
+$2b[1+\log(100/b)]<0.00298$.
+
+At high frequency use the one-dimensional transmission bound
+of Refs.~\cite{VisserBound,SchwarzschildBound}. For
+Reissner--Nordstr\"om, $V_0\ge0$ and
+$\int V_0\,dr_*=(2+\tau)/6$, hence
+\[
+ -\log\Gamma_{\rm RN}(w/t)
+ \le 2\log\cosh\frac{2+\tau}{12w}
+ \le\frac{1}{16w^2}.
+\]
+Indeed, the real transfer of the reduced field and its
+derivative divided by $w$ has determinant one and largest
+singular value $e^u$ with $u\le\int |V_0|\,dr_* /(2w)$ by
+the free energy estimate. Matching the two free ends gives
+$\Gamma^{-1}=(2+e^{2u}+e^{-2u})/4$. The loss above $100$
+is at most $1/1600$. Subtracting both estimates from
+$0.003\pi/2$ proves Eq.~\eqref{eq:fixed-band}.
+\end{proof}
+
+The lower end of Eq.~\eqref{eq:fixed-band} grows as $10^{-4}/t$
+in thermal units. The gain therefore occurs beyond any fixed
+thermal band in Eq.~\eqref{eq:bands} as $t\to0$.
+
+\begin{corollary}[Gap between the infima]\label{cor:gap}
+Let $f_0(k)=k/(e^k-1)$. For $0<\tau\le1$ define $z>0$ by
+\[
+ \int_0^z\log\frac{f_0(k)}{f_0(z)}\,dk=M_1(\tau).
+\]
+At fixed area and temperature,
+\begin{gather*}
+ \inf\mathcal P_{\rm tot}-\inf\mathcal P_0\ge\mathcal G(\tau)>0,\\
+ \mathcal G(\tau)=\frac{180}{\pi^2\tau^2}
+ \left[z f_0(z)+\int_z^\infty f_0(k)\,dk\right].
+\end{gather*}
+\end{corollary}
+
+\begin{proof}
+The integral defining $z$ vanishes at zero. Its derivative
+$-zf_0'(z)/f_0(z)$ is positive and asymptotic to $z$ at infinity,
+so the solution is unique. Set $m=f_0(z)$ and
+\[
+ T(k)=\Gamma_1(T_H k),\qquad T_*(k)=\min\{1,m/f_0(k)\}.
+\]
+At each $k$ the function $f_0(k)u-m\log u$ on $0<u\le1$ has
+its minimum at $u=T_*(k)$. Since $\int_0^\infty-\log T_*\,dk=M_1(\tau)$,
+\[
+ \int_0^\infty f_0(k)[T(k)-T_*(k)]\,dk
+ \ge m[M_1(\tau)-\mathcal J_1]\ge0 .
+\]
+By Eq.~\eqref{eq:flux-normalized} the three dipole states together contribute
+$180\int_0^\infty f_0T\,dk/(\pi^2\tau^2)$, hence at least
+$\mathcal G(\tau)$. All higher terms are nonnegative. Taking
+the infimum in $\mathcal P_{\rm tot}\ge\mathcal P_0+\mathcal G(\tau)$
+proves the claim.
+\end{proof}
+
+The function $T_*$ minimizes the dipole power under the sole
+constraints $0<T\le1$ and $\mathcal J_1\le M_1(\tau)$. We make
+no claim that an exterior realizes $T_*$. The Supplemental
+Material gives an elementary bound on $\mathcal G(\tau)$.
+For the rest of this section we study the spherical mode.
+
+\subsection{Two independent variations}
+
+Fix $1<a<b<\infty$ and require $c,d$
+to vanish outside $[a,b]$. This leaves the parameters of the
+charged core and tail free. The size of a variation is
+$\epsilon=\int_a^b(c+d)\,ds$.
+
+The two speed responses at radius $r$ to unit changes at $s$ are
+\begin{align}
+ r^2h_c&=
+ \begin{cases}
+  -(r-1)^2,&r<s,\\
+  (s-1)[2r(1-2q/s)-4s+1+5q],&r\ge s,
+ \end{cases}\nonumber\\
+ r^2h_d&=-2s(r-s)_+.
+ \label{eq:speed-response}
+\end{align}
+Let $w=tk$. Use the normalization of Sec.~\ref{sec:transfer}
+in horizon coordinates, so that $\phi\sim e^{-iwr_*}$ at the
+horizon and $r\psi\sim e^{iwr_*}$ at infinity. Denote the
+charged geometry by 0 and the competitor by 1. Put
+\begin{align*}
+ C_j&=(-r^2\psi_{j,r_*},wr^2\psi_j),\qquad
+ Y_j=(\phi_j,\phi_{j,r_*}/w)^\top,\\
+ L_j&=C_0Y_j,\qquad
+ \mathcal H_j=|L_j|^{-2}\Re\frac{C_0JY_j}{L_j},
+\end{align*}
+where $J(z,p)^\top=(p,-z)^\top$. Each derivative uses the
+tortoise coordinate of its own geometry. Define
+\begin{equation}\label{eq:response-kernel}
+ K_i(\tau,s)=
+ 2\left\langle w\int_1^\infty
+ \mathcal H_0(k,r)\frac{h_i(r,s)}{F_\tau(r)^2}\,dr\right\rangle ,
+ \quad i=c,d .
+\end{equation}
+
+\begin{proposition}[First variation]\label{prop:response}
+For each of the two kernels, the dependence on $s>1$ at fixed
+temperature and on $0<\tau\le1$ at fixed radius is continuous.
+For fixed $\tau$ and a fixed annulus,
+\begin{equation}\label{eq:response}
+ \mathcal P_0-\mathcal P_{0,\mathrm{RN}}
+ =\int_a^b(K_c c+K_d d)\,ds+o(\epsilon)
+\end{equation}
+uniformly over admissible profiles, including concentrating
+sequences.
+
+Suppose now that $0<\tau<1$. Local minimality requires both
+kernels to be nonnegative throughout the annulus. Strict
+positivity of both gives
+$\mathcal P_0-\mathcal P_{0,\mathrm{RN}}\ge m\epsilon$
+for some $m>0$ at sufficiently small size. A negative value of
+either gives smooth finite-mass exteriors of arbitrarily small
+positive size with lower power.
+\end{proposition}
+
+\begin{proof}
+Set $B=r^2Q$, $X=rg$ and $Z=AB$. The field equations give
+\begin{align}
+ X'&=A-Z/r^2-rfc,\qquad Z(1)=A(1)-\tau,\nonumber\\
+ Z'&=r^2[(1-5f)c+2d],\qquad X(1)=0 .
+ \label{eq:response-fields}
+\end{align}
+To see the effect of fixing $\tau$, differentiate
+$X(s)+(r-s)A(s)+(1/r-1/s)Z(s)$ in $s$ and integrate from
+1 to $r$. Use $1-A(1)=\int c$. The result is the exact identity
+\[
+ g-F_\tau=\int_a^b\big[\widehat h_c(r,s)c(s)+h_d(r,s)d(s)\big]\,ds,
+\]
+where $\widehat h_c=h_c$ for $r<s$ and for $r\ge s$,
+\[
+ r\widehat h_c=-\frac{(s-1)^2}s-sf(s)
+             +[1-s^2+5s^2 f(s)](1/s-1/r).
+\]
+Replacing $f(s)$ by $F_\tau(s)$ gives Eq.~\eqref{eq:speed-response}.
+Indeed $f\le1$ in the identity first gives
+$|g-F_\tau|\le C\epsilon/r$ for $r\ge a$.
+Since $1-A\le\epsilon$, the replacement costs at most
+$C\epsilon^2/r$. For $1<r<a$ the speed difference is
+$-(1-1/r)^2\int c$, which vanishes quadratically at the horizon.
+With $\delta g=\int_a^b(h_c c+h_d d)\,ds$ we thus have
+\begin{align}
+ \left|1/g-1/F_\tau\right|&\le C\epsilon/r,\nonumber\\
+ 1/g-1/F_\tau&=-\delta g/F_\tau^2+O(\epsilon^2/r).
+ \label{eq:response-inverse}
+\end{align}
+Here and below the constants may depend on $a,b,\tau$.
+
+Flux gives $|L_j|^2-|\overline{C_0}Y_j|^2=4w^2$. The
+common damping terms cancel when the two transfer equations
+are paired. In particular,
+\[
+ (|L_1|^{-2})'=-2w(1/g-1/F_\tau)\mathcal H_1 .
+\]
+At the horizon the incoming columns agree up to a phase and
+$o(1)$, while the row is bounded. At infinity the outgoing
+rows agree up to a phase and $o(r)$, while $Y_1=O(1/r)$ at
+fixed $w>0$. These statements follow by removing the free
+rotations in Eq.~\eqref{eq:transfer} at the first end and using
+Eq.~\eqref{eq:tail} at the other. The endpoint values of
+$|L_1|^{-2}$ are therefore the transmission factors $D$ of
+the charged exterior and the competitor, respectively.
+
+For the dominating bound write $C_0=(F,G)$ and $z=wr$.
+At $z\ge1$ Eq.~\eqref{eq:tail} gives
+\[
+ |F|^2+|G|^2\le2(z^2+z+1)e^{3/z}\le2z^2+270z.
+\]
+Indeed for $U=r\psi_0$, $V=U_{r_*}/w$ we have
+$F=F_\tau U-zV$, $G=zU$ and $|U|^2+|V|^2\le2e^{3/z}$.
+Flux now gives $|F+iG|^2\le270z$. Inverting the two rows
+$C_0,\overline{C_0}$ gives $\|Y_j/L_j\|_1\le(|F|+|G|)/z^2$.
+Inside the real part we can replace $C_0J$ by
+$C_0(J+iI)=(F+iG)(i,1)$. For $z\le1$ propagate the bounded
+row inward from $z=1$ by contraction and use $|L_j|\ge2w$
+and $\|Y_j\|\le\sqrt2$. In particular,
+\begin{equation}\label{eq:kernel-bounds}
+ 2w|\mathcal H_j|\le
+ \begin{cases}
+ 50/w^2,& z\le1,\\
+ 5050/(w\sqrt z),& z\ge1 .
+ \end{cases}
+\end{equation}
+After multiplication by $p(k)/r$ the bound is integrable in
+both variables. For example, on $z\le1$ radial integration
+adds only $\log(1/w)$.
+
+At fixed $k,r$ the incoming column of the competitor tends to
+the charged one up to phase. Align the columns near the horizon
+and propagate their difference by contraction with source
+$w(1/g-1/F_\tau)JY_1$. Its integral in norm up to $r$ is at
+most $Cw\epsilon\log r$. Consequently
+$\mathcal H_1\to\mathcal H_0$. Integrating the exact derivative,
+using Eq.~\eqref{eq:response-inverse}, and applying dominated
+convergence along every sequence with $\epsilon\to0$ gives
+Eq.~\eqref{eq:response}. The same domination gives continuity
+in $s$ because the jump at $r=s$ affects a null set.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{responses.pdf}
+ \caption{\label{fig:response}Spherical power relative to
+ Reissner--Nordstr\"om at the same temperature $\tau$.
+ (a) Difference in $(\mathcal P_0-1)/\tau$ for the cold arc and
+ two smooth decreases of $B=r^2Q$. The cold arc crosses zero
+ near $\tau=0.0491$. (b) Response $K_c(\tau,s)$ per unit integrated
+ lapse change at radius $s$. Its sampled minimum near $s=6.4$
+ changes sign at $\tau\simeq0.05679$. (c) $K_c/(s-1)$ on a
+ logarithmic scale in $s-1$. At $\tau=0.9$ the response is
+ negative close to the horizon. Curves join numerical samples.
+ Shading marks negative values.
+ For the separate smooth lapse profile of Eq.~\eqref{eq:lapse-layer}
+ with $(s,h,L)=(6.4,0.05,10^{-4})$, the bounds in Eq.~\eqref{eq:outer-comparisons}
+ prove a crossing in $0.05675<\tau<0.05680$.}
+\end{figure*}
+
+For continuity in temperature, work on a compact subinterval
+of $(0,1]$. At a fixed $k$ the difference of the charged
+rotation rates at temperatures $u,v$ is
+\[
+ \frac{k(u-v)r^2}{4\pi(r-1+u)(r-1+v)} .
+\]
+This stays bounded down to the horizon. Continuous dependence
+on compact intervals therefore gives convergence of the
+incoming columns up to phase. For the outgoing rows start at a
+large common radius with free data. The relative error there
+tends uniformly to zero by Eq.~\eqref{eq:tail}. More explicitly,
+the ratio of the reflected to outgoing amplitudes there is
+$O((wr)^{-1/2})$. The corresponding determinant of two
+flux-normalized waves is that small at the starting radius.
+Its derivative on a fixed radial interval is bounded by the
+difference of rotation rates times a bounded product of wave
+amplitudes, since the free damping cancels for the waves
+multiplied by $r$. First let $u\to v$ and then send the starting
+radius to infinity. This gives convergence up to phase also for
+the rows. Equation~\eqref{eq:kernel-bounds} completes the
+continuity argument.
+
+Finally any smooth nonnegative pair supported on $[a,b]$ gives
+an admissible direction for $0<\tau<1$. Multiply the pair by
+a small positive parameter, recover $A$ by integration from
+infinity and solve Eq.~\eqref{eq:response-fields}. This is a
+linear system in $X,Z$ for prescribed controls. Continuous
+dependence keeps $B$ positive and $f$ bounded away from zero
+on the annulus. The inner charge is $1-\tau/A(1)\in(0,1)$,
+and the outer charge parameter remains below one, giving
+$f>0$ throughout the exterior. With $P=-B/(2r^2)$ we have
+$E=-P+rfc/A$ and $S=E-rd/(2A)$. Thus $E\ge|P|,|S|$ for
+sufficiently small amplitude, since $E$ has a positive lower
+bound on the annulus. Both ends are charged solutions and the
+mass is finite. Smooth nonnegative bumps test either kernel,
+including by approximation at the endpoints. Strict positivity
+gives the claimed growth by compactness and the uniform error
+in Eq.~\eqref{eq:response}.
+\end{proof}

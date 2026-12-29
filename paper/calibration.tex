@@ -1,0 +1,353 @@
+\section{The sharp mass--lapse inequality}
+\label{sec:mass-lapse}
+
+The two contributions to the first cold correction compete. Reducing the
+mass can also reduce the lapse at the entrance to the throat. We determine
+the least possible value of their combined cost
+\[
+ C\mu+\frac{H}{A_0},\qquad
+ C=\pi\langle k\rangle,\qquad H=12\pi-2C .
+\]
+Throughout this section \(r_h=1\) and a dot denotes \(d/d\log r\).
+Consider a sequence with \(t=r_hT_H\to0\) and \(\tau=4\pi t\).
+On the chosen diagonal sequence of radii write
+\[
+ A_0=\lim_{r\downarrow1}\lim_n A_n(r)>0,\qquad
+ \mu=\lim_{r\to\infty}\lim_n r(1-g_n(r)).
+\]
+We may assume \(\mu<\infty\). The order of these limits allows matter
+to recede to infinity along the sequence.
+
+\input{example}
+
+\subsection{A one-parameter family of supporting inequalities}
+
+For \(\lambda\in[0.59,0.63]\) and \(0\le c\le1/4\), put
+\[
+ N=2x-3+\frac{4c}{x},\qquad
+ D=4x^2-(5+4c)x+12c-\frac{8c^2}{x}.
+\]
+Let \(X=X_\lambda(c)\) be the root in \([2.3,2.9]\) of
+\begin{align*}
+ R(x,c)&=N_xD-(N-\lambda)D_x\\
+ &=-8x^2+(3+\lambda)(8x-5)\\
+ &\quad +c(-36-4\lambda+40/x)+8(\lambda-3)c^2/x^2 .
+\end{align*}
+Define
+\[
+ \begin{aligned}
+ \kappa_\lambda(c)&=\frac{N(X,c)-\lambda}{D(X,c)},\\
+ K_\lambda(c)&=\int_0^c\kappa_\lambda(v)\,dv,\\
+ G_\lambda(c)&=\int_0^c\frac{dv}{D(X_\lambda(v),v)} .
+ \end{aligned}
+\]
+Use bars for values at \(c=1/4\).
+
+\begin{lemma}\label{lem:support-polynomial}
+The root is unique and smooth in both parameters. For every \(x\ge1/2\),
+\[
+ \kappa_\lambda(c)D(x,c)-N(x,c)+\lambda\ge0,
+\]
+with equality precisely at \(x=X_\lambda(c)\).
+\end{lemma}
+
+\begin{proof}
+On the stated rectangle \(D\ge9.66\), \(D_x>0\), \(R_x<-7.7\),
+\(R_c<0\), and \(R_\lambda=D_x\). Substitution at the extreme
+parameters gives \(R(2.3,c)>0>R(2.9,c)\). Thus \(X\) maximizes
+\((N-\lambda)/D\) on this rectangle. Evaluating at \(2.8\) gives
+\(\kappa_\lambda>0.11\), and stationarity gives
+\(\kappa_\lambda=N_x/D_x\le 2/12.4<0.162\).
+For the global assertion write
+\(\kappa=\kappa_\lambda(c)\). The cubic on the left below has a
+double root at \(X\), so
+\[
+ \begin{gathered}
+ x(\kappa D-N+\lambda)
+   =4\kappa(x-X)^2(x-z),\\
+ z=\frac{2c^2+c/\kappa}{X^2}<\frac12 .
+ \end{gathered}
+\]
+This proves the inequality even where \(D\) changes sign.
+\end{proof}
+
+\begin{proposition}\label{prop:mass-lapse}
+Under the dominant energy condition, for every
+\(\lambda\in[0.59,0.63]\),
+\[
+ \mu A_0^{-\lambda}\ge
+                   2\exp(-\overline K_\lambda).
+\]
+Each supporting inequality is sharp in the cold limit.
+\end{proposition}
+
+\begin{proof}
+First work on one exterior. Use the variables
+\[
+ \begin{gathered}
+ m_2=r(1-f),\qquad Q=-2P,\\ U=\dot A/A,\qquad V=2(E-S).
+ \end{gathered}
+\]
+The field equations give
+\[
+ m_2'=2E=Q+2fU,\qquad
+ \dot Q=-2Q+(1-5f-Q)U+2V ,
+\]
+where the prime is \(d/dr\). We use \(U,V\ge0\) and \(2E\ge|Q|\).
+
+For an auxiliary pressure variable \(q\) define
+\[
+ \begin{gathered}
+ 0\le q\le q_{\max}=\min\{\max(Q,0),(1-\sqrt f)^2\},\\
+ L=m_2+rq,\qquad x=\frac rL,\qquad c=\frac{r^2q}{L^2}.
+ \end{gathered}
+\]
+Then \(x\ge1/2\) and \(c\le1/4\), since
+\(1-f+q\le2(1-\sqrt f)\) and \(1-f+q\ge2\sqrt q\).
+We prove monotonicity in \(r\) of the function
+\[
+ \mathcal F_\lambda(r)=\max_{0\le q\le q_{\max}}
+ \left\{\log L+\lambda\log A-K_\lambda(c)\right\}.
+\]
+To see why the maximum is useful, first set \(q=Q\) wherever admissible.
+Along the true pressure the equations become
+\[
+ (\log L)^{\displaystyle\cdot}=-NU+2xV,\qquad
+ \dot c=-DU+2x(x-2c)V .
+\]
+Thus the logarithmic radial derivative of the expression being maximized is
+\[
+ (\kappa D-N+\lambda)U+2x[1-\kappa(x-2c)]V .
+\]
+The first coefficient is nonnegative by Lemma~\ref{lem:support-polynomial}.
+The second is twice the partial derivative of that expression with
+respect to \(q\). At a positive maximizing right endpoint it too is
+nonnegative. This step controls the sign even at large \(x\).
+
+For completeness, fix a maximizing \(q\) at \(r\). If it is zero, the
+choice zero remains feasible and \(\log m_2+\lambda\log A\) is
+nondecreasing. Otherwise compare at \(s>r\) using
+\[
+ q_{\rm trial}(s)=\min\{q\,(r/s)^2,q_{\max}(s)\}.
+\]
+Along the first branch, the reference mass
+\(m_{\rm ref}(s)=m_2(r)+rq(1-r/s)\) keeps \(L,c\) constant.
+At \(r\), \(m_2'\ge q=m_{\rm ref}'\), and the partial derivative of the
+objective with respect to \(m_2\) is \((1+2\kappa c)/L>0\).
+Together with \(U\ge0\) this gives a nonnegative right derivative on
+the first branch. If the geometric cap is active, then for the
+reference mass its value is exactly \(q\,(r/s)^2\), since
+\[
+ 1-m_{\rm ref}(s)/s=
+ \big[1-r(1-\sqrt{f(r)})/s\big]^2 .
+\]
+The actual cap has at least this right derivative because it increases
+with \(m_2\). The only other active branch is the true \(Q\), already
+treated above. The maximum is locally Lipschitz on \(r>1\), as is seen
+by setting \(q=\theta q_{\max}\), \(0\le\theta\le1\). These right
+derivative bounds prove monotonicity.
+
+At the inner endpoint the field equations give
+\[
+ \big[A(1-Q)\big]^{\displaystyle\cdot}+2A(1-Q)
+    =2A+5f\dot A-2AV .
+\]
+Since \(A_h(1-Q_h)=\tau\), \(f\le1-1/r\), and \(A\le1\),
+integration yields \(A(r)(1-Q(r))\le\tau+7(r-1)\).
+In the iterated limit at the horizon, the lower bound on \(Q\)
+tends to one and \(f\to0\). Thus \(q_{\max}\to1\).
+Using this trial value gives the lower endpoint bound
+\(\log 2+\lambda\log A_0-\overline K_\lambda\).
+This argument permits \(A_h\) to differ from \(A_0\).
+
+At the outer endpoint let \(m_g=r(1-g)\). Since \(m_2\le m_g\)
+and \(q_{\max}\le(1-f)^2\),
+\[
+ \mathcal F_\lambda(r)\le\log\big(m_g+m_g^2/r\big).
+\]
+Apply monotonicity between two fixed radii, pass to the diagonal
+limit, and then send the radii to their respective endpoints. This
+proves the supporting inequality. Its sharpness follows from the
+construction below.
+\end{proof}
+
+\subsection{The minimizing slope}
+
+Consider the unique \(\lambda_*\in[0.59,0.63]\) satisfying
+\begin{equation}\label{eq:cold-slope-root}
+ 2\lambda_* C
+ \exp\big[-\overline K_{\lambda_*}
+           -(1+\lambda_*)\overline G_{\lambda_*}\big]=H .
+\end{equation}
+The endpoint signs follow from elementary bounds. The
+rectangle estimates \(9.66\le D\le20\) and
+\(0.11<\kappa_\lambda<0.162\) give
+\[
+ 0.047<\overline K_\lambda+(1+\lambda)\overline G_\lambda<0.083 .
+\]
+On the other hand \(\log(2\lambda C/H)\) is less than \(0.043\)
+at \(0.59\) and greater than \(0.107\) at \(0.63\).
+For instance \(12.0392<C<12.0394\) follows from summing
+\(\zeta(5)\) to 20 with an integral bound on the tail and
+\(3.1415926<\pi<3.1415927\).
+For uniqueness, stationarity in \(x\) gives
+\(\partial_\lambda\overline K_\lambda=-\overline G_\lambda\).
+Also \(\partial_\lambda X=-D_x/R_x>0\), so
+\(\partial_\lambda\overline G_\lambda<0\).
+The logarithmic derivative of the left side of
+Eq.~\eqref{eq:cold-slope-root} is therefore
+\(1/\lambda-(1+\lambda)\partial_\lambda\overline G_\lambda>0\).
+
+At a fixed supporting slope, the lower bound is the minimum
+over \(A>0\) of
+\[
+ 2C e^{-\overline K_\lambda} A^\lambda+H/A .
+\]
+Taking \(\lambda=\lambda_*\) gives
+\[
+ \begin{aligned}
+ C\mu+H/A_0&\ge\mathcal L_*,\\
+ \mathcal L_*&=(1+\lambda_*)\left[
+ 2C e^{-\overline K_{\lambda_*}}
+ (H/\lambda_*)^{\lambda_*}\right]^{1/(1+\lambda_*)}.
+ \end{aligned}
+\]
+The minimizing pair is
+\[
+ A_0=e^{-\overline G_{\lambda_*}},\qquad
+ \mu=2e^{-\overline K_{\lambda_*}
+             -\lambda_*\overline G_{\lambda_*}} .
+\]
+The estimate
+\[
+ \mathcal L_*\le2C e^{-0.11/4}+H e^{1/(4\cdot9.66)}<12\pi
+\]
+already gives a strict improvement over the charged solution.
+We next realize the optimizing pair with a Reissner--Nordstr\"om
+throat and a vacuum exterior.
+
+\section{Smooth realization of the supporting curve}
+\label{sec:cold-realization}
+
+Fix a supporting slope \(\lambda\). Write \(X=X_\lambda(c)\) and in
+integrals evaluate \(N,D\) at the root corresponding to the integration
+variable. Start with a
+Reissner--Nordstr\"om core of outer radius one and inner radius
+\(1-\delta\), with \(\delta>0\) small. Thus
+\[
+ \begin{gathered}
+ f=(1-1/r)(1-(1-\delta)/r),\qquad
+ r^2Q=1-\delta,\\
+ L_i=2-\delta,\qquad c_i=\frac{1-\delta}{(2-\delta)^2}.
+ \end{gathered}
+\]
+The lapse in this core is constant. Parametrize the matter layer
+by decreasing \(c\) from \(c_i\) to zero according to
+\[
+ \begin{gathered}
+ L(c)=L_i\exp\left(-\int_c^{c_i}\frac ND\,dv\right),\quad
+ r(c)=X_\lambda(c)L(c),\\
+ A(c)=e^{-G_\lambda(c)},\qquad Q(c)=c/X_\lambda(c)^2,\\
+ f(c)=1-1/X_\lambda(c)+Q(c).
+ \end{gathered}
+\]
+At the inner end these values agree with the core with lapse
+\(\exp[-G_\lambda(c_i)]\). At the outer end they join continuously
+to a Schwarzschild exterior of mass \(L(0)/2\) and lapse one.
+
+The radial parametrization is strictly increasing as \(c\) decreases.
+Indeed, implicit differentiation of \(R(X,c)=0\) gives
+\[
+ \frac{d\log r}{dc}=-\frac{R_c}{XR_x}+\frac ND<0 .
+\]
+For the sign, use \(N-\lambda=N_xD/D_x\) at the root to obtain
+\begin{multline*}
+ \frac{D_x}{D}\big(XN R_x-D R_c\big)=240X-440+\frac{200}{X}\\
+   +\frac{c}{X}\left(400-\frac{360}{X}\right)
+   +\frac{160c^2}{X^3}>0 .
+\end{multline*}
+Here \(D>0\) and \(R_x<0\). The layer consequently has
+\[
+ \begin{gathered}
+ U=-\frac{1}{D\,d\log r/dc}>0,\\
+ (\log L)^{\displaystyle\cdot}=-NU,\qquad \dot c=-DU .
+ \end{gathered}
+\]
+These are the field equations with \(V=0\). In particular
+\(P=-Q/2,\ E=fU+Q/2,\ S=E\), which obey the dominant energy
+condition. The same condition holds in both adjoining regions.
+The matter density can jump at the two interfaces, so we smooth
+the profile before taking the limit.
+
+\subsection{Smoothing the matter layer}
+
+Let \(B_\delta(r)=r^2Q(r)\) on this piecewise solution, extended
+constantly to the left of the core. It is continuous, equals
+\(1-\delta\) in the core and vanishes in the exterior. In the layer
+\[
+ B_\delta'=-r(5f+Q-1)U<0 ,
+\]
+since \(X>2.3\) implies \(f>1/2\). All these layers, including
+the limit at \(\delta=0\), lie strictly inside \(4<r<7\) for small
+\(\delta\). Indeed \(r(c_i)>2.3(2-\delta)\) and \(r(0)<2.9L_i\).
+The unsmoothed \(f\) exceeds \(1/2\) throughout \([4,7]\).
+
+Convolve \(B_\delta\) with a nonnegative smooth unit-mass kernel
+supported on \([-\delta^2,\delta^2]\), obtained by rescaling a fixed
+kernel. Call the result \(\widetilde B_\delta\). It is nonincreasing,
+retains both constant ends, and converges on \([4,7]\) to \(B_0\)
+uniformly and in \(W^{1,1}\). For this last assertion, the layer
+formulas depend smoothly on \((c,\delta)\) up to both ends and
+\(dr/dc\) stays bounded away from zero. The piecewise first
+derivatives are therefore uniformly bounded and converge away from
+the two limiting interfaces. Convolution preserves the resulting
+\(L^1\) convergence. More precisely, the error from smoothing
+the profile at the \emph{same} $\delta$ is $O(\delta^2)$ in $W^{1,1}$.
+Indeed the first derivatives have bounded variation uniformly by the
+smooth layer formulas and the two bounded jumps. Translation through a
+distance $h$ changes such a derivative in $L^1$ by $O(|h|)$.
+
+On \([4,7]\), set \(Q=\widetilde B_\delta/r^2\) and solve
+\[
+ \begin{gathered}
+ U=-\frac{\widetilde B_\delta'}{r(5f+Q-1)},\\
+ m_2'=Q+2fU,\qquad f=1-m_2/r ,
+ \end{gathered}
+\]
+starting with the core value \(m_2(4)=2-\delta-(1-\delta)/4\).
+On \(f\ge 1/3\) the denominator stays positive and the Lipschitz
+coefficient of the right side in \(m_2\) is bounded by a constant
+times \(1+|\widetilde B_\delta'|\). Gronwall's inequality up to
+the first possible exit from this region gives uniform convergence
+to the limiting piecewise solution. Since that solution has
+\(f>1/2\), no exit occurs for small \(\delta\).
+Thus \(U\ge0\) and \(U\) converges in \(L^1\) on the layer interval.
+Set \(U=0\) outside \([4,7]\) and normalize the lapse by
+\[
+ A(r)=\exp\left(-\int_r^\infty U(s)\,\frac{ds}{s}\right).
+\]
+The reconstructed fields are smooth, obey \(S=E\) and \(E\ge|P|\),
+and agree exactly with a constant-lapse Reissner--Nordstr\"om core
+and a unit-lapse Schwarzschild exterior. The outer mass is set by
+the integration and converges to the desired value.
+
+Finally \(\tau=\delta A_h(\delta)\), with
+\(A_h(\delta)\to e^{-\overline G_\lambda}>0\).
+Continuous dependence on \(\delta\) therefore realizes every
+sufficiently small positive temperature. In the cold limit
+\[
+ \begin{aligned}
+ A_0&=e^{-\overline G_\lambda},\\
+ \mu&=2\exp\left(-\int_0^{1/4}\frac ND\,dc\right)
+    =2e^{-\overline K_\lambda-\lambda\overline G_\lambda}.
+ \end{aligned}
+\]
+For later use the same Gronwall estimate, now relative to the
+unsmoothed solution at $\delta$, shows that the mass and interior
+lapse change by only $O(\delta^2)$ in smoothing. Since
+$c_i=1/4+O(\delta^2)$, the actual core lapse and exterior mass
+parameter of this family are $A_0+O(\delta^2)$ and
+$\mu(1-\delta/2)+O(\delta^2)$, respectively.
+
+This proves sharpness of the entire supporting family and, at
+\(\lambda=\lambda_*\), of the geometric cost \(\mathcal L_*\).

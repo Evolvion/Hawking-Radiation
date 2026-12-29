@@ -1,0 +1,194 @@
+\section{Introduction}\label{sec:results}
+
+How faint can the scalar Hawking radiation from a spherical black
+hole be at fixed horizon area and temperature? The thermal occupation
+numbers at infinity are then fixed. Matter outside the horizon can
+still change the transmission probabilities of the outgoing
+modes~\cite{Hawking,Page,Dirty}. We ask how far this freedom extends
+when the matter satisfies the dominant energy condition. At fixed
+area exterior matter can lower the temperature~\cite{Visser}.
+Holding the temperature fixed as well isolates the change in
+transmission.
+
+For a minimally coupled massless scalar the zero-frequency
+absorption cross section equals the horizon area in the spherical
+case~\cite{Das}. Higuchi extended this result beyond spherical
+symmetry under regularity assumptions on the low-frequency
+limit~\cite{Higuchi,HiguchiAdd}. The area law suggests a leading power four times the Stefan--Boltzmann
+value for a sphere of that area~\cite{Giddings}. For a cold
+Reissner--Nordstr\"om black hole, Hod obtained this leading
+power~\cite{Hod}. Even the leading term requires a separate
+argument when minimizing over geometries. The frequencies sampled
+by the thermal distribution tend to zero while the throat grows
+and exterior matter can move out to the thermal wavelength.
+
+We use the stationary Hawking formula on a fixed background.
+Finite-frequency scattering near extremality and quantum corrections
+to the near-horizon dynamics have also been investigated in
+Refs.~\cite{Emparan,Brown,Biggs,Heun}. Here we keep the emission law fixed and
+vary the exterior geometry. We impose no common upper bound on the
+mass at infinity and no monotonicity assumption on the radial speed.
+
+\subsection{Luminosity at fixed area and temperature}
+
+Consider a neutral, real, massless, minimally coupled scalar in
+four spacetime dimensions. In units $G=c=\hbar=k_{\rm B}=1$, let
+$r_h$ denote the areal horizon radius and $T_H$ the Hawking
+temperature measured at infinity. We use
+\begin{align}
+ t&=r_hT_H,\qquad \tau=4\pi t,\qquad
+ \mathcal P_j=\frac{P_j}{4P_{\rm BB}},\label{eq:units}\\
+ P_{\rm BB}&=\frac{\pi^2}{120}(4\pi r_h^2)T_H^4 .
+ \label{eq:blackbody}
+\end{align}
+Here $P_0$ is the spherical contribution and $P_{\rm tot}$ is
+the total scalar power. If $\Gamma_\ell$ is the transmission
+probability of the angular mode $\ell$, then
+\begin{equation}\label{eq:flux}
+ P_{\rm tot}=\sum_{\ell=0}^\infty\frac{2\ell+1}{2\pi}
+ \int_0^\infty\frac{\omega\Gamma_\ell(\omega)}
+                       {e^{\omega/T_H}-1}\,d\omega .
+\end{equation}
+Set $k=\omega/T_H$, $I=\pi^4/15$, and
+\begin{equation}\label{eq:planck-weight}
+ p(k)=\frac{k^3}{I(e^k-1)},\qquad
+ \langle F\rangle=\int_0^\infty p(k)F(k)\,dk .
+\end{equation}
+The normalized luminosity takes the form
+\begin{equation}\label{eq:flux-normalized}
+ \mathcal P_{\rm tot}=
+ \left\langle\sum_{\ell=0}^\infty
+     \frac{(2\ell+1)\Gamma_\ell(T_H k)}{4t^2 k^2}\right\rangle .
+\end{equation}
+
+\subsection{Main results}
+
+We take the infimum over smooth, static, spherically symmetric,
+asymptotically flat Einstein exteriors with a regular nondegenerate
+outer horizon. The matter must satisfy the dominant energy
+condition. Section~\ref{sec:transfer} gives the precise hypotheses.
+
+\begin{theorem}[Cold limit]\label{thm:main}
+For $j=0$ and $j={\rm tot}$, at fixed area and temperature in
+each comparison, the infimum as $\tau\downarrow0$ satisfies
+\begin{equation}\label{eq:main}
+ \inf\mathcal P_j
+ =1+\sigma_*\tau+
+  \tau^2\big[\kappa_*\log(1/\tau)+\gamma_*\big]+o(\tau^2).
+\end{equation}
+The coefficients are given in
+Eqs.~\eqref{eq:finite-coeff} and~\eqref{eq:finite-gamma}.
+Any sequence attaining the minimum linear coefficient has the
+same limiting metric and radial pressure at each fixed $r/r_h>1$.
+\end{theorem}
+
+\begin{table}[t]
+\caption{\label{tab:coefficients}Coefficients in the cold expansion
+of $\mathcal P_j$ for either $j$. The second column gives the
+infimum in Eq.~\eqref{eq:main}. The third gives the corresponding
+Reissner--Nordstr\"om values.}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+Term & Infimum & Reissner--Nordstr\"om\\
+\hline
+$\tau$ & $2.939877223$ & $3$\\
+$\tau^2\log(1/\tau)$ & $3.082346598$ & $20/7$\\
+$\tau^2$ & $4.395973738$ & $4.065806038$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{profile.pdf}
+ \caption{\label{fig:profile}Limiting exterior of sequences
+ minimizing the linear correction (solid) and extremal
+ Reissner--Nordstr\"om (dashed). The shaded region is the layer
+ of anisotropic matter. (a) Lapse factor $A$ in the metric of
+ Eq.~\eqref{eq:geometry}. (b) Twice the enclosed mass in horizon
+ units. In the minimizing geometry the mass increases through the
+ layer and is constant in the Schwarzschild exterior.}
+\end{figure*}
+
+The infimum and the Reissner--Nordstr\"om expansion
+differ already at linear order (Table~\ref{tab:coefficients}).
+Two competing effects determine the size of the difference. Reducing the exterior mass weakens
+the contribution of far-field scattering, while redshifting the
+throat increases the near-horizon contribution. The optimum
+combines a redshifted extremal charged core with a layer of
+anisotropic matter and a Schwarzschild exterior
+(Fig.~\ref{fig:profile}). The layer extends from $4.690786\ldots$
+to $5.359024\ldots$ horizon radii. A simpler family with a narrow
+layer at five horizon radii already comes within $0.00017$ of the
+optimal linear coefficient (Sec.~\ref{sec:example}).
+
+Theorem~\ref{thm:spectrum} determines the first spectral
+correction of every minimizing sequence. It is smaller than the
+Reissner--Nordstr\"om correction in every fixed band of $\omega/T_H$.
+The ratio of the two energy quartiles distinguishes this change of
+shape from a temperature shift (Sec.~\ref{sec:quantiles}).
+
+The infima differ by $o(\tau^2)$ as $\tau\to0$, yet at each
+positive temperature the dipole alone separates them uniformly
+over the exterior class. At $\tau=0.9$, for example,
+$\inf\mathcal P_{\rm tot}-\inf\mathcal P_0>0.038$
+(Corollary~\ref{cor:gap}), independently of whether either
+infimum is attained.
+
+For each $\ell$ the Reissner--Nordstr\"om metric uniquely
+maximizes the integral of $-\log\Gamma_\ell$ over thermal
+frequency (Proposition~\ref{prop:trace}). Every other exterior
+transmits more at some frequencies in each partial wave.
+Along sequences minimizing the cold slope the spherical gain
+persists in a fixed band of $\omega r_h$ as $T_H\to0$.
+
+The cold comparison has a limited range. For the spherical
+mode, the piecewise family generating the optimal cold geometry
+is dimmer than Reissner--Nordstr\"om at $\tau=0.045$ and
+brighter at $0.05$ in direct integrations
+(Table~\ref{tab:slopes}). Moving the layer outward still lowers
+the power at $0.05$. More generally a local test at fixed
+temperature separates changes of lapse and tangential stress
+(Proposition~\ref{prop:response}). The loss of a favorable
+direction near $6.4$ horizon radii does not imply a global
+minimum. Smooth layers near the horizon lower the spherical power at
+$\tau=0.9$ and for all $\tau$ sufficiently close to one from
+below (Theorem~\ref{thm:hot}). At $\tau=1$ the class reduces
+to Schwarzschild.
+
+A separate computer-assisted estimate in
+Appendix~\ref{sec:uniform} gives
+\begin{equation}\label{eq:all-temperatures}
+ \mathcal P_{\rm tot}\ge\mathcal P_0>1+\tau/8,\qquad 0<\tau\le1 .
+\end{equation}
+Consequently the global infimum of $P_j/P_{\rm BB}$ is four,
+approached only in the cold limit.
+
+\subsection{Three radial scales}
+
+We set $r_h=1$ below. At $r\sim t^{-1}$, the ordering of
+reflecting heat kernels and an estimate of amplitude loss force
+the radial speed of near-minimizers to approach unity
+(Secs.~\ref{sec:transfer} and~\ref{sec:compact}). At fixed $r$ the
+exterior mass produces one part of the linear correction
+(Sec.~\ref{sec:exterior}). At $r-1\sim t$ the distribution of
+optical depths in the throat gives the other
+(Sec.~\ref{sec:throat}). Together these estimates yield
+\begin{align}
+ \liminf\frac{\mathcal P_0-1}{t}&\ge C\mu+H/A_0,\label{eq:intro-bound}\\
+ C&=\pi\langle k\rangle,\qquad H=12\pi-2C .\nonumber
+\end{align}
+The parameters $\mu$ and $A_0$ are limits of the geometry at
+fixed radii, defined in Eq.~\eqref{eq:pair}.
+
+Sections~\ref{sec:mass-lapse} and~\ref{sec:cold-realization}
+optimize the right-hand side and construct smooth exteriors.
+Sections~\ref{sec:spectrum} and~\ref{sec:attainment-scattering}
+derive the spectrum and bound the angular sum.
+Sections~\ref{sec:log-law} and~\ref{sec:finite} compare competitors
+through quadratic order and evaluate the coefficients.
+Section~\ref{sec:horizon} describes the remaining freedom at
+the horizon and spatial infinity. Section~\ref{sec:response}
+develops the fixed-temperature test and its applications.
+Appendix~\ref{sec:checks}
+gives numerical enclosures and direct scattering tests.

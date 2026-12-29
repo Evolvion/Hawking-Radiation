@@ -1,0 +1,57 @@
+\section{Comparison through quadratic order}\label{sec:log-law}
+
+Let a subscript $\circ$ denote the smoothed family of
+Sec.~\ref{sec:cold-realization} at $\lambda_*$, at the same
+temperature as the geometry being tested. Write $g_*,\mu_*,A_*$
+for the limiting speed, exterior mass parameter and core lapse.
+The next assertion reduces the optimization at the two remaining
+orders to scattering on a single family.
+
+\begin{proposition}\label{prop:order}
+For either power, as $t\downarrow0$,
+\[
+ \inf_{\text{exteriors at }\tau}\mathcal P_j
+       =\mathcal P_{0,\circ}+o(t^2).
+\]
+\end{proposition}
+
+The upper bound follows from the angular estimate of
+Sec.~\ref{sec:angle}. For the lower bound we may restrict
+to sequences with
+\begin{equation}\label{eq:almost}
+ \mathcal P_0\le 1+t\mathcal L_*+O(t^2\Lambda),\qquad
+ \Lambda=\log(1/t),
+\end{equation}
+by the expansion of the reference family. All such sequences
+attain the first slope and obey the rigidity results already
+proved. We will retain the finite-temperature geometric parameters
+until the last step. Merely replacing them by their limits could
+cost much more than $t^2$.
+
+Fix $d=1.01$ and $\rho\ge60$ sufficiently large for
+Sec.~\ref{sec:spectrum}. Put
+\[
+ \begin{gathered}
+ a=t\rho,\qquad \alpha=A(d),\\
+ \mu_a=\rho(1-g(\rho)),\qquad
+ \Pi=\int_\rho^\infty\frac{dr}{r^2g_*(r)} .
+ \end{gathered}
+\]
+Thus $\alpha\to A_*$ and $\mu_a\to\mu_*$. The core and mass
+formulas in Sec.~\ref{sec:cold-realization} give
+\begin{equation}\label{eq:ref-parameters}
+ \alpha_\circ=A_*+O(t^2),\qquad
+ \mu_{a,\circ}=\mu_*\big(1-\tau/(2A_*)\big)+O(t^2).
+\end{equation}
+Define the limiting harmonic shift
+\begin{equation}\label{eq:log-constant}
+ b_*=\int_2^\infty\frac{dr}{r^2g_*(r)}-\frac1{A_*}
+ =\int_d^\infty\frac{dr}{r^2g_*(r)}-\frac1{A_*(d-1)} .
+\end{equation}
+
+Our argument separates the spherical power into an exterior
+wall term, an inner integral with positive kernel, and a wave
+correction. We first use this splitting to control the rates of
+geometric convergence. Then the wave correction through order
+$t^2$ is the same for the candidate and the reference family.
+Only the two positive comparisons remain.

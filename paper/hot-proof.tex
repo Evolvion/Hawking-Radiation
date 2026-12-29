@@ -1,0 +1,364 @@
+\section{Spherical power of fixed smooth layers}\label{sec:hot-proof}
+
+We enclose the difference $\Delta$ between the normalized
+spherical power of Eq.~(\mainref{eq:lapse-layer}) and that of
+Reissner--Nordstr\"om at the same $\tau$. The small size of the
+effect makes two error estimates particularly important.
+The two solutions are normalized at different ends of an
+infinite interval. Also, pointwise enclosures at finitely many
+frequencies have to control an integral with a definite sign.
+We truncate the end series, interpolate a complex matching
+product, and bound the error in its reciprocal only on the
+real frequency axis.
+
+\begin{table}[htbp]
+\caption{\label{tab:layer-bands}Enclosures before and after the
+omitted frequencies are included. The layer extends from $s-h$ to
+$s+h$, with $(s,h)=(6.4,0.05)$ for the first three rows and
+$(1.0001,0.00005)$ for the last.}
+\begin{ruledtabular}
+\begin{tabular}{cccc}
+$\tau$ & $L$ & $10^{10}\Delta_{\rm band}$ & $10^9\Delta$\\
+\hline
+$0.05600$ & $0.002$ & $(-48819,-48741)$ & $(-4882,-4874)$\\
+$0.05675$ & $0.0001$ & $(-159,-81)$ & $(-16,-8)$\\
+$0.05680$ & $0.0001$ & $(141,219)$ & $(14,22)$\\
+$0.90000$ & $0.1$ & $(-12614,-12586)$ & $(-1262,-1258)$
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{The matching product and thermal frequency}
+
+Set $w=tk$, $y=r_*$ and $dy/dr=1/g$. The incoming column $Y$
+and the outgoing row $C$, written as pairs, are
+\[
+ Y=(\phi,\phi_y/w),\qquad C=(-r^2\psi_y,wr^2\psi).
+\]
+Here $\phi\sim e^{-iwy}$ at the horizon and
+$r\psi\sim e^{iwy}$ at infinity, up to unit phases. With
+$J(u,v)=(v,-u)$ and $D_2(u,v)=(0,v)$,
+\begin{equation}\label{eq:s-wave}
+ Y_r=(wJ/g-2D_2/r)Y,\quad C_r=(wJ/g+2D_2/r)C .
+\end{equation}
+The bilinear product $W=C\cdot Y$ is constant. The conserved
+fluxes give
+\begin{equation}\label{eq:s-flux}
+ |W|^2-|C\cdot\overline Y|^2=4w^2,\qquad
+ D=|W|^{-2}=\Gamma_0/(4w^2).
+\end{equation}
+At real $w$ the forward transfer of $Y$ and the backward transfer
+of $C$ are contractions in Euclidean norm. At complex $w$ their
+growth is at most $\exp(|\Im w|\int dr/g)$ along the respective
+paths, by differentiating the squared norm.
+
+For the outer layer take $(K,N)=(36,86)$, and for the
+near-horizon layer take $(K,N)=(32,66)$. We retain $N$ bands
+$[2b/3,b]$, where $b=K(2/3)^j$, $0\le j<N$. The difference
+with this common frequency restriction is $\Delta_{\rm band}$.
+At the midpoint $k_0=5b/6$ of a band put $w_0=tk_0$ and use
+\[
+ k=k_0(1+\xi/5),\qquad r_b=32/w_0 .
+\]
+The real interval is $|\xi|\le1$. For interpolation the disk
+is $|\xi|\le5/3$. In particular, $r_b$ is held fixed across the
+disk. Our analytic function of $\xi$ uses truncated series at the
+two ends and exact transfer between them. The estimates for end
+truncation and for numerical propagation are needed only at real
+frequencies.
+
+By Eq.~\eqref{eq:s-flux} the two omitted integrals of $pD$ for
+each geometry have sum between zero and
+\begin{equation}\label{eq:wave-tails}
+ \frac{60}{\pi^2\tau^2}
+ \left[K(2/3)^N+\frac{K+1}{e^K-1}\right].
+\end{equation}
+Indeed $k/(e^k-1)\le1$ at the lower end and
+$1/(e^k-1)\le e^{-k}/(1-e^{-K})$ at the upper end.
+This gives bounds of $10^{-10}$ and $6\cdot10^{-10}$,
+respectively. The same bounds hold for the absolute error in
+the difference. Together with the third column of
+Table~\ref{tab:layer-bands} these imply the fourth column.
+
+\subsection{End series}
+
+\paragraph*{Incoming wave.}
+In the core set $a_0=A(1)$, $\delta=\tau/a_0$, $\rho=r-1$
+and $\theta=w/\tau$. Write $Y=\rho^{-i\theta}V$ and expand
+$V=\sum V_n\rho^n$ with $V_0=(1,-i)$. Then
+\begin{align}
+ A_n&=nI-\theta(J+iI),\quad
+ \sum_{j\ge0}h_j\rho^j=\frac{2\delta-1+\delta\rho}{\rho+\delta},
+ \nonumber\\
+ A_nV_n&=\sum_{j=0}^{n-1}
+ [\theta h_jJ-2(-1)^jD_2]V_{n-1-j} .
+ \label{eq:s-core}
+\end{align}
+The matrix is normal. Its eigenvalues are $n,n-2i\theta$.
+Comparing with the center of the disk gives
+$|n-2i\theta|\ge2n/3$.
+
+For $\tau=0.9$, $|\theta|<3$ and $|h_j|\le2^j$. The recurrence
+gives $\|V_n\|\le\sqrt2\,10^n$, since
+$5(3/2)/(1-2/10)<10$. We use $\rho\le3/20000$.
+For the outer comparison, $|\theta|<10/3$ and
+$|h_j|\le18^{j+1}$ from $\delta\ge0.056$. Now
+$(3/2)62/(1-18/120)<120$, so $\|V_n\|\le\sqrt2\,120^n$.
+Evaluate at $\rho=10^{-5}$ and propagate to the layer.
+In each case the series has norm below two and truncation
+after degree six costs less than $10^{-18}$. We omit the
+common factor $\rho^{-i\theta}$, which has unit modulus for
+real $k$.
+
+\paragraph*{Outgoing wave.}
+Put $z=wr$, $a_1=\mu w$, $a_2=\nu w^2$ and
+$m=r\psi e^{-iwy}$ on the tail. Then
+\begin{equation}\label{eq:s-far}
+ f m_{zz}+(f_z+2i)m_z-f_z m/z=0,\quad
+ f=1-a_1/z+a_2/z^2 .
+\end{equation}
+Use $m_n=\sum_{j=0}^n b_j z^{-j}$ with $n=28$,
+$b_0=1$, $b_1=0$ and zero coefficients for negative indices.
+Matching powers yields
+\begin{align}
+ 2ij b_j={}& j(j-1)b_{j-1}-a_1(j-1)^2 b_{j-2}
+ \nonumber\\
+ &+a_2(j-1)(j-2)b_{j-3} .\label{eq:s-recur}
+\end{align}
+At $z_b=wr_b$ the row after removal of its free phase is
+$(f(m_n-z_bm_{n,z})-iz_bm_n,z_bm_n)$.
+
+On the disk $|a_1|<3$, $|a_2|<1$ and
+$64/3\le|z_b|\le128/3$. The recurrence with absolute values,
+replacing $|a_1|,|a_2|$ by $3,1$, gives $|m_n|<2$,
+$|z_bm_{n,z}|<1$ and row norm below 175. For real $k$,
+$z_b\ge z_*=128/5$. Let $B_j$ be the right-hand majorant in
+Eq.~\eqref{eq:s-recur} with all coefficients beyond $n$ set
+to zero. The only residual powers are $z^{-j-1}$ for
+$n<j\le n+3$, so the absolute residual integral is at most
+\[
+ \eta_n=\sum_{j=n+1}^{n+3}\frac{B_j}{j z_*^j}.
+\]
+In the reduced equation for $e^{iwy}m$, the residual is
+multiplied by $f e^{iwy}$ and the integration element is
+$dz/f$. The free propagation of the reduced field and its
+$wy$ derivative is a rotation. The potential integral is at most
+\[
+ \int_{z_b}^\infty |f_z|\,\frac{dz}z
+ \le \frac3{2z_*^2}+\frac2{3z_*^3}<\log2 .
+\]
+Variation of constants from infinity bounds the error of this
+pair by $2\eta_n$. Transformation to the row costs at most
+$1+2z_b$. Contraction and the incoming bound give a total
+error in $W$ from the two end series below $10^{-12}$.
+
+\subsection{Propagation through the layer}
+
+Use $x=(r-s)/h$ and put $X=A^2H/h$ and
+$Z=A(B-r^2-5rH)$. With primes denoting $x$ derivatives,
+Eq.~(\mainref{eq:finite-layer}) takes the regular form
+\begin{align}
+ X'&=-AZ/r^2-5hX/r,\nonumber\\
+ Z'&=20h^2X/A-2hAr+5hZ/r,\nonumber\\
+ Y'&=(wAr/X)JY-(2h/r)D_2Y .
+ \label{eq:s-layer}
+\end{align}
+The lapse derivative has canceled from all three equations.
+In this subsection we give bounds for the near-horizon layer
+first and for the outer layer second.
+
+On $127/128\le|x|\le1$ replace $A$ by its limiting constant.
+The change in either $A$ or $1/A$ is below $10^{-55}$, since
+$|2x/(1-x^2)|\ge127$ for $127/128\le|x|<1$ and the endpoint
+values are exact. The real bounds for $(X,|Z|)$ are
+$(0.65<X<3.1,|Z|<1.01)$ and $(89<X<96,|Z|<195)$.
+In the maximum norm the two geometry systems have Lipschitz
+constants below $2$ and $0.1$, and the forcing error along the
+original solution is below $2\cdot10^{-54}$ in both. On an
+interval of length two, Gronwall's inequality gives a change
+below $10^{-48}$ in each geometry component. Add this to the
+terminal enclosures before forming $\mu,\nu$. The real wave
+matrix changes by less than $10^{-46}$, and contraction bounds
+the resulting error in $Y$ by $10^{-40}$.
+
+Each constant strip forms one panel. On either side of the
+layer divide each range of distances $[2^{-j},2^{1-j}]$ from
+the endpoint into eight equal panels for $3\le j\le7$. Divide
+$[-3/4,3/4]$ into 48 equal panels. On each of the 130 panels
+write $x=x_0+h_p v_1$, where $h_p$ is the panel length. Continue the local
+formula to $|v_1|\le4$, using the one-sided formula on the
+constant strips. In each case $4h_p\le1/8$.
+
+On the nonconstant panels set $u=1/(1-x)-1/(1+x)$.
+If $|x_0|\le2/5$ then
+$|\Im u|\le(1/4)/(1-2/5-1/8)^2<\pi/2$. Otherwise, taking the
+real extrema of each reciprocal on the disk yields
+\[
+ |\Re u|\ge\frac1{1-2/5+1/8}-\frac1{1+2/5-1/8}>\frac12 .
+\]
+Thus $|\chi|<3$ and both $|A|$ and $|1/A|$ are bounded by
+$1.35$ and $1.01$ in the two cases.
+
+We check the real starting bounds on each panel. In the first
+case assume $|X|\le4$, $|Z|\le1.1$ on the disk. Since
+$|r|,|1/r|\le1.001$, Eq.~\eqref{eq:s-layer} gives
+$|X'|<1.5$, $|Z'|<0.0005$. Integration for distance at most
+$1/8$ improves the bounds and gives $|X|>0.46$. In the second
+case start with $|X|\le100$, $|Z|\le200$. With $|r|<6.5$ and
+$|1/r|<0.16$, we obtain $|X'|<10$, $|Z'|<14$ and hence
+$|X|>85$. The wave matrix norm on the disk at a real frequency
+is below $7$ and $0.04$, respectively, using $w<2.3$ and
+$w<0.163$. The column with initial norm below four stays below
+$4e^{7/8}<12$.
+
+Take Taylor series in $v_1$ through degree 80 for the geometry
+and degree 32 for the wave. For a function bounded by $M$ on
+a disk of radius four, the degree-$n$ remainder at one is at
+most $M/(3\cdot4^n)$. Thus the componentwise geometry errors
+use $M=4$ and $M=200$, and the local wave remainder is at most
+$12/(3\cdot4^{32})=2^{-62}$.
+
+\subsection{Steps in the charged regions}
+
+In a charged region use $p_r=r^2 f$ and write
+$r=r_0\pm l v_1$, $e=l/r_0$,
+$p_r/p_{r_0}=1\pm\alpha v_1+\beta v_1^2$,
+$\Omega=lw/g(r_0)$. The upper sign is for the outward
+column in the core and the lower sign for the inward row in the
+tail. For either pair $U$, take coefficients of
+\begin{align*}
+ &(1\pm\alpha v_1+\beta v_1^2)
+ \left(U_{1,v_1},U_{2,v_1}+\frac{2eU_2}{1\pm e v_1}\right)\\
+ &\hspace{20mm}=\pm\Omega(1\pm e v_1)^2JU .
+\end{align*}
+Each step satisfies $4e<1$, $4\alpha+16\beta<1$ and
+\[
+ \frac{\Omega(1+4e)^2}{1-4\alpha-16\beta}
+ +\frac{2e}{1-4e}<\frac94 .
+\]
+These tests bound the matrix on $|v_1|\le4$. With starting
+norm below 256, the degree-36 local remainder is bounded by
+$256\exp(9)/(3\cdot4^{36})<2^{-52}$. At each step we restart at the midpoint of the
+new intervals. Real contraction permits direct addition of
+the recentering and truncation errors. At the join multiply
+the row uncertainty by two, the bound for the propagated
+column. Multiply the column uncertainty by the norm bound
+for the row midpoint.
+
+\subsection{Interpolation and integration}\label{sec:interpolation}
+
+The truncated end data are analytic on the frequency disk.
+Finite propagation preserves analyticity by Picard iteration.
+We now bound the growth due to propagation. In the
+near-horizon examples, including the interface below, let
+$R$ be the joining radius on the tail. The programs check
+\begin{gather*}
+ R^2 f(R)>4\cdot10^{-5},\quad 2R-\mu>0.89,\\
+ 1<\mu<1.11,\qquad 0<\nu<0.11 .
+\end{gather*}
+Expanding $r^2f$ in $r-R$ gives the lower bound
+$0.88r(r-R+1/40000)$, so $1/f\le1+2/(r-R+1/40000)$.
+Hence
+\begin{align*}
+ w_0\int_R^{r_b}\frac{dr}{f}
+ &\le32+2w_0\log(40000r_b)\\
+ &\le32+4\log(640000)<86 .
+\end{align*}
+The optical length across the layer is below three by the
+bounds on $A,H$ in the article. Here $w_0<2$.
+
+For the outer comparison the core length to $r=6.35$ is at
+most $[5.35+\log(535000)/0.056]/0.99<245$, by integrating
+$(1+1/(\delta\rho)-(1-\delta)^2/[\delta(\rho+\delta)])/a_0$.
+The layer length is below one and the tail length is at most
+$3r_b/2$, since $\mu<2$, $0<\nu<1$ and $r\ge6.35$ there.
+The total multiplied by $w_0$ is below $48+246w_0<82$.
+
+In both cases $|\Im w|\le w_0/3$ gives a bound
+$M=2\cdot175\exp(31)$ for the truncated product on the disk.
+Interpolate at the 64 roots of $T_{64}(\xi)$. For
+$|\xi|=5/3$ write $\xi=(\zeta+\zeta^{-1})/2$ with $|\zeta|\ge3$.
+Then $2|T_{64}(\xi)|\ge3^{64}-3^{-64}$.
+The radius divided by the distance to the real segment is $5/2$,
+so the Cauchy interpolation error on the segment is bounded by
+\begin{equation}\label{eq:s-interpolation}
+ \frac{5M}{3^{64}-3^{-64}}<10^{-12}.
+\end{equation}
+By discrete cosine orthogonality the cardinal polynomials have
+sum of squares at most two on $[-1,1]$. Thus the sum of their
+absolute values is at most $\sqrt{128}<12$. If $P$ interpolates
+the complex node centers and $E$ bounds each node error in
+the truncated product, then
+\[
+ \big||W|-|P|\big|\le\varepsilon=12E+2\cdot10^{-12}.
+\]
+
+Form the real polynomial $Q=(\Re P)^2+(\Im P)^2$ and extend
+using its real coefficients. Bisect in $\xi$ until on each
+subinterval, rescaled to $-1\le v\le1$, we have
+\begin{equation}\label{eq:s-reciprocal}
+ Q=\sum q_j v^j,\qquad
+ m=q_0-\sum_{j\ge1}2^j|q_j|>q_0/2>0 .
+\end{equation}
+Require $\sqrt m>\varepsilon$. On the real subinterval,
+$|D-1/Q|\le2\varepsilon/(\sqrt m-\varepsilon)^3$.
+Write $k=z+av$, where $z>2a>0$. For $j=1,2$ the Planck
+weight on $|v|\le j$ has modulus bounded by
+\[
+ M_j=\frac{15(z+ja)^3}{\pi^4[\exp(z-ja)-1]} .
+\]
+Integrate the Taylor polynomial of $p/Q$ through degree 40
+term by term. Add the absolute error
+\[
+ 2a\left[\frac{M_2}{m\,2^{40}}
+       +M_1\frac{2\varepsilon}{(\sqrt m-\varepsilon)^3}\right].
+\]
+The terms bound the Cauchy tail on the disk of radius two and
+the real-axis error in $D$, respectively.
+The programs that check Table~\ref{tab:layer-bands} are
+\texttt{outer-certificate.cpp} for the first three rows and
+\texttt{hot-certificate.cpp} for the last. They check the
+bounds before and after including Eq.~\eqref{eq:wave-tails}.
+
+\subsection{A separate check with a sharp interface}
+
+For $\tau=9/10$ one can also avoid the numerical integration of
+the geometry across the layer. Set $R=10001/10000$,
+$a_0=10/11$ and $q_0=1/100$. If $H_0=(R-1)(1-q_0/R)$
+and $C_*=a_0^2H_0$, the zero-width limit has
+\begin{gather*}
+ H_+=C_*,\quad \mu=R+\nu/R-C_*,\\
+ \nu=R^2+(q_0-R^2)a_0-5RH_0a_0(1-a_0).
+\end{gather*}
+The formulas follow by keeping $A^2H$ constant and integrating
+$d(AB)=(R^2-5RH)\,dA$. Match the wave pairs continuously at
+$R$. The same verification gives
+\begin{gather*}
+ 1.792951840<\mathcal P_{0,\rm sharp}<1.792951845,\\
+ -1256<10^9\Delta_{\rm sharp}<-1250 .
+\end{gather*}
+For the band alone the charged power exceeds the interface
+power by more than $10^{-6}$.
+
+To see that this limit is accessible, choose a smooth
+nondecreasing $A$ equal to $a_0$ up to $R$ and to one from
+$R+\epsilon$. Define
+\begin{align*}
+ AB&=a_0q_0+(A-a_0)R^2+5RC_*(A^{-1}-a_0^{-1}),\\
+ K&=\int_1^r A(x)^2[1-B(x)/x^2]\,dx,\qquad H=K/A^2,\\
+ N&=5rH-5RC_*/A^2+R^2-r^2,\qquad u=A'/A,\\
+ P&=-B/(2r^2),\quad E=-P+Hu,\quad S=E-Nu/(4r) .
+\end{align*}
+Direct differentiation gives the radial equations.
+Here $0\le B\le1/8$ and $0.7\le K'\le1$ for $r\ge1$.
+For $r\ge R$, $H-C_*/A^2\ge0.7(r-R)$, whence
+$0\le N\le5rH$. Thus $E\ge|P|,|S|$. Both ends are charged
+solutions, and the outer parameters tend to $\mu,\nu$ above.
+The speed is uniformly positive on the shrinking layer.
+Consequently its transfer tends to the identity at every
+fixed positive frequency. The tail estimate of
+Eq.~(\mainref{eq:tail}) and continuous dependence on compact
+intervals give convergence of the outgoing data as well.
+Equation~\eqref{eq:s-flux} permits dominated convergence of
+the power. The smooth example in Table~\ref{tab:layer-bands}
+was calculated independently of this limiting construction.

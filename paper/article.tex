@@ -1,0 +1,90 @@
+\documentclass[aps,prd,reprint,10pt,amsmath,amssymb,superscriptaddress,
+  longbibliography,nofootinbib,floatfix]{revtex4-2}
+\usepackage{graphicx,xcolor}
+\definecolor{ink}{HTML}{155571}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{
+  pdftitle={Minimum scalar Hawking luminosity of cold spherical black holes},
+  pdfauthor={Jan Vorel},
+  pdfsubject={Cold expansion, partial-wave transmission and the gap between power infima}}
+\usepackage[open,numbered,openlevel=0]{bookmark}
+\urlstyle{same}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\DeclareMathSizes{10}{10}{7}{7}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newenvironment{proof}{\par\noindent\emph{Proof.}\enspace\ignorespaces}
+ {\unskip\nobreak\hfill\rule{.58em}{.58em}\par\smallskip}
+
+\begin{document}
+\title{Minimum scalar Hawking luminosity of cold spherical black holes}
+\author{Jan Vorel}
+\email{jan.vorel@evolvion.com}
+\noaffiliation
+\date{29 December 2026}
+\begin{abstract}
+We minimize the stationary Hawking power of a neutral, massless,
+minimally coupled scalar at fixed horizon area and temperature.
+We allow smooth, static, asymptotically flat spherical Einstein
+exteriors satisfying the dominant energy condition in four dimensions.
+In units of four times the blackbody power, the spherical and total
+power infima share the cold expansion
+$1+2.939877\ldots\,\tau+O(\tau^2\log(1/\tau))$,
+where $\tau=4\pi r_hT_H$. Reissner--Nordstr\"om gives $3$ for the
+linear coefficient. We determine both quadratic terms and construct
+smooth exteriors attaining the expansion. The limiting geometry
+has an extremal charged core, a matter layer between $4.69$ and
+$5.36$ horizon radii, and a Schwarzschild exterior. Minimizing the
+linear coefficient fixes the first spectral correction.
+At every positive temperature the dipole keeps the total power
+infimum strictly above the spherical one. For every angular momentum
+$\ell$, Reissner--Nordstr\"om uniquely maximizes the frequency
+integral of $-\log\Gamma_\ell$, where $\Gamma_\ell$ is the
+transmission probability. In numerical integrations the cold
+layer before smoothing loses its advantage in spherical power
+near $\tau=0.0491$. At $\tau=0.9$ a smooth layer near the horizon
+lowers the spherical power by about $0.70$ parts per million
+relative to Reissner--Nordstr\"om. The sign of the change in total
+power for this layer remains open. Arbitrarily small smooth
+perturbations lower the spherical power for all $\tau$
+sufficiently close to one from below.
+\end{abstract}
+\maketitle
+\bookmarksetup{startatroot}
+
+\input{introduction}
+\input{transfer}
+\input{slab}
+\input{compactness}
+\input{exterior}
+\input{throat}
+\input{calibration}
+\input{rigidity}
+\input{throat-rigidity}
+\input{spectrum}
+\input{attainment}
+\input{order-start}
+\input{support-endpoint}
+\input{logarithm}
+\input{finite}
+\input{horizon}
+\input{response}
+\input{applications}
+\input{discussion}
+\appendix
+\input{floor}
+\input{audit}
+
+% Explicitly request article titles in the APS bibliography.
+\makeatletter
+\immediate\write\@auxout{\string\citation{HawkingReferences}}
+\makeatother
+\interlinepenalty=10000
+\raggedright
+\bibliographystyle{apsrev4-2}
+\bibliography{refs}
+\end{document}

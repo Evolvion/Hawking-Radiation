@@ -1,0 +1,89 @@
+/* The explorer shares the guide masthead and typography. */
+.proofs [hidden] { display:none !important; }
+.proofs .proof-intro, .proofs .proof-info { display:grid; grid-template-columns:1fr 1fr; gap:42px; margin:40px 0 32px; align-items:center; }
+.proofs h1 { font-size:clamp(2.6rem,4.35vw,4.2rem); }
+.proofs .proof-intro p + p { margin-top:12px; }
+.proofs .proof-intro > div:last-child { font-size:1.12rem; }
+.proofs #browse { display:grid; grid-template-columns:305px minmax(0,1fr); background:white; border:1px solid var(--rule); border-radius:12px; overflow:hidden; }
+.proofs .picker, .proofs .source { display:flex; flex-direction:column; min-width:0; }
+.proofs .picker { border-right:1px solid var(--rule); background:#fbfcfa; }
+#lookup, .proofs .module-head { padding:18px 22px; border-bottom:1px solid var(--rule); }
+#lookup { padding:18px; display:grid; gap:9px; }
+#lookup label { font-size:.96rem; font-weight:600; }
+#lookup > div, .proofs .heading-row, .proofs .src-links, .proofs .jump-row { display:flex; align-items:center; gap:10px; }
+.proofs .heading-row, .proofs .jump-row, #lookup > div { justify-content:space-between; }
+.proofs .heading-row { flex-wrap:wrap; }
+#lookup input { font:1rem/1.4 var(--sans); background:white; border:1px solid #9db3b5; border-radius:6px; padding:8px; min-width:0; width:100%; }
+#lookup button[type=submit] { background:var(--ink); color:white; padding:11px; }
+#lookup button[type=submit]:hover { background:var(--teal); }
+#lookup select, #statement { min-height:36px; font-size:.92rem; font-weight:400; padding:7px; text-overflow:ellipsis; }
+#lookup .count { color:var(--muted); font-size:.83rem; }
+.proofs :is(#clear,#permalink) { font-size:.84rem; padding:4px 0; color:var(--teal); text-decoration:underline; text-underline-offset:3px; }
+#results { flex:1 1 0; min-height:0; overflow:auto; overscroll-behavior:contain; }
+#results a { display:block; padding:10px 18px; color:var(--ink); border-bottom:1px solid #e1e9e9; text-decoration:none; overflow-wrap:anywhere; }
+#results a:focus-visible { outline-offset:-4px; }
+#results a:hover { background:#edf3f2; }
+#results a[aria-current] { background:#e1f1ef; box-shadow:inset 4px 0 var(--teal); color:#005c61; }
+#results a strong { font-size:.93rem; display:block; line-height:1.38; }
+#results a span { display:block; font-size:.8rem; line-height:1.4; color:var(--muted); margin-top:2px; }
+#results > p { padding:20px; font-size:.93rem; }
+.proofs #more { width:100%; padding:16px; color:var(--teal); }
+#module-name { font:550 1.28rem/1.35 var(--sans); letter-spacing:-.02em; overflow-wrap:anywhere; }
+#module-summary { margin:5px 0 0; line-height:1.45; color:var(--muted); font-size:.96rem; overflow-wrap:anywhere; }
+.proofs .src-links, #context { font-size:.86rem; }
+#context { overflow-wrap:anywhere; }
+.proofs .jump-row { margin-top:13px; flex-wrap:wrap; }
+#statement { width:auto; flex:1 1 200px; max-width:100%; }
+#relations[open] { width:100%; }
+#connected { font-size:.9rem; }
+.proofs .imports { max-height:165px; overflow:auto; padding:0 12px; }
+.proofs .imports h3 { margin:12px 0 5px; font-size:.87rem; }
+.proofs .imports a { display:inline-block; font-size:.85rem; margin-right:12px; overflow-wrap:anywhere; max-width:100%; }
+.proofs pre, .proofs code { font: .865rem/1.62 "SFMono-Regular",Consolas,"Liberation Mono",monospace; }
+#code { margin:0; height:clamp(365px,55vh,690px); min-width:0; padding:12px 0 25px; overflow:auto; color:#183546; background:white; tab-size:2; font-size:.86rem; }
+#code:focus-visible, #results:focus-visible { outline-offset:-3px; }
+#code .line { display:block; min-height:1.62em; min-width:100%; width:max-content; padding-right:22px; }
+#code .line:hover { background:#f2f7f5; }
+#code a.line-no { display:inline-block; position:sticky; left:0; margin-right:14px; padding-right:10px; width:4.2em; text-align:right; color:#597077; background:#f2f6f5; text-decoration:none; user-select:none; border-right:1px solid #dfe7e5; }
+#code a.line-no:is(:focus-visible,:hover) { color:var(--teal); text-decoration:underline; outline-offset:-2px; }
+#code .chosen, #code .chosen:hover { background:#fff1cf; }
+#code .chosen a.line-no { background:#fee5a7; color:#75370d; }
+#code b { color:#00646a; font-weight:650; }
+#code i { font:italic 1em/1.62 "SFMono-Regular",Consolas,"Liberation Mono",monospace; color:#67634f; }
+#code .symbol { color:#943e20; }
+#status { background:#fff4db; color:var(--ink); padding:12px 20px; overflow-wrap:anywhere; }
+.proofs #route, .proofs .proof-info { padding-top:36px; margin:45px 0; border-top:1px solid var(--rule); }
+.proofs h2 { font-size:clamp(2rem,3vw,2.7rem); }
+.proofs .route { margin-top:23px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.proofs .route a { background:white; border:1px solid var(--rule); display:flex; flex-direction:column; gap:7px; border-radius:9px; padding:18px 20px; text-decoration:none; }
+.proofs .route a:hover { border-color:currentColor; }
+.proofs .route span { color:var(--muted); font-size:.94rem; line-height:1.45; }
+.proofs .route code { color:var(--ink); overflow-wrap:anywhere; margin-top:auto; }
+.proofs .proof-info { align-items:start; }
+.proofs .proof-info p { margin-top:16px; overflow-wrap:anywhere; }
+.proofs .proof-info pre { background:#122f39; color:#d5f4ed; padding:15px 20px; border-radius:7px; overflow:auto; }
+.proofs .proof-info > section { min-width:0; }
+@media (max-width:980px) {
+  .proofs #browse { grid-template-columns:260px minmax(0,1fr); }
+  .proofs .route { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .proofs .proof-intro, .proofs .proof-info { gap:22px; }
+}
+@media (max-width:740px) {
+  .proofs .proof-intro, .proofs #browse, .proofs .proof-info { grid-template-columns:minmax(0,1fr); }
+  .proofs .proof-intro { margin:28px 0; gap:14px; }
+  .proofs .proof-intro > div:last-child { font-size:1rem; }
+  .proofs .picker { border-right:0; border-bottom:1px solid var(--rule); }
+  #lookup, .proofs .module-head { padding:13px 15px; }
+  #results { flex:none; height:151px; }
+  #results a { padding:8px 15px; }
+  #results a span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #code { font-size:.78rem; }
+  #code a.line-no { width:3.4em; margin-right:9px; }
+  .proofs .jump-row { gap:1px; }
+  .proofs .proof-info { gap:30px; }
+}
+@media (max-width:540px) {
+  .proofs .route { grid-template-columns:minmax(0,1fr); }
+  .proofs .route a { gap:4px; padding:14px; }
+  .proofs h1 { font-size:clamp(2.25rem,8vw,2.75rem); }
+}

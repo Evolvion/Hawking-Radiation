@@ -1,0 +1,75 @@
+\subsection{The geometric cost at finite radii}
+
+Use $\lambda=\lambda_*$, $\mu_{\rm low}(\alpha)=2e^{-\overline K_\lambda}\alpha^\lambda$
+and set
+\[
+ e_0=\log\frac{\mu_a}{\mu_{\rm low}(\alpha)}+\frac{\tau}{2\alpha},
+ \qquad e_+=\max(e_0,0).
+\]
+We claim that
+\begin{equation}\label{eq:finite-support}
+ \int_{1+t}^d\sqrt f\,dA+
+ \log\mu_a-\mathcal F_\lambda(d)
+ \le K\big(e_0+o(t)\big).
+\end{equation}
+In particular $e_0\ge-o(t)$.
+
+For the inner endpoint write $Q=-2P$, $D_c=r^2 A^2 f$,
+$J_c=rA(1+f-Q)$. With primes denoting $d/dr$,
+\begin{equation}\label{eq:shift-system}
+ \begin{gathered}
+ D_c'=A J_c,\\
+ J_c'=2A+4r f A'-4A(E-S)\le2A+4r f A' .
+ \end{gathered}
+\end{equation}
+Write $L_c=\sqrt{\tau^2+4D_c}$. The barrier for $j$ in
+Sec.~\ref{sec:throat} gives
+\[
+ J_c=r(j-4g)\le r^4\sqrt{\tau^2+4r^4D_c}\le r^6L_c .
+\]
+On $[1,1+t]$ this gives $J_c\le Kt$, since $(L_c)'\le 2r^6$.
+Thus $\int_1^{1+t}f\,dA\le\int_1^{1+t}(D_c/A^2)dA
+\le\int_1^{1+t}J_c\,dr=O(t^2)$ by integration by parts.
+Using the equation for $A(1-Q)$ in
+Sec.~\ref{sec:mass-lapse}, at $r=1+t$ we obtain
+\[
+ 1-Q\le\tau/\alpha+2t+o(t).
+\]
+Here $A(1+t)\to A_*$ by Eq.~\eqref{eq:throat-rigidity}.
+The geometric cap obeys the same bound on $1-q$, because
+$f(1+t)=t^2(1+\beta/A_*+o(1))$ and
+$2\sqrt{1+\beta/A_*}\le2+\beta/A_*$. The trial value
+$q_{\max}$ therefore gives $m_2+rq_{\max}\ge2-\tau/\alpha+o(t)$
+there.
+
+On $[1+t,d]$ the maximum is at $q=q_{\max}>0$ by the sign of
+the partial derivative. In fact $Q\ge0.9$ by
+$A(1-Q)\le\tau+7(r-1)$, $f\le0.01$, and at this maximum
+$1/2\le x\le0.6$. We have
+\[
+ \big(\mathcal F_\lambda-\lambda\log A\big)^{\displaystyle\cdot}
+ \ge c_0\sqrt f\,U
+\]
+for a fixed $c_0>0$. On the active pressure branch, hold
+$\kappa=\kappa_\lambda(c)$ fixed. Then $\kappa D-N$ decreases in
+$c$ on this rectangle. At $c=1/4$,
+$N=(2x-1)(x-1)/x$, $D=(2x-1)^3/(2x)$, and
+$2x-1\ge\sqrt f$ by the cap. On the active geometric cap $c=1/4$
+and the derivative on the left equals
+$(2E-q)/[2\sqrt f(1-\sqrt f)]\ge\sqrt f\,U$.
+
+Finally $m_2(\rho)\le\mu_a<3$ and $\rho q\le9/\rho$, so
+$x>10.5$ there and the maximizing $q$ is zero. In particular
+$\mathcal F_\lambda(\rho)\le\log\mu_a$.
+Integration from the inner endpoint proves Eq.~\eqref{eq:finite-support}.
+
+The cost $C \mu_{\rm low}(\alpha)+H/\alpha$ has its strict nondegenerate
+minimum at $A_*$. Expansion of the supporting inequality therefore
+gives, for some $c_1>0$,
+\begin{equation}\label{eq:ref-support}
+ C(\mu_a-\mu_{a,\circ})+H(\alpha^{-1}-\alpha_\circ^{-1})
+ \ge c_1\big[(\alpha-A_*)^2+e_+\big]-o(t).
+\end{equation}
+Indeed use $e^u\ge1+u$ with $u=e_0-\tau/(2\alpha)$.
+The term $-C \mu_{\rm low}(\alpha)\tau/(2\alpha)$ agrees to $o(t)$ with the
+reference mass correction in Eq.~\eqref{eq:ref-parameters}.

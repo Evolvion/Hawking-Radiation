@@ -1,0 +1,130 @@
+\section{The unavoidable throat contribution}\label{sec:throat}
+
+The cost in Eq.~\eqref{eq:add} is a loss of amplitude on the way out of
+the throat. Its sign is important. A longer optical path need not
+give more loss at a single frequency. We compare the amount of
+radial length at each optical depth.
+
+\subsection{An exact random switching formula}
+
+For $1<r\le d$ define the remaining optical length
+\[
+ s_d(r)=t\int_r^d\frac{du}{g(u)} .
+\]
+Consider a two-state process starting in state zero at the horizon
+and switching at the points of a Poisson process of intensity $dr/r$
+up to $\rho$. Let $L$ be the optical length spent in state one,
+and $L'$ an independent copy. Then
+\begin{equation}\label{eq:switch}
+ \ell(k)=\mathbb E[1-\cos(2k(L-L'))] .
+\end{equation}
+Indeed, the two amplitudes $(\phi\pm i\phi_y/k)/2$ obey a system
+with diagonal phases $\mp ik$ in $y$, and symmetric switching rate
+$g/R$. Its iterated integral is the expectation over switching
+locations. After removal of the common free phase their sum is
+$\mathbb E e^{2ikL}$. The first switch is almost surely at $r>1$,
+so this formula also follows by moving an initial cut down to the
+horizon. The sign of the kernel permits restriction to any set
+of paired histories.
+
+For an interval $J$ of positive length compactly inside $(0,\infty)$,
+put
+\[
+ F_J(s)=\int_J p(k)(1-\cos(2ks))\,dk .
+\]
+It is bounded below by $c_J\min(s^2,1)$, by the Taylor expansion
+at zero, strict positivity for $s>0$ and its positive limit at
+infinity. Retain the pair with zero switches on one path and
+one switch on the other, in either order. The probabilities are
+$1/\rho$ and $dr/(\rho r)$. By Eq.~\eqref{eq:add},
+\[
+ \frac2{\rho^2}\int_1^\rho F_J(s_\rho(r))\,\frac{dr}{r}
+ \ \le\ \int_Jp\ell\,dk=O_J(t).
+\]
+Thus $s_\rho(d)\to0$ for every fixed $1<d<\rho$.
+
+Choose $d=d_n\downarrow1$ sufficiently slowly that
+\begin{equation}\label{eq:match}
+ s_\rho(d)\to0,\qquad A(d)\to A_0,\qquad g(d)/t\to\infty .
+\end{equation}
+To do this, use successive intervals with fixed endpoints in the
+selected set tending to one. For each interval, the optical length
+from the lower endpoint to $\rho$ tends to zero. At some point
+$d$ of that interval $t/g(d)$ is at most that length divided by
+the interval width. Monotonicity squeezes $A(d)$ between the
+endpoint values.
+
+Now impose the zero and one switch conditions only up to $d$, with
+arbitrary subsequent switches. The optical phase difference changes
+by at most $4k s_\rho(d)$. Changing variables to $s=s_d(r)$ gives
+\begin{equation}\label{eq:throat-loss}
+ \begin{gathered}
+ \frac1t\int_J p\ell\,dk\ge\frac{2}{d^3}\int_0^\infty
+         [F_J(s)-o_J(1)]_+\,h_n(s)\,ds,\\
+ h_n(s)=\frac{g(r(s))}{t^2}.
+ \end{gathered}
+\end{equation}
+Here the error is uniform in $s$. We used
+$|dr|=t h_n(s)\,ds$ and $1/r\ge1/d$. Keeping all switches outside
+$d$ removes the loss of the factor $\rho^{-2}$.
+
+\subsection{A pointwise density bound from the field equations}
+
+Write $\beta=4\pi$, $U=Ag$, $Q_1=A(1+2P)$ and $j=Q_1+5g$.
+From Eq.~\eqref{eq:einstein},
+\[
+ \begin{gathered}
+ \dot Q_1+2Q_1\le 2A+5f\dot A,\\
+ \dot U=A(j-6g),\qquad \dot j\le2A+3j-20g .
+ \end{gathered}
+\]
+On each interval where $j\ge0$, the combination $B=j^2-4r^{12}U$
+satisfies
+\[
+ \dot B\le 6B+4(1-r^{12})Aj-40jg\le6B .
+\]
+At the horizon $B=\tau^2$, and at every restart from $j=0$ one has
+$B\le0$. Thus $j\le r^3\sqrt{\tau^2+4r^6U}$ everywhere.
+
+Set $\alpha=A(d)$ and $X=U/(t^2\alpha)$. In the inward variable
+$s=s_d(r)$,
+\[
+ h_n\ge X,\qquad -\frac{X_s}{X}=\frac{j-6g}{tr}
+       \le d^2\sqrt{\beta^2+4d^6\alpha X}.
+\]
+Comparison with the scalar equality gives
+\begin{equation}\label{eq:throat-bound}
+ \begin{gathered}
+ h_n(s)\ge X(s)\ge W_n(s),\qquad W_n(0)=X(0),\\
+ W_n(s):=\frac{\beta^2}{d^6\alpha}\,
+ \frac{e^{\beta d^2(s+s_0)}}{(e^{\beta d^2(s+s_0)}-1)^2}.
+ \end{gathered}
+\end{equation}
+The shift $s_0$ tends to zero since
+$\alpha X(0)=A(d)g(d)/t^2\ge(g(d)/t)^2\to\infty$.
+Consequently Eq.~\eqref{eq:throat-loss} forces $A_0>0$.
+With $W(s)=\beta^2e^{\beta s}/(e^{\beta s}-1)^2$ it yields
+\[
+ \liminf_n\frac1t\int_Jp\ell\,dk
+ \ge \frac2{A_0}\int_0^\infty F_J(s)W(s)\,ds .
+\]
+Expanding $W$ in positive exponentials and using the product for
+$\sinh$ gives
+\begin{multline*}
+ 2\int_0^\infty(1-\cos(2ks))W(s)\,ds\\
+ =2\beta\sum_{j=1}^\infty\frac{4k^2}{\beta^2j^2+4k^2}
+ =\beta\left[\frac{k}{2}\coth(k/2)-1\right].
+\end{multline*}
+Since $\langle k/(1-e^{-k})\rangle=4$ by integration by parts,
+the average is $H=12\pi-2C>0$. Exhaust the frequencies by $J$,
+then let $\rho\to\infty$ in Eq.~\eqref{eq:add}. We have proved
+\begin{equation}\label{eq:two-costs}
+ \begin{gathered}
+ \liminf_n\frac{\mathcal P_0-1}{t}
+       \ge C\mu+\frac{H}{A_0},\\
+ C=\frac{360\zeta(5)}{\pi^3},\qquad H=12\pi-2C .
+ \end{gathered}
+\end{equation}
+This holds on each extracted sequence with bounded upper slope.
+The first term comes from the far field on the scale $r\sim t^{-1}$,
+and the second from radial distances of order $t$ from the horizon.

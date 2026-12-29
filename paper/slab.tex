@@ -1,0 +1,39 @@
+\subsection{The cost of extra optical length}\label{sec:slab}
+
+A strict comparison detects both a persistent speed defect and one
+that vanishes linearly with temperature.
+
+\begin{lemma}[First variation]\label{lem:slab}
+Let $a\downarrow0$ and $1\le v_0\le K$ on $[a,\infty)$, with
+$v_0\to1$ uniformly on $[d,\infty)$ for each $d>0$. Fix $B>0$
+and increase $v_0$ by $\theta>0$ on $[B,2B]$. As $a,\theta\to0$,
+the change in the wall heat measure divided by $\theta$ tends
+weakly to
+\[
+ d\nu_B(u)=\frac{e^{-B^2/u}-e^{-4B^2/u}}{\sqrt{\pi}\,u^{3/2}}\,du .
+\]
+\end{lemma}
+
+\begin{proof}
+The difference measure is positive. By Eq.~\eqref{eq:variation} its
+normalized Laplace transform at $s^2$ is the average, over the
+interpolating profiles, of
+\[
+ \int_B^{2B} Q^2(1-m_s^2/s^2)\,\frac{dR}{R^2}.
+\]
+It is at most $1/(2B)$, also bounding the mass as $s\downarrow0$.
+On $R\ge d$ write $1\le v\le c$ with $c\to1$. Inward comparison in
+$-\partial_R m_s=v(s^2-m_s^2)-2m_s/R$ bounds $m_s$ between
+$s^2R/(1+sR)$ and $s^2cR/(1+scR)$, the constant-$v$ solutions.
+One can first compare on finite truncations with $m_s=s$ at
+the right end and then remove the truncation as in
+Lemma~\ref{lem:heat}. Since $\int_a^d m_s\,dy\le s(K+\theta)d$,
+we obtain $Q\to(1+sR)e^{-sR}$ on $[B,2B]$. The transform tends to
+\[
+ \int_B^{2B}(1+2sR)e^{-2sR}\,\frac{dR}{R^2}
+ =\frac{e^{-2sB}}{B}-\frac{e^{-4sB}}{2B}.
+\]
+This is the transform of $d\nu_B$, of mass $1/(2B)$.
+Convergence follows by polynomial approximation in $e^{-u}$
+and the mass bound.
+\end{proof}

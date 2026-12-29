@@ -1,0 +1,130 @@
+\subsection{One coordinate for both scattering ends}
+\label{sec:harmonic}
+
+Use the harmonic radial variable
+\[
+ p_*=\int_r^\infty\frac{du}{u^2g(u)},\qquad q_*=\frac{1}{p_*}.
+\]
+It runs from infinity on the horizon to zero at spatial infinity.
+The radial equation becomes $\phi_{p_*p_*}+w^2r^4\phi=0$.
+On the inner side $s=p_*\ge1$ put $\phi=Y_-(s)$. On the outer
+side $s=q_*\ge1$ put $\phi=p_*Y_+(s)$. Both outward solutions
+now solve the same equation
+\begin{equation}\label{eq:harmonic}
+ \begin{gathered}
+ Y_\pm''+w^2(1+H_\pm)Y_\pm=0,\\
+ H_-=r(s)^4-1,\qquad H_+=(r(1/s)/s)^4-1 ,
+ \end{gathered}
+\end{equation}
+where $r(\cdot)$ is the inverse of $p_*(r)$.
+Both $H_\pm$ are bounded by $K/s$ in absolute value with total
+variation at most $K/s$ on $[s,\infty)$ uniformly in the family.
+Indeed on a fixed middle interval these follow from monotonicity of
+$r$ and the uniform geometric bounds. On the tails they follow from
+the explicit formulas below. Here and below $K$ can change between
+estimates.
+
+Write $Z=Y'/(iwY)=1+J$ for each side, using the solution outgoing
+at that end with flux $w$. In particular $|Y(1)|^2\Re Z(1)=1$.
+At the common sphere $p_*=q_*=1$, the outer field and its
+$p_*$ derivative are $Y_+$ and $Y_+-Y_+'$. The radial Wronskian
+of the reduced fields $r\phi$ in $r_*$ is, up to sign, the
+Wronskian of the two $\phi$ in $p_*$. Thus transmission gives
+\begin{equation}\label{eq:impedance}
+ D_0(w)=
+ \frac{\Re Z_+(1)\,\Re Z_-(1)}
+ {|1-iw[Z_+(1)+Z_-(1)]|^2}.
+\end{equation}
+
+\begin{lemma}[Sine transform]\label{lem:sine}
+Uniformly as $w\downarrow0$,
+\[
+ D_0(w)=1+w\int_1^\infty\sin(2ws)\,[H_+(s)+H_-(s)]\,ds+O(w^2).
+\]
+\end{lemma}
+
+\begin{proof}
+For either profile $H_1$ the Riccati equation with outgoing data is
+\[
+ J(s)=-iw\int_s^\infty e^{2iw(u-s)}[H_1(u)-J(u)^2]\,du .
+\]
+Let $L(x)=\log(1+1/x)$. The linear part is bounded by
+$K w L(ws)$, by direct integration up to $1/w$ when $s<1/w$
+and integration by parts on the remaining tail. On the ball
+$|J(s)|\le 2K w L(ws)$ the nonlinear term is bounded by
+\[
+ 4K^2w^2\int_{ws}^\infty L(v)^2\,dv
+ \le K' w^2\min(1,1/(ws)).
+\]
+Since $\min(1,1/x)\le 2L(x)$, the same estimate for differences
+gives contraction for small $w$ in the norm weighted by $wL(ws)$.
+At $s=1$ the nonlinear error is $O(w^2)$.
+
+The solution obtained is outgoing. Indeed $Z\to1$ and the
+nonzero solution reconstructed by integrating $Y'=iw ZY$ has
+positive conserved flux, which fixes its normalization and entails
+$|Y|\to1$. At either end $ds/d|r_*|\to1$ and the factor between
+$Y$ and $r\phi$ tends to one with derivative tending to zero.
+The physical reduced equation has integrable potential there,
+so its free incoming coefficient vanishes. This argument allows
+a long-range phase in $s$.
+
+At $s=1$ the sine integral gives $\Re J=O(w)$, since
+$|\sin(2w(u-1))|\le2wu$ on $[1,1/w]$. The full complex amplitude
+satisfies $|J|=O(w\log(e/w))$. Expanding Eq.~\eqref{eq:impedance} thus gives
+$1+\sum_\pm\Re[(1+2iw)J_\pm(1)]+O(w^2)$.
+The identity $(1+2iw)e^{-2iw}=1+O(w^2)$ removes the phase from
+the common sphere, proving the lemma.
+\end{proof}
+
+\subsection{The mass, redshift and logarithmic terms}
+
+On the outer tail, $f=1-\mu/r+\nu/r^2$. Expanding the integral for
+$p_*$ and taking its reciprocal gives
+\[
+ \begin{gathered}
+ q_*=r-\mu/2+(\nu/3-\mu^2/12)/r+O(r^{-2}),\\
+ H_+(s)=\frac{2\mu}{s}+\frac{B_+}{s^2}+O(s^{-3}).
+ \end{gathered}
+\]
+On the inner tail put $L_\tau(s)=\tau/(e^{\tau s}-1)$. Exactly
+$r-1=A_0^{-1}L_\tau(s-b)$ there. The shift $b$ is uniformly
+bounded. Since $L_\tau'=-L_\tau^2-\tau L_\tau$,
+$|L_\tau'|\le s^{-2}$ and $|L_\tau''|\le K/s^3$, we get
+\[
+ H_-(s)=\frac4{A_0}(1+b\tau)L_\tau(s)+B_- L_\tau(s)^2+O(s^{-3})
+\]
+above a fixed cutoff. On bounded $s$ intervals all changes to these
+tail models cost $O(w^2)$ in Lemma~\ref{lem:sine}. The linear tails
+may even be integrated from zero. Using positive exponentials for
+$L_\tau$ and the product for $\sinh$,
+\[
+ \begin{gathered}
+ \int_0^\infty\frac{\sin(2ws)}{s}\,ds=\frac{\pi}{2},\\
+ 4w\int_0^\infty L_\tau(s)\sin(2ws)\,ds
+ =\tau\left[\frac{k}{2}\coth(k/2)-1\right].
+ \end{gathered}
+\]
+The second expression is $O(w)$, uniformly in $w/\tau$.
+For the quadratic tails we have
+\[
+ w\int_1^\infty\frac{\sin(2ws)}{s^2}\,ds
+ =2w^2\log(1/w)+O(w^2).
+\]
+Replacing $L_\tau^2$ by $s^{-2}$ costs $O(w^2+\tau w)$.
+Indeed on $[1,1/\tau]$ their difference has magnitude at most
+$2\tau/s$. Use $|\sin(2ws)|\le2ws$ there to bound the error by
+$4w^2$. The remaining integral is at most $w\tau$ by $s^{-2}$.
+Together these formulas give
+\begin{equation}\label{eq:scat-point}
+ \begin{aligned}
+ D_0(w)={}&1+\pi\mu w+
+ \frac{\tau}{A_0}\left[\frac{k}{2}\coth(k/2)-1\right]\\
+ &\quad+2(B_++B_-)w^2\log(1/w)+O(w^2+\tau w).
+ \end{aligned}
+\end{equation}
+The error is uniform below a fixed small $w$. Above it, unitarity
+and the exponential Planck tail suffice. Since
+$\langle k^2\rangle=40\pi^2/21$ and
+$\langle k^2|\log k|\rangle<\infty$, averaging gives the claimed
+spherical expansion.

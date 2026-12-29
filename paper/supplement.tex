@@ -1,0 +1,67 @@
+\documentclass[aps,prd,reprint,10pt,amsmath,amssymb,superscriptaddress,
+  longbibliography,nofootinbib,floatfix]{revtex4-2}
+\usepackage{graphicx,xcolor}
+\definecolor{ink}{HTML}{155571}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{
+  pdftitle={Supplemental Material for Minimum scalar Hawking luminosity of cold spherical black holes},
+  pdfauthor={Jan Vorel},
+  pdfsubject={Luminosity bounds, dipole contribution and verified wave integrations}}
+\usepackage[open,numbered,openlevel=0]{bookmark}
+\urlstyle{same}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\DeclareMathSizes{10}{10}{7}{7}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newenvironment{proof}{\par\noindent\emph{Proof.}\enspace\ignorespaces}
+ {\unskip\nobreak\hfill\rule{.58em}{.58em}\par\smallskip}
+
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetable}{S\Roman{table}}
+\renewcommand{\thelemma}{S\arabic{lemma}}
+% The build reads the final article labels before compiling the supplement.
+\newcommand{\mainref}[1]{%
+ \ifcsname main:#1\endcsname\csname main:#1\endcsname
+ \else\PackageError{mainrefs}{Missing article reference: #1}{}\fi}
+\input{mainrefs}
+
+\begin{document}
+\title{Supplemental Material for\texorpdfstring{\\}{ }
+Minimum scalar Hawking luminosity of cold spherical black holes}
+\author{Jan Vorel}
+\email{jan.vorel@evolvion.com}
+\noaffiliation
+\date{29 December 2026}
+\maketitle
+\bookmarksetup{startatroot}
+
+Section~\ref{sec:uniform} proves the uniform bounds and the
+dipole estimate in Corollary~\mainref{cor:gap}.
+Sections~\ref{sec:hot-proof} and~\ref{sec:endpoint-proof} verify
+Eq.~(\mainref{eq:outer-comparisons}) and Theorem~\mainref{thm:hot}.
+Section~\ref{sec:dipole-match} derives the cold dipole term of
+Sec.~\mainref{sec:dipole-families}. Numbers without the prefix S refer to the
+article. The \href{https://github.com/Evolvion/Hawking-Radiation}{GitHub repository}
+contains the code and data. The
+\href{https://evolvion.github.io/Hawking-Radiation/}{interactive guide}
+links the calculations to the paper.
+
+\input{uniform}
+\input{wall-check}
+\input{replay}
+\input{hot-proof}
+\input{endpoint-proof}
+\input{dipole}
+
+% Explicitly request article titles in the APS bibliography.
+\makeatletter
+\immediate\write\@auxout{\string\citation{HawkingReferences}}
+\makeatother
+\interlinepenalty=10000
+\raggedright
+\bibliographystyle{apsrev4-2}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,70 @@
+@@HEADER@@
+<main id="content" class="tg-wrap" tabindex="-1">
+  <header class="proof-intro">
+    <div><p class="kicker">Lean 4 <span>Proof explorer</span></p>
+      <h1>From the paper to <em>the proof</em></h1>
+    </div>
+    <div>
+      <p>Search 993 modules and 6,016 named theorems and lemmas. Select a line number for a link to that exact step.</p>
+      <p class="links"><a href="#route">Nine starting points</a><a href="#scope">What is verified?</a><a href="#replay">Run the checks</a></p>
+    </div>
+  </header>
+  <noscript><p>Enable JavaScript for search and source view. The <a href="lean/README.md">proof index</a> and <a href="lean/HawkingRadiation.lean">full project import</a> are available separately.</p></noscript>
+  <section id="browse" aria-label="Lean library" hidden>
+    <div class="picker">
+      <form id="lookup" role="search">
+        <label for="query">Find a proof or module</label>
+        <div><input id="query" type="search" autocapitalize="off" spellcheck="false" placeholder="e.g. sharp_expansion" autocomplete="off"><button type="submit">Find</button></div>
+        <select id="group" aria-label="Filter by module prefix"><option value="">All module families</option></select>
+        <div class="count"><span id="matches" role="status"></span><button id="clear" type="button">Reset</button></div>
+      </form>
+      <nav id="results" aria-label="Search results" tabindex="0"></nav>
+    </div>
+    <div class="source" id="source">
+      <div class="module-head">
+        <div class="heading-row"><h2 id="module-name" tabindex="-1"></h2>
+          <div class="src-links"><a id="raw">Source ↗</a><button type="button" id="permalink">Copy link</button></div>
+        </div>
+        <p id="module-summary"></p>
+        <a id="context" hidden>See this result in the article →</a>
+        <div class="jump-row">
+          <select id="statement" aria-label="Jump to a theorem or lemma"></select>
+          <details id="relations"><summary id="connected"></summary>
+            <div class="imports"><h3>Imports</h3><div id="imports"></div><h3>Imported by</h3><div id="used-by"></div></div>
+          </details>
+        </div>
+      </div>
+      <div id="status" role="status" hidden></div>
+      <pre id="code" tabindex="0" aria-label="Lean source, scroll for more lines"></pre>
+    </div>
+  </section>
+  <section id="route" aria-labelledby="route-title">
+    <p class="kicker">Proof guide</p>
+    <h2 id="route-title">Nine starting points</h2>
+    <div class="route">
+@@ROUTE@@
+    </div>
+  </section>
+  <div class="proof-info">
+    <section id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title">What Lean verifies</h2>
+      <p>The inputs are the stationary scalar emission law, radial field equations, energy inequalities and regularity conditions. The library proves the cold expansion, the spectral and geometric rigidity results, the all-temperature floor, the spherical trace comparison and all five finite-band estimates.</p>
+      <p>The <a href="letter.html#prop-trace">higher partial waves in Proposition 9</a>, <a href="letter.html#cor-gap">Corollary 1</a> and the <a href="supplement.html#sec-dipole-match">cold dipole calculation</a> have analytic proofs outside Lean. The leading size of the gap between the infima remains open.</p>
+      <p class="links"><a href="lean/README.md">Full proof index</a><a href="letter.html#formal">Verification in the article</a></p>
+    </section>
+    <section id="replay" aria-labelledby="replay-title">
+      <h2 id="replay-title">Run the checks</h2>
+      <p>With Git, elan and Python installed, run these commands from the repository root. The first run downloads pinned dependencies. The replay then runs offline.</p>
+      <pre><code>cd lean
+lake exe cache get
+python3 -B replay.py -j 4</code></pre>
+      <p>The replay compiles the source in a temporary directory, audits 31,585 declarations including generated and private ones, and rechecks the project with the Lean kernel. Allow several hours. This page displays the sources for <code>@@PIN@@</code>.</p>
+      <p class="links"><a href="lean/replay.py">Replay script</a><a href="lean/Audit.lean">Declaration audit</a><a href="lean/lean-toolchain">Toolchain</a></p>
+    </section>
+  </div>
+</main>
+<footer class="tg-wrap"><a href="index.html">Interactive guide</a><a href="letter.html">Read paper</a><a href="supplement.html">Supplement</a><a href="https://github.com/Evolvion/Hawking-Radiation">GitHub ↗</a><a href="#content">Back to top ↑</a></footer>
+<script type="application/json" id="library">@@INDEX@@</script>
+@@SOURCES@@
+</body>
+</html>

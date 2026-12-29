@@ -1,0 +1,276 @@
+\section{The spectrum of every minimizing sequence}\label{sec:spectrum}
+
+The integrated bound leaves a natural question. Could different
+optimal geometries distribute the same luminosity differently
+among the frequencies? The answer at first order is no. Define
+\[
+ \begin{gathered}
+ D_{\rm tot}(k)=\sum_{\ell=0}^\infty
+       \frac{(2\ell+1)\Gamma_\ell(T_Hk)}{4t^2k^2},\\
+ D(k)=\frac{\Gamma_0(T_Hk)}{4t^2k^2},\qquad
+ b(k)=\frac{k}{2}\coth(k/2)-1 .
+ \end{gathered}
+\]
+Throughout this section $(\mu,A_0)$ is the optimizing pair.
+
+\begin{theorem}[Spectral rigidity]\label{thm:spectrum}
+If $(\mathcal P_0-1)/\tau\to\sigma_*$, then
+\begin{equation}\label{eq:spectrum}
+ \frac{D(k)-1}{\tau}\ \longrightarrow\
+ S_*(k)=\frac{\mu k}{4}+\frac{b(k)}{A_0}
+\end{equation}
+locally uniformly on $k>0$ and in $L^1(p\,dk)$. If
+$(\mathcal P_{\rm tot}-1)/\tau\to\sigma_*$, the same $L^1$ limit
+holds for $D_{\rm tot}$.
+\end{theorem}
+
+For Reissner--Nordstr\"om the corresponding limit, computed in
+Sec.~\ref{sec:attainment-scattering}, is $S_{\rm RN}=k/2+b(k)$.
+Since $0<b(k)<k/2$, the enclosures of Appendix~\ref{sec:enclosures}
+give, for every $k>0$,
+\begin{equation}\label{eq:bands}
+ S_{\rm RN}(k)-S_*(k)
+ \ge \left[\frac{2-\mu}{4}-\frac{A_0^{-1}-1}{2}\right]k>0.011k .
+\end{equation}
+Thus the first correction is smaller in \emph{every} fixed interval
+of positive scaled frequencies, even for the full power. The $L^1$
+statement controls errors in band integrals uniformly over the
+choice of band. It does not imply a pointwise expansion for the sum
+of the angular modes.
+
+\subsection{The mass out to the thermal wavelength}
+
+Fix $\rho$ sufficiently far beyond the limiting layer that
+Sec.~\ref{sec:exterior} applies at $a=t\rho$, and put
+$m_T(R)=R(1-g(R))$. We have $m_T(a)/t\to\mu$.
+Write $N_s$ for the wall density for $g_s=1-m_T(a)/R$.
+By Eqs.~\eqref{eq:masscontribution}, \eqref{eq:add} and
+\eqref{eq:throat-loss}, equality forces
+\[
+ 0\le\langle N_a-N_s\rangle=o(t),\qquad
+ \frac{\langle N_a\rangle-1}{t}\to C\mu .
+\]
+Indeed the two lower bounds $C\mu$ and $H/A_0$ already exhaust
+the available slope, and the heat comparison gives the indicated
+sign after averaging.
+
+For every fixed $B>0$ this implies
+\begin{equation}\label{eq:visible}
+ m_T(B)-m_T(a)=o(t) .
+\end{equation}
+Otherwise on a subsequence monotonicity would give
+$v\ge 1/g_s+\epsilon t/(2B)$ on $[B,2B]$ for some $\epsilon>0$.
+Apply Lemma~\ref{lem:slab} to $1/g_s$ with
+$\theta=\epsilon t/(2B)$. Since $h$ in Eq.~\eqref{eq:planck} is
+strictly positive, Lemma~\ref{lem:heat} gives a gain of at least a
+fixed multiple of $t$, a contradiction. In particular
+$2m(B/t)\to\mu$ by squeezing between $2m(\rho)$ and $m_T(B)/t$.
+All the mass added between these two spheres tends to zero.
+
+\subsection{Scattering from arbitrarily distant matter}
+
+Real-frequency scattering requires control beyond \emph{any}
+fixed thermal radius. The following estimate uses only local data
+at the beginning of that tail. For the equation of $Y=R\Phi_a$
+in $y$, let $\mathcal E=|Y_y|^2+k^2|Y|^2$ as before.
+
+\begin{lemma}[Tail estimate]\label{lem:far}
+Put $\delta_B=1-A(B)^2 f(B)$. With absolute constants, whenever
+$\delta_B[(kB)^{-1}+(kB)^{-2}]$ is sufficiently small,
+\[
+ \left|\log\frac{\mathcal E(\infty)}{\mathcal E(B)}\right|
+ \le K\delta_B\big[(kB)^{-1}+(kB)^{-2}\big] .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\delta=1-A^2 f$, $e=\delta/R^2$, $d=e(B)$ and
+$D_1=A[3(1-f)+2P]$. A dot denotes $d/d\log R$.
+By Eq.~\eqref{eq:einstein},
+\begin{equation}\label{eq:dip-identity}
+ (RD_1)_R=2RA_R+4A(E+S)\ge0,\qquad D_1\ge0,
+\end{equation}
+where the second inequality uses the horizon value. We have
+\[
+ -\dot e=W+U,\qquad W=AD_1/R^2,\qquad U=2(1-A^2)/R^2.
+\]
+The functions $e$ and $U$ decrease, and $R^3W$ increases.
+Integration gives $\int_B^\infty(W+U)\,d\log R=d$.
+It follows that $W(B)$ and the total variation of $W$ are $O(d)$.
+Indeed $\dot W\ge-3W$ bounds the negative variation and $W\to0$.
+Also $U(B)\le2d$. Split the potential as
+\[
+ V=\frac{g g_R}R=f(W+U-2e)-\frac{g f A_R}R=:V_0+V_1 .
+\]
+We have $\int|V_1|\,dy\le(1-A(B))/B$. To bound the variation
+of the factor $f$ in $V_0$, use $(\dot f)_+\le1-f\le\delta$ and
+\[
+ (\delta e)^{\displaystyle\cdot}=2\delta e-2\delta(W+U),
+ \qquad \int_B^\infty\delta e\,d\log R\le d .
+\]
+Therefore $\int_B^\infty e\,|df|=O(d)$ by integration by parts.
+The weights $W,U$ give the same estimate, using $(\dot f)_+\le1$
+and their total variation bounds. This proves
+$|V_0(B)|+\operatorname{Var}_{[B,\infty)} V_0\le Kd$.
+
+For $Kd\le k^2/2$ the modified energy
+$\mathcal E-V_0|Y|^2$ is comparable to $\mathcal E$.
+Its differential is $2V_1\Re(\overline Y Y_y)\,dy-|Y|^2dV_0$.
+Integrating the absolute logarithmic derivative and converting back
+to $\mathcal E$ proves the estimate.
+\end{proof}
+\subsection{The reflecting and transmitting contributions}
+
+On $[a,B]$ let $\Delta=m_T(B)-m_T(a)$ and assume $g\ge h_0$.
+Then $0\le v-1/g_s\le K\Delta/R$.
+Write $X$ for the difference between $\Phi_a$ and its comparison
+solution and $Z$ for the difference between their $\Phi_y/k$,
+each differentiated in its own optical variable. From
+$\Phi_y/k=-kR^{-2}\int_a^R u^2v\Phi\,du$ and $|\Phi|\le1$,
+\[
+ |Z(R)|\le K k(\Delta+R\|X\|_{[a,R]}),\qquad
+ |X_R|\le K k(|Z|+k\Delta).
+\]
+Gronwall's inequality gives $|X(R)|\le K k^2 R\Delta$,
+$|Z(R)|\le Kk\Delta$ for bounded $kB$, with constants depending
+only on the bound for $kB$ and $h_0$. Thus the energies at $B$
+differ by $O_{kB}(\Delta/B)$.
+
+For $k$ in a compact subset of $(0,\infty)$ take first $B$ fixed
+and large. By Eq.~\eqref{eq:visible} this last difference is $o_B(t)$.
+Both tails have $\delta_B\le 2m_T(B)/B$, so
+Lemma~\ref{lem:far} bounds the limsup of the absolute difference
+of their log energies at infinity divided by $t$ by $O(B^{-2})$.
+Send $B\to\infty$. The comparison energy in Eq.~\eqref{eq:energy}
+gives
+\[
+ N_a(k)=N_s(k)+o(t)=1+\pi\mu t k+o(t)
+\]
+locally uniformly. Here dominated convergence applies to the
+integral in Eq.~\eqref{eq:energy} because
+$1-\Phi^2\le K\min(1,u^2)$ in the comparison geometry.
+
+We also have a bound at both frequency endpoints,
+\begin{equation}\label{eq:negative}
+ (1-N_a)_+/t\le K(k+k^{-2}).
+\end{equation}
+Take $B=\min(1,1/k)$. For $B\ge a$ we have $m_T(B)=O(t)$ and
+$\mathcal E_s(B)\le1+(ka)^2$ by Eq.~\eqref{eq:energy}.
+Thus $\mathcal E(B)\le1+(ka)^2+O(t/B)$.
+The tail estimate and $N_a=1/\mathcal E(\infty)$ give
+Eq.~\eqref{eq:negative}. If its smallness condition fails then
+$t(k+k^{-2})$ is bounded below, as it is when $B<a$, and we use
+$(1-N_a)_+\le1$.
+
+It remains to identify the throat term. By Eq.~\eqref{eq:switch},
+\[
+ 1-\cos(2kx)\le K(1+k^2)F_{[1,2]}(x),\quad
+ \ell(k)/t\le K'(1+k^2).
+\]
+Consequently Eqs.~\eqref{eq:add} and~\eqref{eq:throat-loss}, by exhaustion
+of frequencies and equality in Eq.~\eqref{eq:two-costs}, give
+$\langle\ell\rangle/t\to H/A_0$.
+Retain the paired histories of Eq.~\eqref{eq:throat-loss} for which
+the single early switch has $s\in[m,M]$, $0<m<M<\infty$.
+Their contribution divided by $t$ converges locally uniformly to
+\[
+ \frac2{A_0}\int_m^M(1-\cos(2ks))W(s)\,ds,
+ \qquad W(s)=\frac{\beta^2 e^{\beta s}}{(e^{\beta s}-1)^2}.
+\]
+This follows from the uniform convergence of $h_n$ in
+Sec.~\ref{sec:inner-rigidity}, the density $2\,dr/(d^2r)$
+of the paired events, and $s_\rho(d)\to0$.
+The complement is nonnegative, and the same cosine inequality
+bounds it on every compact frequency interval by a constant times
+its own Planck average. That average tends to zero as $m\downarrow0$
+and $M\uparrow\infty$ after the sequence limit. This proves
+$\ell/t\to 4\pi b(k)/A_0$ locally uniformly.
+
+Finally in Eq.~\eqref{eq:wall}, $M=O(t)$ on these frequency intervals
+and the real cross term costs $O(t\sqrt\ell)=o(t)$. This proves
+Eq.~\eqref{eq:spectrum} locally uniformly. By Eqs.~\eqref{eq:negative} and
+\eqref{eq:negligible}, $\langle(1-D)_+\rangle/t\to0$.
+The positive parts now converge in $L^1(p\,dk)$ because their
+integrals tend to the integral of the nonnegative limit. For a
+minimizer of total power, the spherical mode must itself attain the
+minimum slope and $\langle D_{\rm tot}-D\rangle=o(t)$ by positivity.
+This proves Theorem~\ref{thm:spectrum}.
+
+\subsection{A change of spectral shape independent of normalization}
+\label{sec:quantiles}
+
+Ratios of energy quantiles isolate the spectral shape even if the
+emitting area and the absolute frequency scale are unknown. Let $\omega_u$ be the frequency below which a
+fraction $u$ of the power is emitted, $0<u<1$, and let $x_u$ be the
+corresponding quantile of $p$. Use either channel in
+Theorem~\ref{thm:spectrum} with its own minimizing hypothesis.
+
+\begin{proposition}[Spectral width]\label{prop:width}
+For every fixed $0<u<v<1$ the linear correction to
+$\omega_v/\omega_u$ vanishes for Reissner--Nordstr\"om and is
+strictly positive for every sequence attaining the minimum slope.
+In particular, on such a sequence,
+\begin{equation}\label{eq:width}
+ \begin{gathered}
+ \frac{\omega_{3/4}/\omega_{1/4}}{x_{3/4}/x_{1/4}}
+       = 1+0.00206207667716\ldots\,\tau+o(\tau),\\
+ \frac{x_{3/4}}{x_{1/4}}=2.12185111166\ldots .
+ \end{gathered}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Put $q(k)=k/(1-e^{-k})$, $\bar k=\langle k\rangle$ and
+$\Delta=(2/A_0-\mu)/4$. The first spectral correction is
+$(q-1)/A_0-\Delta k$. Since $(kp)'=(4-q)p$, its centered value is
+$(q-4)/A_0-\Delta(k-\bar k)$. Normalizing the spectrum to unit
+power subtracts precisely its mean. For Reissner--Nordstr\"om
+use $(\mu,A_0)=(2,1)$, so $\Delta=0$. The entire first change of
+its normalized density is $-\tau(kp)'$, a dilation by $1+\tau$.
+
+The $L^1$ error in the expansion gives a uniform $o(\tau)$ error
+in the cumulative distribution. Integrating and inverting at
+$p(x_u)>0$ yields
+\[
+ \begin{gathered}
+ \frac{\omega_u}{T_H x_u}=1+\tau\left[\frac1{A_0}-\Delta R(x_u)\right]
+       +o(\tau),\\
+ R(x)=\frac{\int_0^x(\bar k-k)p(k)\,dk}{x p(x)} .
+ \end{gathered}
+\]
+The numerator is positive by splitting the mean at $x$. To see
+that $R$ strictly decreases, fix $x$ and put $a=R(x)>0$.
+The function $F(k)=\bar k-k-a(4-q(k))$ is strictly convex, since
+$q''(k)=b(k)/(2\sinh^2(k/2))>0$. Its integral against $p$ vanishes
+on each side of $x$. Thus $F$ is negative somewhere on each side,
+so $F(x)<0$ and $R'(x)=F(x)/x<0$. Subtraction gives the ratio
+coefficient $\Delta[R(x_u)-R(x_v)]$, strictly positive for the
+optimal pair. Appendix~\ref{sec:enclosures} encloses the digits.
+\end{proof}
+
+The endpoint limits of $R$ are $\bar k/3$ and $1$, by
+l'H\^opital's rule. Thus $0.979<A_0^{-1}-\Delta R(x)<0.989$ at
+the optimum. Each fixed energy quantile lies below its
+Reissner--Nordstr\"om counterpart for sufficiently small $\tau$,
+even as the ratios increase.
+
+\paragraph*{The next change of shape.}
+For Reissner--Nordstr\"om and the explicit smoothed family,
+Eq.~\eqref{eq:scat-point} and the angular estimate of
+Sec.~\ref{sec:angle} give a further term in the normalized
+density. It is $\kappa\tau^2\log(1/\tau)(k^2/\langle k^2\rangle-1)p$
+with $O(\tau^2)$ remainder in $L^1(dk)$, using the parameter rates
+in Sec.~\ref{sec:finite}. The same inversion gives the coefficient
+of $\tau^2\log(1/\tau)$ in $(\omega_v/\omega_u)/(x_v/x_u)$ as
+\[
+ \kappa[R_2(x_v)-R_2(x_u)],\quad R_2(x)=
+ \frac{\int_0^x(1-k^2/\langle k^2\rangle)p(k)\,dk}{x p(x)} .
+\]
+This is strictly positive in both cases. Indeed $k^2$ is strictly
+convex in $q$, since $q'>1/2$ and
+$kq''\le k/[6(1+k^2/12)]<1/2$ by $b(k)\le k^2/12$ and the series
+for $\sinh^2(k/2)$. The bound on $b$ follows from the partial
+fractions of $\coth$. The preceding sign argument, now with
+$1-k^2/\langle k^2\rangle-R_2(x)(4-q)$ strictly concave in $q$,
+gives $R_2'(x)>0$. For the quartiles the coefficients are
+$0.34420246$ and $0.37133295$, respectively, to eight decimals.

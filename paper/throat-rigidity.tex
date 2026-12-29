@@ -1,0 +1,58 @@
+\subsection{The geometry on the shrinking radial scale}
+\label{sec:inner-rigidity}
+
+Suppose $(\mathcal P_0-1)/t\to\mathcal L_*$. The preceding
+rigidity result at $\lambda_*$ fixes the entire limiting exterior
+for $r>1$. The density inequality in Eq.~\eqref{eq:throat-bound} also
+fixes the much smaller region $r-1\asymp t$. We claim that, locally
+uniformly for $z>0$,
+\begin{equation}\label{eq:throat-rigidity}
+ A(1+tz)\longrightarrow A_0,\qquad
+ \frac{g(1+tz)}{t^2}\longrightarrow 4\pi z+A_0 z^2 .
+\end{equation}
+
+Fix $\rho$ beyond the limiting layer and large enough for
+Eq.~\eqref{eq:add}. Its limiting speed gives the lower bound $C\mu$
+for the exterior contribution by Eq.~\eqref{eq:masscontribution}.
+Since $C\mu+H/A_0=\mathcal L_*$, the lower bounds from Eq.~\eqref{eq:throat-loss} must exhaust
+the remaining cost $H/A_0$ as $J$ increases to $(0,\infty)$.
+For every $s_*>0$ this gives
+\[
+ \int_{s_*}^\infty(h_n-W_n)\,ds\longrightarrow0 .
+\]
+Indeed, in the nonnegative excess over $W_n$ retain a single fixed
+interval $J_0\subset J$ on which the integrated kernel $F_{J_0}$
+is bounded below for $s\ge s_*$. For the $W_n$ term use Fatou's
+lemma on all $s>0$ and exhaust the frequencies. A positive limsup
+of the displayed excess on any subsequence would exceed the available
+cost.
+
+Consequently $W_n\le X\le h_n$ squeezes $X$ to $W/A_0$ in local
+$L^1$. To see uniform convergence on compact positive intervals, suppose
+$X$ exceeds its limit by a fixed amount at one point. Comparison
+with the equality in Eq.~\eqref{eq:throat-bound} started there at that
+excess gives a positive excess on a right interval of fixed length.
+The comparison starts at a bounded value even if $X$ is very large.
+Since $X/h_n=A(r(s))/A(d)$ and $W_n$ stays bounded below on compacts,
+$A(r(s))\to A_0$ locally in measure. Monotonicity and the constant
+limit give local uniform convergence. The same now holds for $h_n$.
+Finally,
+\[
+ \frac{r(s)-1}{t}=\int_s^\infty h_n(u)\,du
+ \longrightarrow \frac{\beta}{A_0(e^{\beta s}-1)} .
+\]
+Here the explicit $W_n$ have uniformly integrable tails away from
+zero. Inverting the strictly decreasing limit proves
+Eq.~\eqref{eq:throat-rigidity}. These conclusions hold on the entire
+minimizing sequence by subsequence extraction and uniqueness.
+
+In the coordinates $\varrho=A_0(r-1)/t$, $\vartheta=t\,t_{\rm c}$
+the limiting metric in horizon units is
+\[
+ -\varrho(\varrho+4\pi)\,d\vartheta^2+
+ \frac{d\varrho^2}{\varrho(\varrho+4\pi)}+d\Omega^2 .
+\]
+This is the thermal patch of unit-radius $\mathrm{AdS}_2\times S^2$.
+The convergence asserted here is $C^0$ on compact sets with
+$\varrho>0$. It makes no claim about derivatives or the lapse at
+the horizon itself.

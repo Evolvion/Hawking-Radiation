@@ -1,0 +1,187 @@
+\section{Spherical transfer and heat comparison}\label{sec:transfer}
+
+Write the metric in horizon units. The time $t_{\rm c}$ is
+normalized at infinity. Our conventions are
+\begin{align}
+ ds^2&=-A^2 f\,dt_{\rm c}^2+f^{-1}dr^2+r^2d\Omega^2,\label{eq:geometry}\\
+ f&=1-2m/r,\quad g=Af,\quad dr_*/dr=1/g,\nonumber\\
+ (E,P,S)&=4\pi r^2(\rho,p_r,p_{\rm tan}),\nonumber\\
+ E&\ge\max(|P|,|S|).\nonumber
+\end{align}
+We assume a smooth exterior up to a regular horizon, $A(1)>0$,
+$f(1)=0$, $f'(1)>0$, $f>0$ for $r>1$, $m(\infty)<\infty$ and
+$A(\infty)=1$ with the usual asymptotically flat falloff.
+A dot denotes $d/d\log r$. The radial Einstein equations and stress
+conservation read
+\begin{equation}\label{eq:einstein}
+ \begin{gathered}
+ \dot f=1-f-2E,\qquad f\dot A=A(E+P),\\
+ \dot P=2S-\frac{(E+P)(1-f+2P)}{2f}.
+ \end{gathered}
+\end{equation}
+In particular $P_h=-E_h$ and $\tau=A_h(1+2P_h)\in(0,1]$, the
+fixed-area temperature bound of Ref.~\cite{Visser}.
+Both $A$ and $m$ are nondecreasing. We will often use
+\begin{equation}\label{eq:mass-g}
+ \begin{gathered}
+ 0<g\le f\le 1-1/r,\\
+ [r(1-g)]'=1-A+A(E-P)\ge0 .
+ \end{gathered}
+\end{equation}
+Here the prime denotes $d/dr$. In particular $\dot g\le1-g$.
+The speed $g$ itself need not be monotone.
+
+\subsection{Two boundary conditions at the same sphere}
+
+Use thermal variables
+\[
+ \begin{gathered}
+ R=tr,\qquad y=tr_*,\qquad k=\omega/T_H,\\
+ \frac{dR}{dy}=g,\qquad v=\frac{dy}{dR}=\frac1g .
+ \end{gathered}
+\]
+The context distinguishes $g(r)$ from $g(R)$.
+The spherical radial field satisfies
+\begin{equation}\label{eq:wave}
+ (R^2\phi_y)_y+k^2R^2\phi=0 .
+\end{equation}
+Write $T(a,b)$ for the real transfer from $a$ to $b$ on
+$(\phi,\phi_y/k)$. In logarithmic radius it is a rotation at rate
+$kR/g$ with damping $2$ in the second coordinate. Hence
+\begin{equation}\label{eq:transfer}
+ \begin{gathered}
+ \frac{d}{d\log R}(\phi^2+\phi_y^2/k^2)=-4\phi_y^2/k^2,\\
+ \|T(a,b)\|\le1,\qquad \det T(a,b)=(a/b)^2 .
+ \end{gathered}
+\end{equation}
+At the horizon one removes the free rotation, or takes limits of the
+norm and determinant. The damping is integrable there in $y$.
+
+Let $\psi$ be outgoing with $R\psi\sim e^{iky}$ at infinity, and
+let $\phi$ now be the solution with $\phi\sim e^{-iky}$ at the
+horizon. At any wall $a>t$ put
+\[
+ \begin{gathered}
+ F=-a^2\psi_y(a),\quad M=ka^2\psi(a)/F,\quad N_a=|F|^{-2},\\
+ q=(t/a)^2,\quad z=\phi(a),\quad w_1=\phi_y(a)/k .
+ \end{gathered}
+\]
+The flux and the Wronskian give
+\begin{equation}\label{eq:wall}
+ \begin{gathered}
+ \Im M=(ka)^2N_a,\qquad \Sigma=1+|M|^2+2q\Im M,\\
+ D:=\frac{\Gamma_0}{4t^2 k^2}=
+ \frac{N_a}{|z+Mw_1|^2}\ge\frac{N_a}{\Sigma} .
+ \end{gathered}
+\end{equation}
+Indeed, for the row $C_a=(F,ka^2\psi(a))$ and the transfer $T$ from
+the horizon to $a$ one has
+\[
+ D^{-1}=\|C_a T\|^2+2k^2t^2,\qquad
+ |\det(\Re C_a,\Im C_a)|=k^2a^2 .
+\]
+The two real columns determining $(z,w_1)$ are the images of an
+orthonormal pair up to an orientation sign. In particular
+$|z|,|w_1|\le1$, $\Im(\bar z w_1)=-q$ and
+$|\Re(\bar z w_1)|\le\sqrt{1-|z|^2}$ by positivity of $1-TT^\top$.
+
+The row $C_a$ is uniformly bounded for fixed $a$ and $k$ in any
+compact subinterval of $(0,\infty)$. In fact, for the reduced
+field $R\psi$ the potential is $g g_R/R$ and its absolute integral is
+\begin{equation}\label{eq:tail}
+ V_b=\int_b^\infty |g_R|\,\frac{dR}{R}\le\frac{3}{b}.
+\end{equation}
+Use $\dot g\le1$ for the positive part and integrate the signed
+derivative by parts. Differentiating the free energy bounds the
+squared real transfer norm on $(R\psi,(R\psi)_y/k)$ by $e^{V_b/k}$.
+The modulus of a real row on the outgoing pair $(1,i)$ is its
+Euclidean norm. Thus $|R\psi|\le e^{V_R/(2k)}$.
+At $kR\le1$ one also has $|kR^2\psi|\le C_1$ for a universal
+constant. Transfer inward from $1/k$ using contraction of
+$R^2(\psi,\psi_y/k)$ in that direction.
+
+\subsection{Heat comparison at a reflecting wall}\label{sec:heat}
+
+Let $\Phi_a$ solve Eq.~\eqref{eq:wave} to the right of $a$ with data $(1,0)$.
+For the operator $-R^{-2}\partial_y R^2\partial_y$ in $L^2(R^2dy)$
+with Neumann condition at $a$, denote the diagonal heat kernel at $b\ge a$
+by $K_a(b,u)$ and the diagonal resolvent at energy $-s^2$ by $G_a(b;s)$.
+With this choice of measure,
+\begin{equation}\label{eq:spectral}
+ \begin{aligned}
+ K_a(b,u)&=\frac{2}{\pi}\int_0^\infty e^{-u k^2}k^2 N_a(k)\Phi_a(b,k)^2\,dk,\\
+ G_a(b;s)&=\int_0^\infty e^{-s^2u} K_a(b,u)\,du .
+ \end{aligned}
+\end{equation}
+The outgoing Green function at the wall is $\psi(a)/F$. Its imaginary
+part is $k N_a$, giving Eq.~\eqref{eq:spectral} by Stieltjes inversion in $k^2$.
+Real propagation multiplies the imaginary part by $\Phi_a(b,k)^2$.
+The integrable right potential in Eq.~\eqref{eq:tail} gives continuous
+outgoing boundary values locally at $k>0$ by the Volterra equation.
+Nonzero flux excludes zeros of $F$ there. The form is nonnegative
+and its constant zero mode is not square integrable. The same argument
+allows finitely many speed jumps, with continuity of the field and its
+$y$ derivative. Dropping the left side in the variational problem at
+$b$ and retaining $R\ge b$ on the right gives
+\begin{equation}\label{eq:diag}
+ G_a(b;s)\le1/(s b^2).
+\end{equation}
+
+\begin{lemma}[Heat ordering]\label{lem:heat}
+Increasing $v$ pointwise on $R\ge a$ increases $K_a(a,u)$ for every
+$u>0$. It therefore increases $\int k^2 f(k^2) N_a(k)\,dk$ for
+every completely monotone $f$ for which the integral exists.
+\end{lemma}
+
+\begin{proof}
+For the decaying resolvent solution $U$ put
+$Q=-R^2U_y$, $Q(a)=1$ and $m_s=s^2R^2 U/Q$.
+Variation of the quadratic form
+$\int_a^\infty R^2(U_R^2/v+s^2 v U^2)\,dR$ gives
+\begin{equation}\label{eq:variation}
+ \delta G_a(a;s)=\int_a^\infty R^{-2}Q^2(1-m_s^2/s^2)\,\delta v\,dR .
+\end{equation}
+In inward optical distance, with $W=g/R$, $Z=1-m_s^2/s^2$, one has
+\begin{equation}\label{eq:bernstein}
+ m_s'=s^2-m_s^2-2Wm_s,\qquad Z'=4W-(4W+2m_s)Z .
+\end{equation}
+Start with a constant-radius right lead, hence $m_s=s$, $Z=0$.
+Then $0<m_s\le s$. In $\xi=s^2$ the function $m_s$ is Bernstein.
+Indeed differentiating the first equation $j$ times and moving the
+linear term to the left gives, by induction,
+$(-1)^{j-1}\partial_\xi^j m_s\ge0$ for $j\ge1$.
+Exponentials of negatives of nonnegative Bernstein functions are
+completely monotone, as also follows by differentiating.
+The integrating factor formula for $Z$ and
+$Q(R)=\exp(-\int_a^R m_s\,dy)$ now show that the kernel of
+Eq.~\eqref{eq:variation} is completely monotone in $\xi$.
+
+Interpolate linearly in $v$ and integrate. The resolvent difference
+is completely monotone. To remove the constant-radius truncation,
+replace $R$ by $\min(R,L)$ in optical coordinates. The infima of
+energies with trace one at the wall increase to the full infimum,
+by local weak compactness of bounded-energy minimizers and lower
+semicontinuity on every bounded interval. Their reciprocals
+are the diagonal resolvents. Complete monotonicity survives finite
+pointwise limits. The Laplace representation theorem for completely
+monotone functions and uniqueness of Laplace transforms imply the
+assertion for heat kernels, first almost everywhere and then by
+continuity. Mixtures give the last assertion.
+\end{proof}
+
+For the Planck weight $f_0(k)=k/(e^k-1)$, the product
+\begin{equation}\label{eq:planck}
+ \begin{aligned}
+ f_0(\sqrt{\xi})&=e^{-\sqrt{\xi}/2}
+     \prod_{j\ge1}(1+\xi/(4\pi^2j^2))^{-1}\\
+       &=\int_0^\infty e^{-\xi u} h(u)\,du
+ \end{aligned}
+\end{equation}
+defines a bounded, continuous density $h$ that is strictly positive
+on $(0,\infty)$. In fact $h$ is the convolution of the density
+$e^{-1/(16u)}/(4\sqrt{\pi}\,u^{3/2})$ with the law of a sum of
+independent exponentials of rates $4\pi^2j^2$.
+The sum has finite mean and positive probability in every
+neighborhood of zero, by first separating a tail of small mean.
+With $I=\pi^4/15$ we have
+$\langle N_a\Phi_a(b)^2\rangle=(\pi/2I)\int h(u)K_a(b,u)\,du$.

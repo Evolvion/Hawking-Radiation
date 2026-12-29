@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="author" content="Jan Vorel">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Explore minimum scalar Hawking radiation. Inspect the optimal matter layer, compare wave calculations and follow the proofs in the article, supplement and Lean.">
+  <title>Minimum scalar Hawking luminosity of cold spherical black holes · Jan Vorel</title>
+  <link rel="stylesheet" href="guide/main.css">
+  <noscript><style>.interactive{display:none}</style></noscript>
+  <script defer src="guide/main-data.js"></script>
+  <script defer src="guide/main.js"></script>
+</head>
+<body class="tg-home">
+<a class="tg-skip" href="#content">Skip to content</a>
+<header class="tg-mast">
+  <div class="tg-bar">
+    <a class="tg-brand" href="index.html">
+      <svg viewBox="0 0 42 36" width="42" height="36" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <circle cx="21" cy="18" r="15"/><circle cx="21" cy="18" r="11"/>
+        <circle cx="21" cy="18" r="5" fill="#152e37" stroke="none"/>
+        <path d="M21 18 39 9" stroke="#ad4926"/><circle cx="33" cy="12" r="2.5" fill="#ad4926" stroke="none"/>
+      </svg>Hawking radiation
+    </a>
+    <nav aria-label="Paper guide">
+      <a href="index.html#geometry">Geometry</a>
+      <a href="index.html#luminosity">Power</a>
+      <a href="index.html#transmission">Waves</a>
+      <a href="index.html#proof">Proof guide</a>
+      <a href="letter.html">Read paper</a>
+      <a href="supplement.html">Supplement</a>
+      <a href="lean.html">Lean</a>
+    </nav>
+    <a class="tg-pdf" href="Hawking-Radiation.pdf">Paper PDF&nbsp; ↗</a>
+  </div>
+</header>
+<main id="content" class="tg-wrap" tabindex="-1">
+  <section class="intro" aria-labelledby="headline">
+    <div><p class="kicker">Jan Vorel <span>29 December 2026</span></p>
+      <h1 id="headline">How faint can<br> <em>Hawking radiation</em> be?</h1>
+    </div>
+    <div class="lead">
+      <p>Fix a black hole’s horizon area and temperature. Can matter outside the horizon make it dimmer? For a massless scalar, a layer near five horizon radii lets slightly less radiation escape in the cold limit.</p>
+      <p><a href="letter.html#thm-main">Read the main theorem</a> <span>·</span> <a href="lean.html#ExteriorClass-L94">Inspect the Lean proof</a></p>
+    </div>
+  </section>
+  <noscript><p>Enable JavaScript for the diagrams. The results, article, supplement and PDF links are available below.</p></noscript>
+
+  <section id="geometry" aria-labelledby="geometry-title">
+    <div class="lab">
+      <div class="sky">
+        <div class="plot-head"><h2 id="geometry-title">Inside the limiting geometry</h2><span class="overline">Cold limit</span></div>
+        <svg id="radial" viewBox="0 0 620 342" role="img" aria-labelledby="disk-title disk-desc">
+          <title id="disk-title">A radial section through the optimal exterior</title>
+          <desc id="disk-desc">A central horizon of radius one, a charged core, a matter layer at radii 4.69 to 5.36 and an exterior vacuum. The movable dot marks the radius in the adjacent table.</desc>
+          <defs>
+            <radialGradient id="core">
+              <stop offset="0" stop-color="#f2bc7c"/><stop offset=".18" stop-color="#774340"/>
+              <stop offset=".23" stop-color="#614442"/><stop offset=".37" stop-color="#273d46"/>
+              <stop offset=".73" stop-color="#123340"/><stop offset="1" stop-color="#17414b"/>
+            </radialGradient>
+            <radialGradient id="halo">
+              <stop offset=".70" stop-color="#26b6b5" stop-opacity=".02"/><stop offset=".86" stop-color="#26b6b5" stop-opacity=".24"/>
+              <stop offset="1" stop-color="#26b6b5" stop-opacity="0"/>
+            </radialGradient>
+            <pattern id="matter" x="0" y="0" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+              <path d="M0 0V5" stroke="#affeef" stroke-opacity=".6" stroke-width="2"/>
+            </pattern>
+            <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+              <circle cx="9" cy="9" r=".72" fill="#97cccf" opacity=".27"/>
+            </pattern>
+          </defs>
+          <rect width="620" height="342" fill="url(#dots)"/>
+          <g transform="translate(268 172)">
+            <circle r="158" fill="url(#halo)"/><circle r="122" fill="url(#core)"/>
+            <g stroke="#86c8c9" stroke-width=".8" fill="none" opacity=".4">
+              <circle r="52"/><circle r="78"/><circle r="104"/><circle r="156"/><circle r="182"/><circle r="208"/>
+              <path d="M-225 0H224M0-167V166M-153-153 153 153M-154 154 154-154" stroke-dasharray="3 5"/>
+            </g>
+            <g fill="none" stroke="#84e2d8">
+              <circle id="layer-band" r="130.6475" stroke="#3dbeb3" stroke-width="17.374" opacity=".55"/>
+              <circle r="130.6475" stroke="url(#matter)" stroke-width="17.374"/>
+              <circle id="inner" r="121.9604" stroke-dasharray="4 3"/><circle id="outer" r="139.3346" stroke-width="1.8"/>
+            </g>
+            <circle r="29" fill="none" stroke="#ffb772" stroke-opacity=".32" stroke-width="3"/>
+            <circle r="26" fill="#04171d" stroke="#ffcb91" stroke-width="2"/>
+            <path d="M26 0H221" stroke="#eff9f9" stroke-width="1.3"/>
+            <path d="M26-4v8M52-4v8M78-4v8M104-4v8M130-4v8M156-4v8M182-4v8M208-4v8" stroke="#eff9f9"/>
+            <g class="axis" text-anchor="middle" fill="#d9e8e8">
+              <text x="52" y="24">2</text><text x="104" y="24">4</text><text x="156" y="24">6</text><text x="208" y="24">8</text>
+              <text x="243" y="5" font-style="italic">r / r<tspan dy="4" font-size="12">h</tspan></text>
+            </g>
+            <g id="loc" transform="translate(130 0)">
+              <path d="M0-32V-7" stroke="#ffe0a6" stroke-width="1.5"/>
+              <circle r="10" stroke="#ffd394" stroke-width="1" fill="#112d38"/>
+              <circle r="5.5" fill="#ffbf70"/>
+              <rect x="-32" y="-57" width="64" height="27" rx="5" fill="#fff1d2"/>
+              <text id="locator" text-anchor="middle" fill="#102c37" y="-38" font-weight="650">5.00</text>
+            </g>
+          </g>
+          <g class="labels">
+            <path d="M249 153 171 75H35" stroke="#ffcb91"/><text x="35" y="65" fill="#ffdbad">Horizon</text>
+            <path d="M196 205 138 263H23"/><text x="23" y="286">Charged core</text>
+            <path d="M356 77 400 33H565" stroke="#7ee8dc"/><text x="413" y="24" fill="#89ecdf">Matter layer</text>
+            <text x="413" y="55" font-size="16" fill="#cae9e9">4.69 – 5.36</text>
+            <path d="M405 234 453 282H587"/><text x="455" y="306">Vacuum</text>
+          </g>
+        </svg>
+        <div class="interactive">
+          <div class="range-label"><label for="radius">Radius in horizon units</label><output id="radius-out" for="radius">5.00</output></div>
+          <input type="range" id="radius" min="1" max="8" value="5" step=".01">
+          <div class="stops" id="radial-stops">
+            <button type="button" value="1">Horizon</button><button type="button" value="3">Core</button>
+            <button type="button" value="5">Layer</button><button type="button" value="7">Vacuum</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <p class="overline">01 &nbsp; / &nbsp; Geometry</p>
+        <h3 id="zone">Matter layer</h3>
+        <p id="zone-copy">Across this narrow band the lapse rises to one. The radial tension falls to zero at the outer edge, where the vacuum begins.</p>
+        <div class="metric-table">
+          <table>
+            <caption>Fields at <span id="field-radius">5.00</span> horizon radii</caption>
+            <thead><tr><th scope="col">Cold limit</th><th scope="col">Lapse <i>A</i></th><th scope="col">2<i>m</i> / <i>r</i><sub>h</sub></th></tr></thead>
+            <tbody><tr><th scope="row">Optimal layer</th><td id="layer-a">—</td><td id="layer-m">—</td></tr>
+              <tr><th scope="row">Charged (RN)</th><td>1.00000</td><td id="rn-m">1.80000</td></tr></tbody>
+          </table>
+        </div>
+        <p class="fine">The lapse <i>A</i> scales time in the metric. The last column gives twice the enclosed mass in horizon units. RN denotes Reissner–Nordström, the charged comparison black hole.</p>
+        <p class="links"><a href="letter.html#fig-profile">Figure 1</a><a href="letter.html#prop-cold-rigidity">Why this layer?</a></p>
+      </div>
+    </div>
+    <div class="reading-line">
+      <p>The diagram shows the limiting exterior at fixed radius. Smooth black holes approach it as the temperature falls. The paper does not assume that a single smooth exterior attains the infimum.</p>
+      <a href="letter.html#sec-cold-realization">See the construction →</a>
+    </div>
+  </section>
+
+  <section class="chapter" id="luminosity" aria-labelledby="power-title">
+    <div class="pair">
+      <div><p class="kicker">02 &nbsp; / &nbsp; Power and spectrum</p><h2 id="power-title">How much dimmer?</h2></div>
+      <p>The layer lowers the first temperature correction by <strong>2.004%</strong>, from 3 to 2.939877. Both powers start at the same value. At <i>τ</i> = 0.001, that leaves a difference of just <strong>58 parts per million</strong> in spherical power.</p>
+    </div>
+    <div class="lab interactive">
+      <div class="plot">
+        <div class="plot-head"><h3 id="measure-title">Power slope relative to RN</h3>
+          <div class="switch" id="measure" role="group" aria-label="Quantity to plot">
+            <button type="button" value="power" aria-pressed="true">Power</button>
+            <button type="button" value="width" aria-pressed="false">Width</button>
+          </div>
+        </div>
+        <svg id="power-plot" viewBox="0 0 600 295" role="img" aria-labelledby="measure-title power-desc"></svg>
+        <p class="fine" id="power-desc"></p>
+        <div class="range-label"><label for="temperature">Sampled temperature <i>τ</i></label><output id="temp-out" for="temperature">0.001</output></div>
+        <input type="range" id="temperature" min="0" max="13" step="1" value="8">
+        <div class="stops" id="temp-stops">
+          <button type="button" value="0">10⁻⁷</button><button type="button" value="8">0.001</button>
+          <button type="button" value="11">0.045</button><button type="button" value="12">0.05</button>
+          <button type="button" value="13">0.1</button>
+        </div>
+      </div>
+      <div class="panel compare">
+        <div class="switch" id="family" role="group" aria-label="Exterior to compare with RN">
+          <button type="button" value="limit-arc" aria-pressed="true">Cold arc</button>
+          <button type="button" value="smooth-r5" aria-pressed="false">Narrow layer</button>
+        </div>
+        <p class="fine" id="family-desc">The limiting profile continued to positive temperature, before smoothing.</p>
+        <div class="metric-table">
+          <table>
+            <caption id="comparison-label">Spherical mode at the same temperature</caption>
+            <thead><tr><th scope="col">Quantity</th><th scope="col">RN</th><th scope="col" id="family-heading">Cold arc</th></tr></thead>
+            <tbody><tr><th scope="row">Power 𝒫<sub>0</sub></th><td id="base-power"></td><td id="layer-power"></td></tr>
+              <tr><th scope="row">Width</th><td id="base-width"></td><td id="layer-width"></td></tr>
+              <tr><th scope="row" id="slope-label">Power slope</th><td id="base-slope"></td><td id="layer-slope"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="outcome" role="status"><strong id="delta"></strong><p id="interpretation"></p></div>
+        <p class="links"><a href="letter.html#tab-slopes">Table IV</a><a href="checks/scattering.csv" download>All 42 samples ↓</a></p>
+      </div>
+    </div>
+    <div class="reading-line">
+      <p>Direct wave integration puts the cold arc’s crossing near <i>τ</i> = 0.0491. Another smooth layer still beats RN at 0.05. At 0.9 a layer close to the horizon reduces spherical power by about 0.70 parts per million. Its effect on <a href="letter.html#two-exteriors">total power remains open</a>.</p>
+      <a href="letter.html#thm-hot">Read Theorem 3 →</a>
+    </div>
+    <details class="definition">
+      <summary>What do the scales and slopes mean?</summary>
+      <p>The dimensionless temperature is <i>τ</i> = 4π<i>r</i><sub>h</sub><i>T</i><sub>H</sub>. Power 𝒫<sub>0</sub> is the spherical contribution divided by four times the blackbody power of a sphere of the same area and temperature. Its slope here means (𝒫<sub>0</sub> − 1) / <i>τ</i>.</p>
+      <p>Split the emitted energy into quarters by frequency. Width is the ratio of the upper to the lower quartile frequency. For a Planck spectrum it is 2.12185111. The width slope is the fractional change from that ratio divided by <i>τ</i>. The chart subtracts the RN slope at each temperature. Lines connect the 14 calculated points per family.</p>
+      <p class="links"><a href="letter.html#eq-units">Normalization</a><a href="letter.html#prop-width">Spectral width</a><a href="letter.html#sec-ode-check">Wave calculations</a></p>
+    </details>
+  </section>
+
+  <section class="chapter" id="transmission" aria-labelledby="wave-title">
+    <div class="pair">
+      <div><p class="kicker">03 &nbsp; / &nbsp; Partial waves</p><h2 id="wave-title">Why some power must escape</h2></div>
+      <p>A spherical wave has angular index <i>ℓ</i> = 0. Higher modes also carry energy. Each has a maximum integrated transmission loss. Even the dipole (<i>ℓ</i> = 1) alone keeps the least possible total power strictly above the least spherical power at every positive temperature.</p>
+    </div>
+    <div class="lab interactive">
+      <div class="plot">
+        <div class="plot-head"><h3>The least power allowed by the loss bound</h3></div>
+        <div class="key"><span>Thermal weight</span><span>Transmission</span><span>Product</span></div>
+        <svg id="wave-plot" viewBox="0 0 600 295" role="img" aria-label="Thermal weight, optimal relaxed transmission and their product, on a logarithmic vertical scale"></svg>
+        <p class="fine">Below the meeting point <i>z</i>, the transmission offsets the thermal weight so their product stays constant. Above it, the wave passes freely.</p>
+        <div class="range-label"><label for="wave-tau">Temperature <i>τ</i></label><output id="wave-out" for="wave-tau">0.90</output></div>
+        <input type="range" id="wave-tau" min="0.05" max="1" step=".01" value=".9">
+        <div class="stops" id="wave-stops">
+          <button type="button" value=".05">0.05</button><button type="button" value=".25">0.25</button>
+          <button type="button" value=".5">0.50</button><button type="button" value=".9">0.90</button>
+          <button type="button" value="1">1</button>
+        </div>
+      </div>
+      <div class="panel modes">
+        <label class="overline" for="mode">Angular mode</label>
+        <select id="mode">
+          <option value="0">ℓ = 0 &nbsp; Spherical</option><option value="1" selected>ℓ = 1 &nbsp; Dipole</option>
+          <option value="2">ℓ = 2 &nbsp; Quadrupole</option><option value="3">ℓ = 3 &nbsp; Octupole</option>
+        </select>
+        <dl>
+          <div><dt>Maximum loss <i>M</i><sub>ℓ</sub></dt><dd id="budget"></dd></div>
+          <div><dt>Meeting point <i>z</i></dt><dd id="meeting"></dd></div>
+        </dl>
+        <div class="outcome" role="status"><span id="bound-label"></span><strong id="bound"></strong><p id="bound-desc"></p></div>
+        <p class="links"><a href="letter.html#cor-gap">Corollary 1</a><a href="supplement.html#dipole-value">Check the bound at 0.9</a></p>
+      </div>
+    </div>
+    <div class="reading-line">
+      <p>The curves solve a relaxed problem that permits any transmission between zero and one with the prescribed loss. A real black hole must also satisfy the wave equation. Its power can exceed the plotted minimum.</p>
+      <a href="letter.html#prop-trace">Read Proposition 9 →</a>
+    </div>
+    <details class="definition">
+      <summary>How is the bound calculated?</summary>
+      <p>In thermal units <i>k</i> = <i>ω</i> / <i>T</i><sub>H</sub>, integrate −log Γ<sub>ℓ</sub> over frequency. Only RN reaches the maximum <i>M</i><sub>ℓ</sub> = π² [2 + <i>τ</i> + 6<i>ℓ</i>(<i>ℓ</i> + 1)] / (3<i>τ</i>). A non-RN exterior that emits less in a mode must also let more through at some frequencies.</p>
+      <p>Write <i>f</i>(<i>k</i>) = <i>k</i> / (e<sup><i>k</i></sup> − 1). The minimizing transmission in the relaxed problem is the smaller of one and <i>f</i>(<i>z</i>) / <i>f</i>(<i>k</i>). The plot solves for <i>z</i> by bisection and multiplies the integral of the product by 60(2<i>ℓ</i> + 1) / (π²<i>τ</i>²). Values are numerical evaluations. The paper proves the gap using the dipole alone.</p>
+      <p>The <a href="letter.html#sec-dipole-families">cold dipole calculation</a> asks a different question. Its fourth-order coefficient is 3.89% larger for the smooth layer family than for RN. Whether that formula also gives the leading <a href="letter.html#gap-question">gap between the infima</a> remains open.</p>
+    </details>
+  </section>
+
+  <section class="chapter" id="proof" aria-labelledby="proof-title">
+    <div class="pair">
+      <div><p class="kicker">04 &nbsp; / &nbsp; Proof guide</p><h2 id="proof-title">Follow the argument</h2></div>
+      <p>Start from the stationary Hawking law for one neutral, massless, minimally coupled scalar. The exterior is smooth, static, spherical and asymptotically flat. Its matter satisfies the dominant energy condition.</p>
+    </div>
+    <div class="roadmap">
+      <details open>
+        <summary><span>01</span> Fix the temperature and vary the geometry</summary>
+        <p>Fixing the area and temperature fixes the thermal factor in the radiation law. The gravitational field still changes transmission. The estimates allow the geometry itself to depend on temperature, even when mass moves out to the thermal wavelength.</p>
+        <p class="links"><a href="letter.html#eq-flux">Hawking law</a><a href="letter.html#prop-leading">Thermal scale</a><a href="lean.html#ColdPhysical">Lean · leading bound</a></p>
+      </details>
+      <details>
+        <summary><span>02</span> Find the layer that minimizes the slope</summary>
+        <p>Mass farther out and redshift near the core contribute to the first correction. The field equations constrain their possible combinations. The optimal pair picks out a unique limiting layer. Smooth approximations reach its slope.</p>
+        <p class="links"><a href="letter.html#prop-mass-lapse">Mass and lapse</a><a href="letter.html#prop-cold-rigidity">Rigidity</a><a href="lean.html#Optimum">Lean · optimum</a></p>
+      </details>
+      <details>
+        <summary><span>03</span> Compare the spectra and the next two terms</summary>
+        <p>Every sequence attaining the minimum slope has the same first spectral correction. A finer comparison with a smooth reference family fixes both the logarithmic and finite quadratic terms for spherical and total power.</p>
+        <p class="links"><a href="letter.html#thm-spectrum">Theorem 2</a><a href="letter.html#prop-finite">Finite term</a><a href="lean.html#SharpExpansion">Lean · expansion</a></p>
+      </details>
+      <details>
+        <summary><span>04</span> Separate spherical and total power</summary>
+        <p>At any fixed positive temperature, the dipole supplies a strictly positive lower bound on the gap between the two infima. Lean covers the spherical trace result. The paper gives the analytic argument for higher waves and the supplement derives the cold dipole coefficient for two families.</p>
+        <p class="links"><a href="letter.html#cor-gap">Gap proof</a><a href="supplement.html#sec-dipole-match">Dipole matching</a><a href="lean.html#TraceComparison">Lean · spherical trace</a></p>
+      </details>
+      <details>
+        <summary><span>05</span> Test the warmer black holes</summary>
+        <p>Interval bounds certify smooth examples at four temperatures and a sign in the limiting response. A layer can lower spherical power arbitrarily close to unit temperature from below. At unit temperature itself only the Schwarzschild exterior remains.</p>
+        <p class="links"><a href="letter.html#thm-hot">Theorem 3</a><a href="supplement.html#tab-layer-bands">Interval bounds</a><a href="lean.html#VerifiedEndpoint">Lean · endpoint</a></p>
+      </details>
+    </div>
+  </section>
+  <section class="finish" aria-labelledby="paper-title">
+    <div><p class="kicker">The paper</p><h2 id="paper-title">Minimum scalar Hawking luminosity of cold spherical black holes</h2></div>
+    <div><p class="links"><a href="letter.html">Annotated article →</a><a href="supplement.html">Supplement →</a><a href="lean.html">Lean explorer →</a></p>
+      <p class="links"><a href="Hawking-Radiation.pdf">Article PDF</a><a href="Hawking-Radiation-Supplement.pdf">Supplement PDF</a><a href="README.md">Reproduce the results</a></p>
+    </div>
+  </section>
+</main>
+<footer class="tg-wrap">
+  <span>© 2026 <a href="mailto:jan.vorel@evolvion.com">Jan Vorel</a></span>
+  <a href="https://github.com/Evolvion/Hawking-Radiation">GitHub repository ↗</a>
+  <span><a href="LICENSE">Code and Lean · MIT</a> &nbsp; <a href="LICENSE-CC-BY-4.0.md">Text, figures and data · CC BY 4.0</a></span>
+  <a href="#content">Back to top ↑</a>
+</footer>
+</body>
+</html>

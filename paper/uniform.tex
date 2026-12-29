@@ -1,0 +1,359 @@
+\section{A uniform bound at all temperatures}\label{sec:uniform}
+
+We prove
+\begin{equation}\label{eq:uniform}
+ \mathcal P_{\rm tot}\ge\mathcal P_0>1+\tau/8,\qquad 0<\tau\le1 .
+\end{equation}
+The three ranges and the numbers of tests are given in
+Table~\mainref{tab:temperature} of the article.
+
+\subsection{Speed envelopes}\label{sec:envelopes}
+
+Recall from Eq.~(\mainref{eq:dip-identity}) that $D_1=A[3(1-f)+2P]\ge0$,
+$(rD_1)'\ge2r A'$ and $(1-A^2 f)/r^2$ is nonincreasing. Suppose
+$g(d)\le1-D_0$. Outside $d$, Eq.~(\mainref{eq:mass-g}) gives
+$g(R)\le1-D_0d/R$. Inside, with $\xi=R/d$, we have
+\begin{equation}\label{eq:dip}
+ g(R)\le \min\left\{\sqrt{1-D_0\xi^2},
+                 1-\frac{3D_0\xi^2}{4+2\xi^3}\right\}.
+\end{equation}
+The first estimate uses $g^2\le A^2 f\le g$. For the second,
+differentiate $(1-g)/r^2$ in log radius to obtain
+$[f\dot A-2(1-A)-D_1]/r^2$. Integrate from $R$ to $d$, using
+the same scaled coordinate throughout, with
+$1-A(u)\ge\int_u^d dA$ and $D_1(u)\ge(2/u)\int_R^u v_1\,dA(v_1)$.
+Interchanging integrations bounds the coefficient of $dA(v_1)$ by
+\[
+ \frac4{3v_1^2}-\frac1{R^2}+\frac{2v_1}{3d^3}
+ \le\frac1{3R^2}+\frac{2R}{3d^3}.
+\]
+As $\int_R^d dA\le1-g(R)$, rearranging gives Eq.~\eqref{eq:dip}.
+The argument uses no assumption on the number of extrema.
+
+We also need a temperature-dependent envelope in horizon units.
+With $Q_1=A(1+2P)$,
+$\dot Q_1+2Q_1\le 5f\dot A+2A$ and $(rg)'=Q_1-rfA'$.
+Two integrations give
+\begin{multline}\label{eq:envelope-integral}
+ r^2g(r)\le\tau(r-1)+A_h(r-1)^2\\
+ {}+\int_1^r\big[(r-v_1)^2+v_1 f(v_1)(4r-5v_1)\big]\,dA(v_1).
+\end{multline}
+Subtract $(r-1)^2$ from the integrand. A positive remainder,
+by $f(v_1)\le1-1/v_1$, requires $v_1<(2r+1)/4$ and is at most
+$(v_1-1)(2r+1-4v_1)\le(2r-3)_+^2/16$.
+For $r\le4$ the $dA$ mass producing positive remainder is at most
+$2\tau$. Indeed apply this first bound up to $v_1$ and divide by
+$A(v_1)$ to bound $f(v_1)$. Positivity then requires, writing $v=v_1$,
+\begin{align*}
+ \frac{\tau}{A(v)}
+ &>\frac{v(2r-v-1)}{4r-5v}-(v-1)-\frac{(2v-3)_+^2}{16(v-1)}\\
+ &\ge\frac{4v^2-14v+16}{16-5v}-\frac9{80}
+ \ge \frac9{20}-\frac9{80}>\frac13 .
+\end{align*}
+Here $1<v\le9/4$, and $A_h\ge\tau$. With $u=1-1/r$ this yields
+\begin{equation}\label{eq:envelope}
+ \begin{gathered}
+ g\le F(u,\tau)=\min\{u,F_1(u,\tau)\},\\
+ F_1(u,\tau)=
+ \begin{cases}
+ u^2+\tau u(1-u)+\frac{\tau}{8}(3u-1)_+^2,&u\le\frac34,\\
+ 1-(\frac74-\frac{49\tau}{32})(1-u),&u>\frac34 .
+ \end{cases}
+ \end{gathered}
+\end{equation}
+The outer line uses Eq.~(\mainref{eq:mass-g}) from $r=4$.
+Both $F$ in $u$ and $\tau/F$ in $\tau$ are nondecreasing.
+
+\subsection{Ordering Gaussian averages of log transmission}
+\label{sec:gaussian}
+
+Replace the left end up to $B\ge t$ by a constant-radius lead
+of radius $B$. Let $\Gamma_B$ be its transmission probability.
+By the row identity before Eq.~(\mainref{eq:tail}),
+\begin{equation}\label{eq:cap}
+ D^{-1}\le\|C_B\|^2+2k^2B^2=4B^2 k^2/\Gamma_B .
+\end{equation}
+At $B=t$ retain the true horizon by a limit.
+For travelling amplitudes with the common propagation phase removed,
+\[
+ \begin{gathered}
+ a_R=b/R,\qquad b_R=a/R+2ikvb,\\
+ (a,b)_{\rm left}=(1,0),\qquad \Gamma_B=|a_\infty|^{-2}.
+ \end{gathered}
+\]
+These equations follow by using $R(\phi\pm i\phi_y/k)/2$ for the
+two waves, and normalizing the incoming wave on the left.
+In this subsection $a,b$ are amplitudes.
+
+\begin{lemma}\label{lem:gaussian}
+Increasing the optical length density $v$ decreases
+$\mathcal C=-\int_0^\infty e^{-k^2/s^2}\log\Gamma_B(k)\,dk$
+for every $s>0$.
+\end{lemma}
+
+\begin{proof}
+Work first between finite radii with constant leads. In the closed
+upper half-plane $(|a|^2-|b|^2)_R=4\Im k\, v|b|^2$.
+Thus $\log a$ is analytic and bounded there for finite truncations,
+since its radial derivative has magnitude at most $1/R$.
+At $k=i\sigma$, $\sigma>0$, the variation of its terminal value per
+unit change of $v$ at a radius is $-2\sigma lr/(1+lr)$.
+Here $l$ is $b/a$ from the left, and $r$ the analogous ratio from
+the right. This follows by inserting the variation in the second
+diagonal entry of the generator, whose symmetry gives the right
+ratio by reversed propagation.
+
+For either inward ratio $l$, put $u=(1-l)/(1+l)$,
+$m=\sigma u$, $Z=1-u^2$. These obey Eq.~(\mainref{eq:bernstein}) in inward
+distance with initial values $\sigma,0$. Thus $Z$ is completely
+monotone in $\sigma^2$. For the two corresponding functions
+$Z_l,Z_r$ the identity
+\[
+ \frac{lr}{1+lr}=\frac1\pi\int_0^{\pi/2}
+ \frac{Z_l\cos^2\alpha}{1-Z_l\cos^2\alpha}
+ \frac{Z_r\sin^2\alpha}{1-Z_r\sin^2\alpha}\,d\alpha
+\]
+follows by substituting $\tan\alpha$. Expanding both geometric
+series proves complete monotonicity of the ratio on the left.
+
+For a slower exterior with larger $v$,
+$(\log a_{\rm fast}(i\sigma)-\log a_{\rm slow}(i\sigma))/\sigma$
+is therefore completely monotone. By the Poisson formula it is the
+Laplace transform in $\sigma^2$ of
+\[
+ \pi^{-1}\int_0^\infty e^{-u k^2}
+         \log(\Gamma_{\rm slow}/\Gamma_{\rm fast})\,dk .
+\]
+Uniqueness and continuity imply that this integral is nonnegative.
+
+The omitted left transfer changes log amplitude by at most the
+omitted log-radius width. On the right one may propagate to
+$\max(B,1/k)$ by the log-radius bound and use Eq.~(\mainref{eq:tail})
+beyond it with the elementary change to the reduced field.
+The terminal jump to a constant lead costs a bounded shear at
+$kR\ge1$. For the piecewise comparison speeds there are only
+finitely many jumps and a flat tail. These give bounds of the form
+$C+\log^+(1/(Bk))$, uniform in the lead truncations. The right
+transmission modulus converges by integrability of the reduced
+potential and vanishing terminal shear. Dominated convergence
+proves the lemma.
+\end{proof}
+
+\subsection{High temperatures from the integrated logarithm}
+
+Here we derive the identity in Eq.~(\mainref{eq:log-trace})
+directly for $\ell=0$. On a segment $[B,X]$
+with constant leads the Poisson formula gives
+\[
+ \sigma\log a(i\sigma)=\frac1\pi\int_0^\infty
+     \frac{\sigma^2(-\log\Gamma)}{\sigma^2+k^2}\,dk .
+\]
+At imaginary frequency the real ratio $l=b/a$ satisfies
+$l_R=(1-l^2)/R-2\sigma l/g$. Its initial value and comparison
+with constants give $0\le l\le\min(1,1/(2B\sigma))$.
+The derivative of the corrected primitive is
+\begin{align*}
+ \left[2\sigma\log a+\frac{gl}R\right]_R
+  =\frac{g}{R^2}+
+     \left[\frac{g_R}R-\frac{g}{R^2}(1+l)\right]l .
+\end{align*}
+On the finite interval the second term has integral tending to
+zero. Taking $\sigma\to\infty$ and using monotone convergence
+therefore gives
+\[
+ \int_0^\infty-\log\Gamma\,dk=\frac\pi2\int_B^X g\,\frac{dR}{R^2}.
+\]
+
+To pass to both physical ends one must exclude loss of the
+integral. For two adjacent segments write $L_j=-\log\Gamma_j$
+and $D_j=\sqrt{L_j}$. Include the combined segment as a third.
+The three $D_j$ satisfy the triangle inequalities at each real
+frequency. Indeed let $A_j=|a_j|$ and $B_j=|b_j|$ at the right
+ends. Conservation of the mixed flux on the second segment gives
+\[
+ |a_3\overline{a_2}-a_1|=B_3 B_2 .
+\]
+Squaring and using $A_j^2-B_j^2=1$ gives
+$\sum A_j^2-1\le 2A_1A_2A_3$. Rearranging yields
+$A_i\le A_jA_k+B_jB_k$ in any order. Since
+$B_j/A_j=\sqrt{1-e^{-L_j}}\le D_j$ and
+$\log(1+x)\le x$, it follows that $L_i\le(D_j+D_k)^2$.
+
+Now exhaust $(t,\infty)$ by nested segments. For a smaller
+segment $n$ and a larger one $m$ let $u,v$ be the losses on
+the two added pieces. Then
+$D_n\le D_m+\sqrt u+\sqrt v$. For $\delta>0$ this gives
+\[
+ (1-2\delta)L_n\le\min(L_n,L_m)+(u+v)/\delta .
+\]
+The integrals of $u+v$ tend uniformly to zero as $n\to\infty$,
+$m\ge n$, by the finite identity. At fixed $n$, take
+$m\to\infty$ and use the integrable majorant $L_n$ for the
+minimum. Pointwise convergence follows from the same free-end
+estimates as in Lemma~\ref{lem:gaussian}. Then let $n\to\infty$
+and $\delta\downarrow0$. This gives the lower bound on the
+physical integral. Fatou's lemma gives the upper bound.
+Rescaling $R=tr$ gives $\mathcal J_0$ in
+Eq.~(\mainref{eq:log-trace}).
+
+\paragraph*{From logarithmic loss to radiated power.}
+For any measurable $0<T(k)\le1$ put
+$J[T]=\int_0^\infty-\log T(k)\,dk<\infty$.
+Set $f_0=k/(e^k-1)$ and $m_0=y e^{-y}$ with $y\ge5$.
+For $0<k\le y$ the tangent inequality for the exponential gives
+$f_0T\ge m_0[1+\log(f_0T/m_0)]$. For $k>y$, use
+$f_0T\ge ke^{-k}(1+\log T)\ge ke^{-k}+m_0\log T$,
+since $ke^{-k}\le m_0$ and $\log T\le0$. Below $y$ use
+$\int_0^y\log(k/y)\,dk=-y$ and
+\[
+ \int_0^y-\log(1-e^{-k})\,dk
+ \ge\pi^2/6-1/147>1.638 .
+\]
+Here $e^5>148$ bounds the omitted tail. Combining the two
+intervals gives
+\[
+ \int_0^\infty f_0 T\,dk
+ \ge e^{-y}\big[y(y^2/2+1.638-J[T])+y+1\big].
+\]
+
+\paragraph*{Dipole.}
+Apply the bound to $T_*$ of Corollary~\mainref{cor:gap}.
+Then $J[T_*]=M_1(\tau)=\pi^2(14+\tau)/(3\tau)$ by
+Eq.~(\mainref{eq:log-trace}). The derivative of the right-hand
+side with respect to $y$ is
+\[
+ e^{-y}(y-1)\big[M_1(\tau)-1.638+y-y^2/2\big].
+\]
+Since $M_1(\tau)\ge5\pi^2$, the maximum on $y\ge5$ occurs at
+$y_*=1+\sqrt{1+2[M_1(\tau)-1.638]}$. Thus
+\[
+ \mathcal G(\tau)\ge
+ \frac{180}{\pi^2\tau^2}(y_*^2+y_*+1)e^{-y_*}.
+\]
+At $\tau=0.9$, even $y=11.3$ in the original inequality gives
+$\mathcal G(0.9)>0.038$ using $\pi<3.141593$ and
+$e^{11.3}<80822$, the latter by summing through degree 40
+and bounding the remaining terms by a geometric series.
+
+\paragraph*{Spherical mode.}
+For $T(k)=\Gamma_0(T_H k)$ take $y_0=5.2$ and multiply the bound
+at $y=y_0$ by $60/(\pi^2\tau^2)$. With
+$\mathcal J_0=\pi^2(2+\tau)/(3\tau)-2\pi^2\mathfrak d/\tau$,
+the coefficient of $\mathfrak d/\tau^3$ is
+$120y_0 e^{-y_0}>3.44$. With $\mathfrak d=0$, subtract $1.13$
+and multiply by $\pi^2\tau^3e^{y_0}$. The result is a concave
+cubic. At $\tau=0.65,1$ it is positive using $\pi<3.141593$
+and $e^{5.2}<181.28$. This proves
+Eq.~(\mainref{eq:hot-improved}).
+
+\subsection{A finite test using a staircase}
+
+Let $w_G=e^{-k^2/s^2}$ and $W_G=s\sqrt\pi/2$.
+Apply Jensen to Eq.~\eqref{eq:cap} with density $w_G/W_G$. It gives
+$\log\mathcal P_0\ge(\mathcal C_*-\mathcal C)/W_G$, where one may take
+\begin{align}
+ \mathcal C_*={}&W_G\left[\log\frac{W_G}{4B^2 I}+\log s
+              -\frac{\gamma_E}{2}-\log2+\frac12\right]
+              -\frac{s^2}2 \nonumber\\
+ &+\frac{\pi^2}6-\frac{2\zeta(4)}{s^2}
+      +\frac{12\zeta(6)}{s^4}-\frac{120\zeta(8)}{s^6}.
+ \label{eq:jensen}
+\end{align}
+The last line uses the cubic Taylor lower bound for $e^{-k^2/s^2}$
+in $\int w_G[-\log(1-e^{-k})]\,dk$. By Lemma~\ref{lem:gaussian}
+it suffices to bound the cost $\mathcal C$ for an upper staircase
+of speeds.
+
+For a constant-speed step $[l,r]$, put $\Delta=r-l$,
+$\xi=-2ik\Delta/g$, $E_1=e^{-\xi}$, $H_1=(1-E_1)/\xi$,
+$J_1=(1-H_1)/\xi$, $d=\Delta^2/(lr)$, $\beta_1=\Delta/r$.
+The amplitudes update exactly by
+\[
+ \begin{aligned}
+ a_+&=a+dJ_1(a+b)+\beta_1 H_1 b,\\
+ b_+&=E_1 b+d(H_1-J_1)(a+b)+\beta_1 H_1 a .
+ \end{aligned}
+\]
+One checks this by differentiating in $r$. A flat continuation
+adds $i(a+b)/(2kr)$ to the final $a$.
+
+The whole-line integral of $w_G\log a_\infty$ equals $\mathcal C$
+by symmetry. Shift upward and approximate by the real part of
+\[
+ 0.4s\sum_{n=-14}^{14}e^{-z_n^2}\log a_\infty(sz_n),
+ \qquad z_n=0.4n+2i .
+\]
+Indeed, for $l=b/a$ one has
+$(|l|)_R\le(1-|l|^2)/R-2\Im k\,|l|$.
+Comparison with unit speed on the imaginary axis gives
+\[
+ |\log a_\infty(sz)|\le M(\Im z),\qquad
+ M(v)=\log(1+1/(2Bsv)).
+\]
+The logarithm has its branch fixed by positive values on the
+imaginary axis, and $M(2)<\pi$ in both calculations. The logarithmic
+singularity at zero is integrable. The rectangular contour bound
+for the trapezoidal rule, integrating on the two displaced lines and
+then bounding the omitted Gaussian tail by integration, gives
+\begin{multline*}
+ s\Bigg[\sqrt\pi\sum_{d=-1.9,\,4}
+ \frac{e^{(2+d)^2}M(2+d)}{e^{2\pi|d|/0.4}-1}\\
+ +\frac{e^{4-5.6^2}M(2)}{5.6}\Bigg]<4\cdot10^{-11}.
+\end{multline*}
+The two denominators come from the geometric kernels
+$(e^{\mp 2\pi i(z-2i)/0.4}-1)^{-1}$ on the upper and lower lines.
+
+\paragraph*{Intermediate temperatures.}
+Use $s=7.5$, $B=t$ on $0.11\le\tau\le0.65$.
+For each temperature interval take its lower endpoint in the
+transfer and the upper in Eq.~\eqref{eq:jensen}. Indeed in $R/t$
+the step ratios are fixed while $\tau/F$ increases, so the optical
+lengths increase, including on the flat tail. Use 384 equal
+subintervals in $u=1-1/r$ with Eq.~\eqref{eq:envelope} at right
+endpoints, including speed one on the last interval.
+The integer calculation in \texttt{warm.py} advances endpoints on
+a grid of width $10^{-4}$ only when
+$\mathcal C_*-\mathcal C>W_G\tau_{\rm upper}/8$ including the
+quadrature allowance. It covers the range in 43 intervals.
+
+\paragraph*{Cold profiles.}
+Use $s=6.5$ and $B=0.0088\ge t$. The lower bound in
+Eq.~\eqref{eq:jensen} after quadrature error exceeds $34.333866$.
+A possible dip $g(d)\le h$, $L\le d\le H$, gives a staircase
+on each panel $(l,r)$ as follows. Take the larger of the inner
+bound in Eq.~\eqref{eq:dip} with $\xi=l/H$ when $l<H$, and
+$1-(1-h)L/r$ when $r>L$. Omit inactive alternatives. This
+covers all possible positions in the interval. Use the minimum of
+these upper bounds for simultaneous dips and take a flat tail
+beyond $20$. A cost below $34.333866-0.0799$ proves
+Eq.~\eqref{eq:uniform} since $0.0799>W_G(0.11)/8$.
+
+The first eight tests exclude $g(0.15)\le0.35$ and $g\le0.10$
+anywhere on $[0.15,0.68]$ unless Eq.~\eqref{eq:uniform} already holds.
+The latter test uses seven intervals with internal cuts at
+$0.30,0.45,0.55,0.60,0.65,0.67$. Let $a$ now be the last
+$g=0.35$ crossing before $0.15$, and $b$ the first $g=0.10$
+crossing after $0.15$, or infinity. By Eq.~\eqref{eq:envelope} at
+$r=2.28$, $g<0.349$ there. Thus
+\begin{equation}\label{eq:boxes}
+ \begin{gathered}
+ a\ge2.28t,\quad q=(t/a)^2<0.193,\\
+ g\ge0.35\ \text{on }[a,0.15],\\
+ g\ge0.10\ \text{on }[0.15,b].
+ \end{gathered}
+\end{equation}
+
+The witness partitions $0\le a\le0.15$ into 29 intervals and
+$0.68\le b\le\infty$ into five. The four internal cuts for $b$ are
+$0.78$, $0.95$, $1.3$, and $1.8$.
+For each pair one may test both dips, omitting the inner one in the
+first $a$ interval and the outer one in the last $b$ interval.
+For surviving pairs a third dip on each radial slab is tested in
+multiples of $1/40$ to give a speed floor on that slab.
+A successful test at least as high as $0.10$ excludes the outer
+crossing there. This can raise the controlled endpoint $b_0\le b$,
+or exclude the whole crossing interval. On $[a,b_0]$ take the
+larger of the resulting floor and the baseline in Eq.~\eqref{eq:boxes}.
+These checks use 669 Gaussian panels and 5,495 profiles. The least
+verified clearance exceeds $0.080008$. The remaining 69 boxes have
+$0<a\le0.042$. Their reflecting-wall argument follows.

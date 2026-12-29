@@ -1,0 +1,58 @@
+\subsection{Arithmetic for the uniform bound}
+
+\paragraph*{Integer calculations.}
+The program \texttt{warm.py} checks the intermediate and high
+temperature bounds and the dipole estimate at $\tau=0.9$.
+It uses complex $\ell^1$ balls with integer scale $2^{112}$.
+Multiplication and inversion include the center rounding errors.
+For the exponential, halve to norm at most $1/8$, expand to
+degree 22 and square back, with a direct tiny bound if
+$\Re z\le-65$. The logarithm uses range reduction, the odd
+$\operatorname{atanh}$ and arctangent series through degree 121
+and a positive-real-part check at each evaluated amplitude.
+Harmonic sums give $\gamma_E<0.577216$ using
+$H_n-\log n-\gamma_E>1/[2(n+1)]$.
+The Schwarzschild comparison at scale $2^{54}$ uses signed
+128-bit products and explicit bounds on the retained integers.
+
+\paragraph*{Cold witness.}
+The file \texttt{cold-witness.txt} starts with four arrays,
+each preceded by its length. They specify the two crossing grids,
+radial slabs, and Gaussian panels in units
+of $10^{-8}$, with $-1$ for an infinite outer endpoint. Subsequent
+rows use the outer interval first. A lone $-1$ calls for direct
+Gaussian exclusion. Otherwise the row gives a count, that many
+floor levels in fortieths, and $1000c_0,1000c_2$. Zero coefficients
+are accepted only for an already excluded crossing interval.
+The search \texttt{cold.cjs} proposes these data. The independent
+verifier \texttt{cold-replay.cpp} reconstructs all constraints.
+
+\paragraph*{Rounding and truncation.}
+The replay requires strict IEEE 754 arithmetic. Positive-direction
+rounding gives upper endpoints, with negation for lower endpoints.
+The program verifies its rounding mode and encloses square roots
+by widening and squaring. It uses degree 18 for the exponential
+at modulus at most $1/2$, adds $10^{-21}$ per component and
+squares eight times. The Taylor bound is $2(1/2)^{19}/19!$.
+The short-step series for $J_1$ runs through denominator $22!$
+with an allowance $10^{-21}$. The complex logarithm uses
+$2\operatorname{atanh}[(a-1)/(a+1)]$ through power 111 with
+squared argument modulus below $0.46$, checked at each node.
+The tail is below $10^{-17}$. Real-frequency sine, cosine and
+the two regularized combinations use 18 terms beyond the constant
+and an error allowance $10^{-24}$ for phases up to $2.81$.
+
+\paragraph*{Propagation of rounding errors.}
+For the Gaussian tests the code rounds each speed bound up to the
+next multiple of $10^{-7}$.
+After each panel the verifier recenters and accumulates the maximum
+complex error in the two components. Its remaining amplification
+is at most ten, including the flat tail. To see this, dominate
+the absolute transfer entries by the positive transfer at unit
+speed and $\Im k=13$ using variation of constants in the second
+amplitude and termwise comparison of the integral iterations.
+Starting with $(1,1)$ at $R$ this transfer ends with first component
+$1+1/(13R)<9.75$ and second component no larger. This bounds
+the induced infinity norm. The accumulated error is restored before
+the logarithm. In the reflecting-wall calculation recentering
+errors sum directly by real contraction in Eq.~(\mainref{eq:transfer}).

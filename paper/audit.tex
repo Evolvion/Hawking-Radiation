@@ -1,0 +1,290 @@
+\section{Numerical bounds and scattering tests}\label{sec:checks}
+
+The direct scattering tests below are independent of the interval
+bounds used for the finite-temperature comparisons.
+
+\subsection{Enclosing the optimum using rational arithmetic}
+\label{sec:enclosures}
+
+The program \texttt{optimum.py} with \texttt{quadratic.py} evaluates
+Eq.~\eqref{eq:cold-slope-root} at two rational endpoints and proves
+opposite signs. Table~\ref{tab:enclosures} gives the resulting
+intervals, rounded outwards.
+
+The quadrature error can be bounded analytically. For each real $c_0\in[0,1/4]$ allow $|c-c_0|\le0.01$
+and $|x-X_\lambda(c_0)|\le0.1$. On this complex set
+$|R_c|<60$, $|R_{xx}|<19$ by direct substitution in the formulas
+of Sec.~\ref{sec:mass-lapse}. On its $x$ boundary the linear
+part at the real root has modulus at least $0.77$, whereas the
+remainder is bounded by $0.60+0.095$. Rouch\'e's theorem gives
+a unique simple root throughout the $c$ disk. There $|D|>6$
+from $D\ge9.66$ at the center, $|D_x|<31$ and $|D_c|<26$.
+Both analytic integrands $\kappa$ and $1/D$ have modulus below two.
+
+Use 512 equal panels with degree 10 interpolatory quadrature on
+equally spaced nodes. The absolute weights on a unit interval sum
+to less than four, checked exactly. For $q=100/(8\cdot512)$ the
+degree 10 Taylor remainder on each panel is bounded by
+$2q^{11}/(1-q)$ by Cauchy's estimate. Exact polynomial integration
+and the absolute weights bound the resulting quadrature error.
+At every node bisect the polynomial $x^2 R$ with integer arithmetic
+to width $10^{-21}$. The integrands have $x$ derivatives of
+magnitude below two on the real rectangle. With truncation the
+node error is at most $3\cdot10^{-21}$. The total error in either
+integral is below $10^{-17}$. Alternating series for the Machin
+formula for $\pi$ and the exponential, and an integral tail for
+$\zeta(5)$, finish the interval calculation.
+
+\begin{table}[htbp]
+\caption{\label{tab:enclosures}Rational enclosures of the limiting geometry
+and expansion coefficients. The radii $r_{\rm in}$ and $r_{\rm out}$
+are the two edges of the layer, and $\mathcal L_*=4\pi\sigma_*$.}
+\begin{ruledtabular}
+\begin{tabular}{lrr}
+Quantity & Lower endpoint & Upper endpoint\\
+\hline
+$\lambda_*$ & 0.60109686576183 & 0.60109686576184\\
+$A_0$ & 0.98203565800893 & 0.98203565800894\\
+$\mu$ & 1.91654962196342 & 1.91654962196343\\
+$r_{\rm in}/r_h$ & 4.69078626154241 & 4.69078626154245\\
+$r_{\rm out}/r_h$ & 5.35902436361963 & 5.35902436361966\\
+$\mathcal L_*$ & 36.94358674247025 & 36.94358674247027\\
+$\sigma_*$ & 2.93987722280417 & 2.93987722280418\\
+$b_*$ & $-0.00240569361071$ & $-0.00240569361069$\\
+$\kappa_*$ & 3.08234659822741 & 3.08234659822744\\
+$\mathcal M_*$ & 10.63430904115159 & 10.63430904115559\\
+$\gamma_{\rm RN}$ & 4.06580603759746 & 4.06580603759747\\
+$\gamma_*$ & 4.39597373841765 & 4.39597373841864\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\paragraph*{The logarithmic coefficient.}
+For Eq.~\eqref{eq:log-constant} put $x=X_{\lambda_*}(c)$,
+$Z(c)=\int_0^c(1-N)/D\,dv$ along the arc, and
+\[
+ a(c)=\frac{R_c/(x R_x)-N/D}{x-1+c/x}.
+\]
+Using $r=\mu_* x\exp(\int_0^c N/D\,dv)$, split the harmonic
+length into core, matter and vacuum contributions to get
+\begin{multline*}
+ b_*=-\frac1{A_*(2X_{\lambda_*}(1/4)-1)}\\
+ +\frac1{\mu_*}\left[
+    \int_0^{1/4} e^{Z(c)} a(c)\,dc
+       -\log(1-1/X_{\lambda_*}(0))\right].
+\end{multline*}
+On the same complex disks $|R_{xc}|<11$, hence
+$|R_x|>7.7-0.1(19)-0.01(11)>5$. Also
+$|x-1+c/x|>1$, $|N|<9.5$ and $|D|>6$.
+Thus $|Z'|\le2$, $|Z|\le 2(1/4+0.01)$, $|a|<8$ and
+$|e^Z a|<16$. At each quadrature node the program first encloses
+$Z$ using the degree 10 interpolants integrated through that node.
+The absolute weights sum to less than ten even for the partial
+panels. For modulus bound $M$ the integrated error on any such
+prefix is at most $11M q^{11}/[4(1-q)]$. Use $M=2$ for the
+inner integral and $M=16$ for the outer one. The entire
+$\lambda_*$ interval is propagated through the nodal evaluations,
+rounding interval operations outwards to units of $10^{-24}$.
+
+\begin{table*}[t]
+\caption{\label{tab:slopes}Direct wave calculations for the spherical
+mode. The first three numerical columns give the power slope. The last
+two give the fractional change of the upper-to-lower quartile ratio
+relative to the Planck spectrum, divided by $\tau$. The narrow layer
+concentrates at five horizon radii. The cold arc is evaluated before
+smoothing. The last row gives the analytic limits.}
+\begin{ruledtabular}
+\begin{tabular}{crrrrr}
+ & \multicolumn{3}{c}{Power slope $(\mathcal P_0-1)/\tau$}
+ & \multicolumn{2}{c}{Spectral width slope $W$}\\
+\cline{2-4}\cline{5-6}
+$\tau$ & Reissner--Nordstr\"om & Narrow layer & Cold arc
+ & Reissner--Nordstr\"om & Cold arc\\
+\hline
+$0.1$ & 4.36303967 & 4.42660328 & 4.43225342 & 0.0127307795 & 0.0228129554\\
+$0.05$ & 3.72722706 & 3.72757929 & 3.72833816 & 0.0262547976 & 0.0340740178\\
+$0.045$ & 3.66145666 & 3.65594529 & 3.65647345 & 0.0255703829 & 0.0329472729\\
+$10^{-2}$ & 3.17757622 & 3.13176284 & 3.13156532 & 0.0110413166 & 0.0146784141\\
+$10^{-3}$ & 3.02387978 & 2.96582206 & 2.96564810 & 0.0018940714 & 0.0041759569\\
+$10^{-4}$ & 3.00303914 & 2.94332311 & 2.94315686 & 0.0002685827 & 0.0023588884\\
+$10^{-5}$ & 3.00036961 & 2.94044137 & 2.94027606 & 0.0000347824 & 0.0021003066\\
+$10^{-6}$ & 3.00004354 & 2.94008940 & 2.93992420 & 0.0000042708 & 0.0020667547\\
+$10^{-7}$ & 3.00000501 & 2.94004781 & 2.93988263 & 0.0000005063 & 0.0020626300\\
+\hline
+Limit & 3 & 2.94004240 & 2.93987722 & 0 & 0.0020620767\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\paragraph*{The finite moment.}
+Write $p=p_*$ temporarily, $z=\mu_*p$ and
+$T=\int_0^c N/D\,dv$. Then $z'=a e^Z$, with
+$z(0)=-\log(1-1/X_{\lambda_*}(0))$. In the variable $p$, the
+unsubtracted part of the moment on the matter layer is
+\[
+ \int p r(p)^4\,dp=\mu_*^2\int_0^{1/4}z x^4e^{4T}z'\,dc .
+\]
+Use the same prefix rule to integrate $T$ and $z$. On the complex
+disks $|T|<0.42$, $|z|<5$ and $|x|\le3$. The quadrature bound
+therefore applies with $M=20000$ for this last integrand before
+multiplication by $\mu_*^2$, since $e^{4T}z'=a e^{Z+4T}$ and
+$|Z+4T|\le 0.26(1+3\cdot9.5)/6<1.28$. Real exponentials of
+arguments of magnitude at most one use degree 24 and remainder
+$3/25!$.
+
+For reproducibility, put $p_0=z(0)/\mu_*$,
+$p_1=z(1/4)/\mu_*$, $u=p_1-b_*$ and $A=A_*$. The core
+primitive of $p r(p)^4$ at $p_1$ is
+\begin{multline*}
+ J_i=\frac{p_1^2}2+c_-p_1+B_-\log u\\
+ -\frac{6b_*/A^2+4/A^3}{u}
+ -\frac{4b_*/A^3+1/A^4}{2u^2}-\frac{b_*}{3A^4u^3}.
+\end{multline*}
+The remaining vacuum integral and subtractions give
+\begin{align*}
+ J_o&=\int_0^{z(0)}
+ \left[\left(\frac{v}{1-e^{-v}}\right)^4-1-2v-\frac{11}6v^2\right]
+ \frac{dv}{v^3},\\
+ \mathcal M_*&=\mu_*^2\left[J_o+\int_0^{1/4} z x^4e^{4T}z'\,dc\right]
+ \\
+ &\quad+1+c_++c_- -\frac1{2p_0^2}-\frac{c_+}{p_0}
+       +B_+\log p_0-J_i .
+\end{align*}
+These follow by splitting Eq.~\eqref{eq:finite-moment} at $p_0,p_1,1$.
+Compute the power series through degree 56 by exact inversion and
+squaring. On $|v|=1$ the modulus of $(1-e^{-v})/v$ is at least
+$1-(e-2)>1/4$, so each coefficient of the fourth power is bounded
+by 256. Since $z(0)<1/2$, the integrated tail is at most
+$512/(55\cdot2^{55})$.
+Real logarithms use range reduction to $[1,2]$ and twice the
+$\operatorname{atanh}$ series through power 53, with remainder at
+most $3/(55\cdot3^{55})$. For $\zeta'(6)$ the sum through 1024
+is completed by enclosing the tail of $(\log n)/n^6$ between
+zero and the integral from 1024.
+
+\paragraph*{Energy quantiles.}
+For Eq.~\eqref{eq:width}, \texttt{optimum.py} bisects both Planck
+quantiles 49 times on $[2,5]$. For $j=3,4,5$ integrate
+$k^j e^{-nk}$ on $[x,\infty)$ by parts for $n=1,\ldots,32$.
+The omitted sum is at most $11000/(6\cdot7^{32})$ since
+$e^{-x}<1/7$ and the polynomial multiplying $e^{-nx}$ is below
+11000 there. Evaluate $e^{-x}=(e^{-x/8})^8$ by the same interval
+series. With $U_i=R(x_{i/4})$ and $V_i=R_2(x_{i/4})$ for
+$i=1,3$, the resulting enclosures are
+\[
+ \begin{aligned}
+ x_{3/4}/x_{1/4}&\in[2.12185111166573,2.12185111166575],\\
+ \Delta(U_1-U_3)&\in[0.00206207667716,0.00206207667717],\\
+ V_3-V_1&\in[0.12047086075790,0.12047086075798].
+ \end{aligned}
+\]
+
+\subsection{A direct scattering check}\label{sec:ode-check}
+
+The independent calculation in \texttt{scattering.cpp} uses the
+physical radial equation with fourth-order Runge--Kutta. It
+does not use a cold expansion for the transmission.
+To resolve the small difference from unity it evolves
+$1-|\phi|^2$, $\Re(\bar\phi\,p_1)$, $1-|p_1|^2$, where
+$p_1=\phi_{r_*}/w$. The imaginary cross term is fixed by flux.
+In the core the integration variable is $\log(r-1)$, starting
+at $r-1=\delta e^{-35}$. In the vacuum or charged exterior it
+propagates the outgoing solution inward in $\log r$, subtracting
+the exact flat wave after removing the oscillatory phase. The
+initial outgoing data use an inverse-radius expansion through
+order 24 at $wr=24$ and $28$ on successive runs.
+The Wronskian is evaluated at the outer edge of the matter layer.
+
+For each $\tau$ the solver adjusts $\delta$ to match the
+temperature and integrates $p(k)[D_0(tk)-1]/\tau$ over $[0,56]$
+using 52 and 104 Gauss--Legendre nodes, halving the propagation
+step and doubling the layer resolution.
+The narrowing example uses $B/(1-\delta)=[1+\exp(2x/(1-x^2))]^{-1}$
+for $|x|<1$, $x=(r-5)/\delta$, extended by constants. Table~\ref{tab:slopes} compares this family with
+Reissner--Nordstr\"om and the piecewise cold arc before smoothing.
+
+Refinement changes the power slope by less than
+$2\cdot10^{-11}$ for each of the 42 cases in
+\texttt{scattering.csv}. To test the smaller terms
+define $Y(u)=(\mathcal P_0(u)-1-\sigma u)/u^2$. The program
+\texttt{finite.py} computes $\widehat\kappa=[Y(u)-Y(10u)]/\log10$
+and $\widehat\gamma=Y(u)-\kappa\log(1/u)$ using the predicted
+$\sigma,\kappa$. The decade difference cancels the constant
+term (Table~\ref{tab:finite}).
+
+At $u=10^{-7}$ the change in $\widehat\gamma$ on refinement
+is below $2.4\cdot10^{-6}$ in each case.
+Direct thermal integration of the finite terms before the Binet
+simplification also agrees with Eq.~\eqref{eq:finite-gamma} within
+$2\cdot10^{-13}$. These floating-point results are diagnostics.
+They play no role in the proofs.
+
+\begin{table}[htbp]
+\caption{\label{tab:finite}Logarithmic and finite quadratic coefficients
+extracted from the wave integrations. The last row gives the
+predictions from Eqs.~\eqref{eq:finite-coeff} and~\eqref{eq:finite-gamma}.}
+\begin{ruledtabular}
+\begin{tabular}{rrrrr}
+ & \multicolumn{2}{c}{Reissner--Nordstr\"om}
+ & \multicolumn{2}{c}{Cold arc}\\
+\cline{2-3}\cline{4-5}
+$u$ & $\widehat\kappa$ & $\widehat\gamma$
+    & $\widehat\kappa$ & $\widehat\gamma$\\
+\hline
+$10^{-4}$ & 2.827962 & 4.076140 & 3.051156 & 4.406960\\
+$10^{-5}$ & 2.853217 & 4.067102 & 3.078172 & 4.397348\\
+$10^{-6}$ & 2.856648 & 4.065962 & 3.081822 & 4.396139\\
+$10^{-7}$ & 2.857083 & 4.065824 & 3.082283 & 4.395993\\
+\hline
+Formula & 2.857143 & 4.065806 & 3.082347 & 4.395974\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\paragraph*{Resolving the change in spectral shape.}
+For each quartile write $\omega_u/T_H=x_u(1+\tau r)$. Compute
+the spherical slope $s=(\mathcal P_0-1)/\tau$ as above. Solve
+\[
+ x_u r\int_0^1(pD)(x_u(1+\tau rv))\,dv
+       =u s-\int_0^{x_u}p(k)\frac{D(k)-1}{\tau}\,dk
+\]
+by Newton iteration. This avoids subtracting nearly equal
+cumulative probabilities. Use 4 and 16 Gauss nodes in the
+respective integrals, doubling both counts on refinement.
+Let $W=[(\omega_{3/4}/\omega_{1/4})/(x_{3/4}/x_{1/4})-1]/\tau$.
+The last two columns of Table~\ref{tab:slopes} give these values.
+The largest refinement change in $W$ was below $6\cdot10^{-12}$.
+The decade difference for $(W-W(0))/\tau$ at $10^{-7}$ gives
+$0.344201$ and $0.371332$, respectively. These test the
+logarithmic terms of Sec.~\ref{sec:quantiles} separately from
+the luminosity.
+
+\paragraph*{Radial response and the near-horizon example.}
+The calculation in \texttt{transition.cpp} differentiates the
+two radial transfers on either side of $s$. Equivalently, on the
+outer side the variations of $(\mu,\nu)$ for the two controls are
+\[
+ \begin{aligned}
+ c\quad&\big(-2(s-1)(1-2q/s),-(s-1)(4s-1-5q)\big),\\
+ d\quad&(2s,2s^2).
+ \end{aligned}
+\]
+On the inner side the charged core changes only for the lapse
+direction. This evaluates both kernels on a common radial grid.
+In Fig.~\ref{fig:response}(b) the spacing is $0.05$, reduced
+to $0.001$ over $[6.36,6.42]$. Panel (c) uses 20 intervals per
+decade of $s-1$ and an extra point at $s=1.00009142$.
+For the smooth fractional release we average with
+$-\chi'(x)\,dx$, substituting $y=2x/(1-x^2)$.
+Extrapolation of the one-sided differences at release fractions
+$0.001,0.002,0.004$ agrees with the derivative of the power
+slope within $10^{-10}$ at $0.05675$ and $0.05680$.
+
+For the smooth near-horizon example at $0.9$, an independent
+solver, \texttt{horizon.cpp}, propagates complex waves and
+monitors their fluxes. Raising the frequency order from 192 to
+384, increasing the upper limit from 48 to 60 and halving the
+step changes $\Delta$ by less than $10^{-12}$. Both solvers give
+$\Delta\simeq-1.2600076\cdot10^{-6}$. The results in
+\texttt{transition.csv} and Fig.~\ref{fig:response} are floating-point
+tests. The interval verifiers read neither numerical table.

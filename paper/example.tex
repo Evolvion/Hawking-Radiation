@@ -1,0 +1,47 @@
+\subsection{An elementary competitor at five horizon radii}
+\label{sec:example}
+
+A single thin layer already gives a smaller linear coefficient
+than Reissner--Nordstr\"om. To see the balance explicitly, put
+$m_2=2m$, $Q=-2P$ and $B=r^2Q$. Set $S=E$. Starting from a
+charged core with $f=(1-1/r)[1-(1-\delta)/r]$, keep $B=1-\delta$
+up to $5-\delta$ and decrease it smoothly to zero by $5+\delta$.
+Rescale a fixed monotone transition to that interval. By
+Eq.~\eqref{eq:einstein}, $\dot A/A=-B'/[r(5f+Q-1)]$ and
+\[
+ dm_2=Q\,dr-\frac{2f}{r(5f+Q-1)}\,dB .
+\]
+Starting with $m_2\to9/5$, the mass increase up to a first exit from
+$f\ge1/2$ is at most $o(1)+2/[3(5-\delta)]$, using
+$2f/(5f-1)\le2/3$. Thus there is no exit, and the lapse stays
+bounded below after normalization at infinity. In particular
+$E+P=f\dot A/A\ge0$ and $P\le0$, as required.
+
+Across the layer the changes in $\log r$ vanish, while $\log A$
+has bounded variation. The field equations give
+\[
+ \begin{gathered}
+ d(A^2 f)=A^2(1-f-Q)\,d\log r,\\
+ d(AQ)=(1-5f)\,dA-2AQ\,d\log r .
+ \end{gathered}
+\]
+Hence if $\alpha$ is a limiting interior lapse, then
+$A^2 f=(16/25)\alpha^2+o(1)$ throughout the layer. Integrating the
+second equation from $Q\to1/25$ to $Q=0$ gives
+\[
+ \begin{gathered}
+ (1-\alpha)(80\alpha-25)=\alpha,\\
+ \alpha=\frac{13+2\sqrt{11}}{20},\qquad
+ \mu=5-\frac{16}{5}\alpha^2 .
+ \end{gathered}
+\]
+The smaller root is excluded by $f\ge1/2$ at the outer edge.
+The charged core has $\tau=A(1)\delta$ and the tail is
+Schwarzschild. The uniform scattering expansion in
+Proposition~\ref{prop:attainment-scattering} therefore gives,
+for both the spherical and total power, the coefficient
+\[
+ \frac{C\mu+H/\alpha}{4\pi}=2.9400424\ldots <3 .
+\]
+This is within $0.00017$ of the optimal slope. We next show
+why spreading the change over a finite interval improves it.

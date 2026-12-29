@@ -1,0 +1,200 @@
+\subsection{Quantitative stability of the supporting inequality}\label{sec:cold-rigidity}
+
+Use the variables of Proposition~\ref{prop:mass-lapse}, suppressing
+the subscript $\lambda$ on $\mathcal F,K,G,\kappa,X$. Put
+\[
+ \begin{gathered}
+ A_\lambda^0=e^{-\overline G},\qquad
+ \mu_\lambda=2e^{-\overline K-\lambda\overline G},\\
+ L_\lambda(c)=\mu_\lambda e^{K(c)+\lambda G(c)},\qquad
+ r_\lambda(c)=X(c)L_\lambda(c).
+ \end{gathered}
+\]
+Since $\kappa+\lambda/D=N/D$ at $X$, these are the functions of
+the layer construction at $\delta=0$. Let $c_\lambda(r)$ be the
+inverse of $r_\lambda$, extended by $1/4$ on the inner side and
+by zero on the outer side. A superscript $\mathrm{opt}$ denotes
+the corresponding limiting fields.
+
+\begin{lemma}\label{lem:finite-stability}
+Fix $\rho\ge60$, take $1<h\le1.01$ with $Q(h)>0$ and put
+$M=\rho(1-g(\rho))\le3$. On $[h,6]$ take $q=q_{\max}$ in $L,x,c$.
+Define
+\[
+ \begin{aligned}
+ \eta&=\log M-\mathcal F(h)\\
+ &\quad+\left(\log(M/2)+\overline K-\lambda\log A(h)\right)^2\\
+ &\quad+\min\left\{(c(h)-1/4)^2,(\log A(h)+\overline G)^2\right\}.
+ \end{aligned}
+\]
+Then $\eta\ge0$. For sufficiently small $\eta$,
+\begin{gather*}
+ |M-\mu_\lambda|+|A(h)-A_\lambda^0|=O(\sqrt\eta),\\
+ \sup_{[h,\rho]}\sum_{Y\in\{m_2,A,g,Q\}}
+ |Y-Y^{\rm opt}|=O(\eta^{1/3}),\\
+ \int_h^\rho V\,d\log r=O(\eta).
+\end{gather*}
+The constants may depend on $\rho$ and are independent of $h$
+and of any lower bound for $f$.
+\end{lemma}
+
+\begin{proof}
+The partial derivative of the objective with respect to $q$ is
+$x[1-\kappa(x-2c)]$. It is bounded below by a positive constant
+on $[h,6]$ since $1/2\le x\le r\le6$ and $\kappa<0.162$.
+Thus $q_{\max}$ maximizes there. At $\rho$ every candidate
+has $L\le M+M^2/\rho$, so $x>10.5$ and the derivative is negative
+by $\kappa>0.11$. Consequently
+\[
+ \mathcal F(h)\le\mathcal F(\rho)
+ =\log m_2(\rho)+\lambda\log A(\rho)\le\log M .
+\]
+This proves $\eta\ge0$. For small $\eta$ we have $A(h)$ bounded
+away from zero since $M\ge1$. At every maximizer on $[h,\rho]$,
+\[
+ L\le M A(h)^{-\lambda}e^{\overline K}\le 2+O(\sqrt\eta).
+\]
+
+\paragraph*{The exterior.}
+On $[6,\rho]$ we have $x\ge2.95$ at any maximizer.
+The factorization in Lemma~\ref{lem:support-polynomial} bounds
+$\kappa D-N+\lambda$ below by a positive constant there.
+The trial argument in Proposition~\ref{prop:mass-lapse} therefore
+gives $\dot{\mathcal F}\ge c_0 U$ for some $c_0>0$.
+Indeed a branch other than the true pressure contributes at least
+$\lambda U$, while at an active positive pressure the coefficient
+of $V$ is nonnegative. It follows that
+\[
+ \int_6^\rho U\,d\log r=O(\eta),\qquad
+ A=1+O(\eta)\quad\text{on }[6,\rho],
+\]
+using $\log M-\mathcal F(\rho)\le\eta$ at the endpoint.
+For $30\le r\le\rho$ every maximizer has $x>10.5$ and hence
+$q=0$. Thus $m_2(\rho)-m_2(30)=O(\eta)$ and $2E\ge|Q|$
+gives a point of $[30,\rho]$ where $|Q|=O(\eta)$. Since
+\[
+ (r^2 A Q)^{\displaystyle\cdot}
+ =r^2 A\big[(1-5f)U+2V\big]\ge -4\rho^2 U,
+\]
+we have $q(6)=O(\eta)$. Now
+$\log M-\eta\le\mathcal F(6)\le\log(m_2(6)+6q(6))$
+implies $m_2=M+O(\eta)$ on $[6,\rho]$. Thus
+$\int_6^\rho V\,d\log r=O(\eta)$ by $V\le4E$, and the same
+equation for $r^2 A Q$ yields $Q=O(\eta)$ throughout $[6,\rho]$.
+
+\paragraph*{The pressure branches.}
+On $[h,6]$ put $I=\{q=Q>0\}$ and $U_1=U\,\mathbb I_I$.
+On $I$ we use the exact derivative formulas in
+Proposition~\ref{prop:mass-lapse}. Off $I$ the variable $c$ is
+either zero or $1/4$, so $\dot c=0$ almost everywhere there.
+On the cap $q=(1-\sqrt f)^2$,
+\[
+ \begin{gathered}
+ L=2r(1-\sqrt f),\\
+ (\log L)^{\displaystyle\cdot}
+ =\frac{2E-q}{2\sqrt f(1-\sqrt f)}
+ \ge\frac{\sqrt f}{1-\sqrt f}\,U .
+ \end{gathered}
+\]
+For $q=0$ we have $L=m_2$ and again $(\log L)^{\cdot}\ge0$.
+These identities hold almost everywhere on the respective sets,
+including ties, by absolute continuity for each fixed exterior.
+The support polynomial and the strict derivative bound in $q$ give
+\begin{multline}\label{eq:stability-cost}
+ \int_h^6\Big[
+ (x-X(c))^2 U_1+\mathbb I_I V+(U-U_1)\\
+ +\mathbb I_{I^c}(\log L)^{\displaystyle\cdot}
+ \Big]\,d\log r=O(\eta).
+\end{multline}
+
+For the pressure estimate set $W=r^2 A(Q-q)$. Off $I$,
+\[
+ \dot W=r^2 A\big[(1-5f-q)U+2V-(\dot q+2q)\big].
+\]
+Here $\dot q+2q$ is zero for $q=0$ and equals
+$2q(\log L)^{\cdot}$ on the cap. On $I$, $\dot W=0$ almost
+everywhere. By Eq.~\eqref{eq:stability-cost},
+$\dot W=2r^2 A\mathbb I_{I^c}V+O_{L^1}(\eta)$, with the
+$L^1$ norm taken in $d\log r$. Since $W(h)\ge0$ and
+$W(6)=O(\eta)$, we conclude that
+\[
+ \sup_{[h,6]}|Q-q|+\int_h^6 V\,d\log r=O(\eta).
+\]
+
+\paragraph*{Locating the layer.}
+Put $D_X(c)=D(X(c),c)$. The exact equation for $\dot c$ on $I$,
+Cauchy--Schwarz in Eq.~\eqref{eq:stability-cost} and
+$\int_h^6 U\,d\log r=O(1)$ give
+\begin{equation}\label{eq:stability-transport}
+ \dot c=-D_X(c)U_1+O_{L^1}(\sqrt\eta).
+\end{equation}
+Since $G'=1/D_X$, integrating from $6$ with $c(6)=O(\eta)$ gives
+\[
+ \log A=-G(c)+O(\sqrt\eta)
+\]
+uniformly on $[h,6]$. Either alternative in the minimum defining
+$\eta$ now gives both $c(h)=1/4+O(\sqrt\eta)$ and
+$A(h)=A_\lambda^0+O(\sqrt\eta)$, since $G'$ is bounded away
+from zero. The squared logarithmic term then gives
+$M=\mu_\lambda+O(\sqrt\eta)$. Using
+$\mathcal F=\log M+O(\eta)$, we obtain
+\[
+ L=L_\lambda(c)+O(\sqrt\eta),\qquad
+ \int_h^6 |r-r_\lambda(c)|^2 U_1\,d\log r=O(\eta),
+\]
+the latter by $r=xL$ and Eq.~\eqref{eq:stability-cost}.
+
+The layer construction gives $-r_\lambda'\ge c_1>0$. Suppose
+$c(r)-c_\lambda(r)=b>0$. Unless $b=O(\sqrt\eta)$, move right
+to the first point where $c$ reaches $c_\lambda(r)+b/2$.
+This point exists by the bound at $6$. On the intervening interval
+$s-r_\lambda(c(s))\ge c_1 b/2$, also when $c_\lambda(r)=0$.
+The integral of $U_1$ there is at least
+$(b/2-O(\sqrt\eta))/\max D_X$ by Eq.~\eqref{eq:stability-transport}.
+Thus $b^3=O(\eta)$. For a negative deviation move left instead,
+using the bound at $h$. This proves
+$c=c_\lambda+O(\eta^{1/3})$ uniformly.
+The asserted estimates follow from $q=cL^2/r^2$,
+$m_2=L-rq$ and $g=A(1-m_2/r)$.
+\end{proof}
+
+\begin{proposition}[Rigidity at equality]\label{prop:cold-rigidity}
+Suppose a cold sequence as in Proposition~\ref{prop:mass-lapse}
+attains equality in the limiting inequality for some
+\(\lambda\in[0.59,0.63]\). Then
+\[
+ A_0=e^{-\overline G_\lambda},\qquad
+ \mu=2e^{-\overline K_\lambda-\lambda\overline G_\lambda}.
+\]
+On every compact subinterval of \(1<r<\infty\), the functions
+\(m_{2,n},A_n,f_n,g_n,P_n\) converge uniformly to the piecewise
+profile constructed above with \(\delta=0\). Moreover,
+\(E_n-S_n\to0\) in \(L^1_{\rm loc}(dr)\), and \(E_n\,dr\) and
+\(S_n\,dr\) converge weakly against compactly supported continuous
+tests to the same measure \(\tfrac12\,dm_2\).
+In particular equality in \(C\mu+H/A_0\ge\mathcal L_*\)
+selects the profile at \(\lambda_*\).
+\end{proposition}
+
+\begin{proof}
+Equality forces $\mathcal F_{\lambda,n}\to\log\mu$ uniformly
+on each compact radial interval by the two endpoint bounds in
+Proposition~\ref{prop:mass-lapse}. In particular $\mu\le2$.
+Fix $\rho\ge60$. The limiting mass definition and monotonicity of
+$r(1-g)$ give $\limsup_n m_{2,n}(\rho)\le\mu$.
+For all sufficiently large $n$ we therefore have
+$m_{2,n}(\rho)\le3$. The large-radius derivative test in
+Lemma~\ref{lem:finite-stability} shows that the maximizing $q$
+there is zero. Consequently $m_{2,n}(\rho)\to\mu$,
+$A_n(\rho)\to1$ and $\rho(1-g_n(\rho))\to\mu$.
+
+Choose $h=h_n\downarrow1$ sufficiently slowly along the selected
+radii that $A_n(h_n)\to A_0$ and
+$\mathcal F_{\lambda,n}(h_n)\to\log\mu$.
+The inner estimate for $A(1-Q)$ gives $Q_n(h_n)\ge1-o(1)$,
+so $q_{\max}\to1$ and $c(h_n)\to1/4$. The parameter $\eta$ of
+Lemma~\ref{lem:finite-stability} tends to zero by the equality
+assumption. This proves the claimed convergence, even for
+sequences with unbounded matter densities. The measure assertions
+follow from $m_2'=2E$ and $V=2(E-S)$.
+\end{proof}

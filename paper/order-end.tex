@@ -1,0 +1,197 @@
+\subsection{How fast the geometric parameters must converge}
+
+Put $h=h_*$ in Lemma~\ref{lem:log-wave} and define
+\[
+ \mathcal I=\tfrac12\int_{s_a}^\infty F_p(s)(-dH_c)
+   =2\int_{s_a}^\infty F_p(s)(1+x)^3(-dx).
+\]
+Since $F_p\ge c\min(1,s^2)$, we have
+\[
+ \mathcal I\ge tH/\alpha-O(t^2\Lambda)+2c\mathcal D .
+\]
+Indeed $2\int F_p h_*\,ds=tH/\alpha+O(t^2\Lambda)$.
+The omitted interval up to $s_d\asymp t$ costs $O(t^2)$.
+On $[s_d,1]$ use $F_p\le Ks^2$ and
+$|h_*-tW/\alpha|\le Kt^2/s^3$, and on $[1,\infty)$ use
+exponential decay. Thus Eqs.~\eqref{eq:almost}, \eqref{eq:ref-support},
+\eqref{eq:wall-log} and Lemma~\ref{lem:log-wave} imply
+\begin{equation}\label{eq:rates}
+ \mathcal D+\langle N_a-N_s\rangle+t[e_++(\alpha-A_*)^2]
+              =O(t^2\Lambda).
+\end{equation}
+All terms on the left are nonnegative. It follows that
+$|\mu_a-\mu_*|+|\alpha-A_*|=O(\sqrt{t\Lambda})$.
+By Eq.~\eqref{eq:finite-support}, $\log\mu_a-\mathcal F_\lambda(d)=O(t\Lambda)$.
+Apply Lemma~\ref{lem:finite-stability} with $h=d$, $M=\mu_a$.
+Here $\eta=O(t\Lambda)$ by the second alternative in its minimum. Thus
+\begin{equation}\label{eq:rate-fixed}
+ \|g-g_*\|_{[d,\rho]}+\|A-A_{\rm lim}\|_{[d,\rho]}=o(1/\Lambda),
+\end{equation}
+where $A_{\rm lim}$ denotes the entire limiting lapse profile.
+In particular $q(D_c(d))-p(d)=-b_*+o(1/\Lambda)$.
+
+We check the stronger hypotheses of Lemma~\ref{lem:log-wave}.
+The spectral limit was proved in Sec.~\ref{sec:spectrum}.
+The limit $x/t\to\xi$ follows from
+Sec.~\ref{sec:inner-rigidity}. Indeed for $r=1+tz$ with $z$
+in a compact positive interval, the physical length $s_\rho(r)$
+and Eq.~\eqref{eq:mixed-coordinate} differ by $o(1)$. Up to a fixed
+$1+\epsilon$ the factor $1/r^2$ changes the bounded length by
+$O(\epsilon)$, and the length above $1+\epsilon$ tends to zero.
+Then invert the strictly decreasing limit.
+
+By the argument for Eq.~\eqref{eq:visible} at $B=1$ the gain
+$\langle N_a-N_s\rangle$ dominates a fixed positive multiple of
+$m_T(1)-m_T(a)$ whenever the difference is positive. Use
+$\theta=(m_T(1)-m_T(a))/2$ in Lemma~\ref{lem:slab}.
+Thus on $\rho\le r\le1/t$ we have
+$r(1-g(r))=\mu_a+O(t\Lambda)$. In the integral for $m$ in
+Eq.~\eqref{eq:row-log} the remaining tail costs $O(t+kt)$ by the
+speed floor. This proves $m=kt(\Pi+o(1/\Lambda))+O(k^2t^2)$ uniformly
+on $J_t$. All the same bounds apply to the reference family.
+Consequently
+\begin{equation}\label{eq:difference}
+ \mathcal P_0-\mathcal P_{0,\circ}\ge
+ tC(\mu_a-\mu_{a,\circ})+\mathcal I-\mathcal I_\circ+o(t^2).
+\end{equation}
+Here the reference wall is exactly Schwarzschild. We used the
+following refinement of Eq.~\eqref{eq:wall-log} for the exterior term,
+\[
+ \langle N_s\rangle-\langle N_{s,\circ}\rangle
+       = t C(\mu_a-\mu_{a,\circ})+o(t^2).
+\]
+Indeed both walls have the same continuous limiting finite
+coefficient, as proved for the single outer end in
+Sec.~\ref{sec:finite}. Their logarithmic coefficients differ
+by $O(\sqrt{t\Lambda})$.
+
+\subsection{Comparison of the two inner integrals}
+
+We prove, for every fixed $\eta>0$,
+\begin{equation}\label{eq:finite-inner}
+ \mathcal I-\mathcal I_\circ
+ \ge tH(\alpha^{-1}-\alpha_\circ^{-1})-\eta t e_+-o_\eta(t^2).
+\end{equation}
+This step keeps the true radial density through the whole core.
+The rough multiplicative error $1+Kt$ in Eq.~\eqref{eq:shift} would
+affect the finite coefficient.
+
+Put $s_0=\max(s_d,s_{d,\circ})\asymp t$, $h=-x'$,
+$h_\circ=-x_\circ'$, $\ell(s)=\min(1,s^2)$ and
+$\chi=\alpha_\circ/\alpha$. We first show
+\begin{equation}\label{eq:weighted-density}
+ \int_{s_0}^\infty \ell(s)\,(\chi h_\circ-h)_+\,ds
+       \le \eta t e_++o_\eta(t^2)
+\end{equation}
+for arbitrary $\eta>0$. We give the error estimates explicitly.
+
+\paragraph*{Retaining the change of coordinate.}
+Write $y_c=tq(D_c)$, so
+$h=t W(y_c)j(s)/A$ with $j(s)=1$ up to $s=1$ and
+$j(s)=(1+x)^{-2}$ thereafter. Use the same notation with $\circ$
+for the reference. Then $dy_c/ds=j(s)J_c/L_c$ and
+$dy_{c,\circ}/ds=j_\circ(s)$ in the common core because
+$J_{c,\circ}=L_{c,\circ}$ there. For $s\le1$,
+$y_{c,\circ}=s-t b_*+O(t^2)$ in this region. Indeed the
+unsmoothed reference fields on $[d,\rho]$ differ from their limits
+by $O(\delta)$, including at the moving interfaces by uniform
+Lipschitz continuity. Smoothing adds $O(\delta^2)$. Thus the
+reference value of $q(D_c(d))-p(d)$ is $-b_*+O(t)$.
+Also $y_{c,\circ}\ge c s$ on $[s_0,\infty)$.
+For $s\ge1$, $|j(s)-j_\circ(s)|=O(t)$ and is $o(t)$ on compact
+intervals by the common limit of $x/t$.
+
+Fix $0<\epsilon<1$ and repeat the proof of Lemma~\ref{lem:shift}
+with $r_\epsilon=1+\epsilon t$ replacing $1+t$. Its constants
+can be taken independent of $\epsilon$ for all sufficiently late
+members of the sequence, since $A(r_\epsilon)\to A_*$ for each
+fixed $\epsilon$. Put
+\[
+ B(s)=(J_c/L_c-1-K\epsilon t)_+,\qquad
+ Z(s)=\int_{s_d}^s B(u)\,\frac{du}{t}.
+\]
+The bound $J_c\le r^6L_c$ makes $B=0$ below $r_\epsilon$.
+The component estimate gives
+$Z(\infty)\le K'[A(d)-A(r_\epsilon)]=o_\epsilon(1)$.
+Integrate the equation for $y_c-s$ from each profile's own
+$s_d$ and subtract. Both starting points lie below one, where
+$j(s)=1$. Using Eq.~\eqref{eq:rate-fixed} for the initial shifts yields
+on $s\ge s_0$
+\[
+ y_c-y_{c,\circ}
+ \le t\,o(1/\Lambda)+K\epsilon t s+tZ(s)
+       +\int_1^{\max(1,s)}|j_u-j_{u,\circ}|\,du .
+\]
+
+\paragraph*{Controlling the accumulated shift.}
+Since $A\le\alpha$ and $W$ decreases, the integrated deficit
+on $s\ge1$ is at most $O(\epsilon t^2)+o_\epsilon(t^2)$ by
+exponential decay of $W$ and $W'$ there. On $[s_0,1]$ use
+$|W'(z)|\le K/s^3$ for $z\ge y_{c,\circ}$. The resulting bound is
+\[
+ o(t^2)+O(\epsilon t^2)+Kt^2\int_{s_d}^1 Z(s)\,\frac{ds}s.
+\]
+Only the last term can accumulate over many length scales.
+By interchanging the integrations its integral factor equals
+$\int_{s_d}^1\log(1/s)B(s)\,ds/t$.
+The rough comparison in Eq.~\eqref{eq:shift} and its proof give
+$t q(D_c)\le K s$ there, and $q(D_c)L_c\ge2$.
+Hence $\log(1/s)\le K[1+\log(1+\sqrt{D_c}/t)]$.
+
+On each component used in Lemma~\ref{lem:shift} perform the same
+integration with this extra weight. The required bound, for $z>0$,
+is
+\[
+ \int_z^\infty\frac{1+\log(1+\sqrt D/t)}
+ {D(\tau^2+4D)^{3/2}}\,dD
+ \le K\frac{1+\log(1+\sqrt z/t)}{z\sqrt{\tau^2+4z}} .
+\]
+For example, bound $(\tau^2+4D)^{-1/2}$ by its value at $z$,
+use $(\tau^2+4D)^{-1}\le1/(4D)$ and put $D=zv$.
+Consequently
+\[
+ \int_{s_d}^1 Z(s)\,\frac{ds}s\le
+ K\int_{r_\epsilon}^d[1+\log(1+\sqrt f/t)]\,dA .
+\]
+On $[r_\epsilon,1+t]$ we have $f=O(t^2)$ by the bound on $L_c$
+and the positive lapse floor. On $[1+t,d]$ use
+$\log(1+z)\le C_\zeta+\zeta z$ for arbitrary $\zeta>0$,
+Eq.~\eqref{eq:finite-support} and $A(d)-A(r_\epsilon)=o_\epsilon(1)$.
+The total bound in Eq.~\eqref{eq:weighted-density} is now
+$K\zeta t e_++O(\epsilon t^2)+o_{\epsilon,\zeta}(t^2)$.
+Choose $K\zeta<\eta$. Then
+\[
+ \limsup_{t\downarrow0}\frac1{t^2}
+ \left[\int_{s_0}^\infty \ell(\chi h_\circ-h)_+\,ds
+                 -\eta t e_+\right]\le K'\epsilon .
+\]
+Sending $\epsilon\downarrow0$ proves Eq.~\eqref{eq:weighted-density}.
+
+\paragraph*{Returning to the power.}
+On $[s_a,s_0]$ the integrals for $\mathcal I$ and
+$\chi\mathcal I_\circ$ differ by $o(t^2)$. In the radial variable
+the endpoints converge to $\rho,d$, the lengths $s/t$ have the same
+uniform limit there, and $F_p(s)/s^2\to2\langle k^2\rangle$.
+On $[s_0,\infty)$ put $E_s=(\chi h_\circ-h)_+$. Then
+\[
+ x(s)\ge \chi x_\circ(s)-\int_s^\infty E_u\,du .
+\]
+Using $F_p\le K\ell$, the Lipschitz bound for $(1+x)^3$ on
+$0\le x\le\rho$ and monotonicity of $\ell$, we obtain
+\[
+ \mathcal I\ge\chi\mathcal I_\circ-o(t^2)
+  -K\int_{s_0}^\infty\ell E_s\,ds
+  -K|\chi-1|\int_{s_0}^\infty\ell x_\circ h_\circ\,ds .
+\]
+Indeed the error involving the integrated $E_u$ is bounded by the
+single weighted error times $\int h_\circ\le\rho$ by Fubini.
+The last integral is $O(t^2\Lambda)$ by $x_\circ\le Kt/s$,
+$h_\circ\le Kt/s^2$ and exponential decay past one.
+Also $\mathcal I_\circ=tH/\alpha_\circ+O(t^2\Lambda)$ by the
+reference coordinate formula. Since $|\chi-1|=O(\sqrt{t\Lambda})$,
+Eq.~\eqref{eq:weighted-density} proves Eq.~\eqref{eq:finite-inner}.
+
+Finally insert Eq.~\eqref{eq:finite-inner} into Eq.~\eqref{eq:difference}
+and use Eq.~\eqref{eq:ref-support} with $\eta<c_1$. This gives
+$\mathcal P_0\ge\mathcal P_{0,\circ}-o(t^2)$ and proves
+Proposition~\ref{prop:order}.

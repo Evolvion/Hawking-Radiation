@@ -1,0 +1,226 @@
+\section{Attainment for the full scalar luminosity}
+\label{sec:attainment-scattering}
+
+We now check that both terms in Eq.~\eqref{eq:two-costs} are attained
+simultaneously. The same calculation gives the next logarithm for
+a class of explicit families. Set $w=tk$ in horizon units and
+$D_\ell(w)=\Gamma_\ell(w)/(4w^2)$. The reduced field $Y=r\phi$
+satisfies
+\[
+ Y_{r_*r_*}+(w^2-V_\ell)Y=0,\qquad
+ V_\ell=\frac{g g_r}{r}+\frac{Ag}{r^2}\ell(\ell+1).
+\]
+In this section $\mu=2M_{\rm ADM}$ and $A_0$ denote the actual
+mass parameter and interior lapse at each temperature.
+
+\begin{proposition}[Cold expansion]
+\label{prop:attainment-scattering}
+On $1<r\le2$ assume a Reissner--Nordstr\"om core with
+constant lapse,
+\[
+ \begin{gathered}
+ A=A_0,\qquad
+ f=(1-1/r)\bigl(1-(1-\delta)/r\bigr),\\
+ \tau=A_0\delta,\qquad 0<A_{\min}\le A_0\le1 .
+ \end{gathered}
+\]
+Allow a smooth matter region out to a fixed radius $R_b\ge4$, followed
+by a Schwarzschild exterior with $A=1$ and $f=1-\mu/r$.
+Assume $0<A,f\le1$, a uniform positive lower bound for $Ag$ on
+$[2,R_b]$, and a uniform bound on the total variation of $g$ there.
+The last bound follows under the dominant energy condition from
+monotonicity of $A$ and $m=r(1-f)/2$. The full Reissner--Nordstr\"om
+family is also allowed, with $A_0=1$ and $\mu=2-\delta$.
+Set $\nu=0$ on a Schwarzschild tail and $\nu=1-\delta$ on
+a full Reissner--Nordstr\"om tail, and define
+\[
+ \begin{gathered}
+ b=\int_2^\infty\frac{dr}{r^2 g}-\frac{\log(1+\delta)}{\tau},
+ \\ B_+=\frac{11}{6}\mu^2-\frac43\nu,\qquad
+ B_-=\frac6{A_0^2}+\frac{4b}{A_0}.
+ \end{gathered}
+\]
+Uniformly as $t\downarrow0$, for either $j=0$ or $j={\rm tot}$,
+\begin{equation}\label{eq:expansion}
+ \mathcal P_j
+ =1+t\left(C\mu+\frac{H}{A_0}\right)
+   +\frac{5}{21}(B_++B_-)\tau^2\log(1/\tau)+O(\tau^2).
+\end{equation}
+The parameters may vary with $t$. The higher modes together
+contribute $O(\tau^4)$.
+\end{proposition}
+
+We may enlarge $R_b$ once so that $f\ge1/4$ on the tail and every
+$V_\ell$ is decreasing there. For either explicit tail this follows
+by differentiating the two terms in $V_\ell$ at uniformly large
+radius. In particular $f_r\ge0$ on this tail.
+
+\input{scattering}
+
+\subsection{Uniform control of the angular sum}\label{sec:angle}
+
+Let $\ell\ge1$, $L=\sqrt{\ell(\ell+1)}$ and write a prime here for
+$d/dr_*$. We first show that, uniformly in $t,w$,
+\begin{equation}
+ \label{eq:attainment-angular}
+ \sum_{\ell\ge1}(2\ell+1)D_\ell(w)\le K\min(w^2,1).
+\end{equation}
+We will use the field $\phi$ on the left and $Y=r\phi$ on the
+right. This avoids any assumption on the sign of the reduced
+potential in a matter layer.
+
+Put $b_1=Ag/r^2$. It increases from the horizon to $1.1$
+by the explicit charged formula. Choose $0<c\le1/(8R_b)$
+so small that $b_1>c^2$ on $[1.1,R_b]$ uniformly in the family.
+For $w\le c L$ choose the left cut $r_L$ at $b_1 L^2=w^2$
+in the increasing region and the right cut at $V_\ell=w^2$
+in the decreasing exterior tail, beyond $2R_b$. For a unit wave
+incident from infinity the energies satisfy
+\begin{align*}
+ \left(|\phi'|^2+(w^2-b_1L^2)|\phi|^2\right)'
+  &=-4(g/r)|\phi'|^2-b_1'L^2|\phi|^2,\\
+ \left(|Y'|^2+(w^2-V_\ell)|Y|^2\right)'&=-V_\ell'|Y|^2.
+\end{align*}
+Thus $|\phi'_L|\le\sqrt{2\Gamma_\ell}\,w$ and $|Y'_R|\le2w$.
+Let $(c_{21},c_{22})$ be the lower row of the real transfer from
+$(\phi,\phi')$ on the left to $(Y,Y')$ on the right. Flux gives
+\[
+ \begin{gathered}
+ |c_{21}|w\Gamma_\ell/r_L^2
+ =|\Im(\overline{Y'_R}\phi'_L)|,\\
+ \Gamma_\ell\le8r_L^4w^2/c_{21}^2\quad(c_{21}\ne0).
+ \end{gathered}
+\]
+To bound $c_{21}$ start a real solution at the left cut with
+$(\phi,\phi')=(1,0)$. Through $R_b$,
+\[
+ (r^2\phi')'=r^2(b_1 L^2-w^2)\phi ,
+\]
+so $\phi\ge1$, $\phi'\ge0$. This gives $Y\ge1$, $Y'\ge0$ at $R_b$.
+
+On the outer forbidden interval, with $p=Y'$, we have
+\[
+ Y_r=p/f\ge p,\qquad
+ p_r=(V_\ell-w^2)Y/f\ge (L^2/r^2-4w^2)Y .
+\]
+Where the last coefficient is nonnegative, the two inequalities
+give comparison with the corresponding equalities started at
+$(1,0)$ at $R_b$, by iteration of their integral equations.
+For $w\le1/(8R_b)$ take $R=1/(4w)\ge2R_b$. This interval is
+forbidden since $f\ge1/4$. Denote the comparison solution by $y$
+and its zero-frequency version by $y_0$. For $h=y/y_0$,
+\[
+ \begin{gathered}
+ (y_0^2 h_r)_r=-4w^2y_0^2 h,\\
+ 0<h\le1,\qquad h_r\ge-4w^2(r-R_b).
+ \end{gathered}
+\]
+The last bound uses monotonicity of $y_0$. Thus $h\ge7/8$
+up to $R$. Also $4w^2r^2/L^2\le1/8$, so
+$y_r(R)\ge(7/8)^2 (y_0)_r(R)$. The exact Euler solution gives
+\[
+ (y_0)_r(R)=\frac{L^2}{(2\ell+1)R_b}
+ \left[(R/R_b)^\ell-(R/R_b)^{-\ell-1}\right].
+\]
+As $Y'$ remains nondecreasing up to the outer turning point,
+\[
+ c_{21}\ge\frac{\ell}{4R_b}(4R_b w)^{-\ell}.
+\]
+For $w\le\min(c,1/(8R_b))$ this works simultaneously for every
+$\ell\ge1$, giving the $O(w^2)$ estimate in
+Eq.~\eqref{eq:attainment-angular} by a geometric series.
+
+For arbitrary $w$ with $w\le cL$ use only $[R_b,2R_b]$.
+Here $L^2/r^2-4w^2\ge3L^2/(4r^2)$. The same Euler formula, now
+with $\nu(\nu+1)=3L^2/4$ and $\nu\ge .8\ell$, gives
+$c_{21}\ge \ell\,2^{.8\ell}/(8R_b)$.
+This leaves a uniformly summable bound for the corresponding
+$(2\ell+1)D_\ell$. For $w>cL$ use $\Gamma_\ell\le1$ and
+$\sum_{1\le\ell<w/c}(2\ell+1)\le3(w/c)^2$.
+These estimates prove Eq.~\eqref{eq:attainment-angular} after adjusting
+$K$. Averaging at $w=tk$ gives a bound of $Kt^2\langle k^2\rangle$
+on the higher modes.
+
+One more comparison inside the charged core improves the last
+bound to $O(t^4)$. It is enough to consider small $w$.
+Put $u=r-(1-\delta)$, $u_0=K_0(\delta+w)$ and $u_1=1/4$.
+Take $K_0$ large and restrict to $u_0<u_1$. With
+$p=r^2\phi'/A_0$, the real solution above satisfies
+\[
+ \begin{aligned}
+ \phi_u&=\frac{p}{u(u-\delta)}\ge\frac{p}{u^2},\\
+ p_u&=\left(L^2-\frac{w^2 r^4}{A_0^2 u(u-\delta)}\right)\phi\\
+ &\ge (L^2-K_1 w^2/u^2)\phi .
+ \end{aligned}
+\]
+One may take $K_1=2(5/4)^4/A_{\min}^2$ for all $K_0\ge2$.
+Choose $K_0^2>4K_1$ so the interval lies to the right of the
+left cut. Compare with $(u^2 y_u)_u=(L^2-K_1w^2/u^2)y$
+started at $(1,0)$ at $u_0$. For the zero-frequency solution
+$y_0$, the growing term is
+$(\ell+1)(u/u_0)^\ell/(2\ell+1)$ and the other term is positive.
+For $h=y/y_0$,
+\[
+ (u^2y_0^2h_u)_u=-K_1w^2 y_0^2 h/u^2 .
+\]
+Thus $0<h\le1$, $h_u\ge-K_1 w^2/(u_0u^2)$ and $h\ge3/4$.
+The data at $R_b$ therefore gain at least a factor
+$(3/8)(u_1/u_0)^\ell$ in the lower bound on $Y$.
+Inserting it in the outer estimate for $c_{21}$ and summing the
+geometric series gives, for small $w,\delta$,
+\begin{multline*}
+ \sum_{\ell\ge1}(2\ell+1)D_\ell(w)\\
+ \le K\sum_{\ell\ge1}\frac{2\ell+1}{\ell^2}
+ [16 R_b K_0 w(w+\delta)]^{2\ell}\\
+ \le K' w^2(w+\delta)^2 .
+\end{multline*}
+The remaining thermal tail is exponentially small by
+Eq.~\eqref{eq:attainment-angular}. This proves the claimed $O(t^4)$
+and finishes Proposition~\ref{prop:attainment-scattering}.
+
+\subsection{Consequences for sharpness}
+
+For Reissner--Nordstr\"om one has $b=0$, $A_0=1$, $\delta=\tau$,
+$\mu=2-\tau$, and $B_\pm\to6$ with errors $O(\tau)$.
+In particular, for both powers,
+\begin{equation}\label{eq:rn}
+ \mathcal P_j=1+3\tau+\frac{20}{7}\tau^2\log(1/\tau)+O(\tau^2).
+\end{equation}
+For fixed positive $k$, the linear term in $D_0$ is
+$\tau[k/(1-e^{-k})-1]$. Both ends of the scattering problem
+contribute at this order. The leading luminosity agrees with
+Eq.~(13) of Ref.~\cite{Hod}. The relative error displayed in its
+Eq.~(12), if taken as a uniform $O(r_h^2 T_H\omega)$ estimate at
+fixed $k$, would miss this linear term.
+
+The smoothed family of Sec.~\ref{sec:cold-realization} has an
+exact charged core and $f$ bounded below on its compact
+transition. Thus Eq.~\eqref{eq:expansion} gives the matching
+upper bound for both powers. Together with
+Eq.~\eqref{eq:two-costs} and Proposition~\ref{prop:mass-lapse}
+this proves the linear term in Theorem~\ref{thm:main}.
+
+\subsection{Dipole power of the two comparison families}
+\label{sec:dipole-families}
+
+For Reissner--Nordstr\"om and the smoothed family at $\lambda_*$,
+solve the static dipole equation on the limiting geometry
+with primes denoting $d/dr$,
+\[
+ (r^2g_{\rm lim}u')'=2A_{\rm lim}u,\qquad
+ u=r-1\quad(1<r\le2).
+\]
+Set $A_{\rm c}=\lim A_0$ and $B_1=\lim_{r\to\infty}u(r)/r$.
+The Supplemental Material shows that
+\[
+ \mathcal P_{\rm tot}-\mathcal P_0
+ =\frac{41\,\tau^4}{2016(A_{\rm c}B_1)^2}+o(\tau^4).
+\]
+The dipole supplies the leading term, since modes $\ell\ge2$
+contribute $O(\tau^8)$ by Sec.~\ref{sec:angle}. Setting
+$A_{\rm c}=B_1=1$ recovers the Reissner--Nordstr\"om result
+from Eq.~(A.15) of Ref.~\cite{Brown}. For the layer in
+Fig.~\ref{fig:profile} we obtain $B_1\simeq0.99905712$ numerically.
+The layer lowers the linear correction to the spherical power
+but raises the leading dipole coefficient by $3.89\%$, from
+$0.02033730$ to $0.02112799$.

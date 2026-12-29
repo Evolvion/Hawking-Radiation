@@ -1,0 +1,55 @@
+\section{A uniform bound at all temperatures}\label{sec:uniform}
+
+The limiting value in Theorem~\ref{thm:main} is also the global infimum.
+For this conclusion one needs a strict gap on every interval
+bounded away from zero. We outline the argument for the uniform
+estimate~\eqref{eq:all-temperatures} here and give the quantitative
+bounds in the Supplemental Material.
+
+\begin{table}[htbp]
+\caption{\label{tab:temperature}Tests for Eq.~\eqref{eq:all-temperatures}.
+The last row counts the boxes remaining after the Gaussian tests.}
+\begin{ruledtabular}
+\begin{tabular}{cll}
+$\tau$ & Method & Check\\
+\hline
+$[0.65,1]$ & Integrated logarithm & 2 endpoints\\
+$[0.11,0.65]$ & Gaussian average & 43 intervals\\
+$(0,0.11]$ & Gaussian and wall tests & 69 boxes\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+For $\tau\ge0.65$ the sharp logarithmic estimate in
+Proposition~\ref{prop:trace} gives a stronger bound with a
+geometric remainder. With $\mathfrak d\ge0$ as in
+Eq.~\eqref{eq:defect}, a supporting line to the exponential
+below $k=5.2$ and a tail bound above it give
+\begin{equation}\label{eq:hot-improved}
+ \mathcal P_0>1.13+\frac{3.44}{\tau^3}\mathfrak d,
+ \qquad 0.65\le\tau\le1 .
+\end{equation}
+The term independent of $\mathfrak d$ exceeds the largest
+required value, $1.125$, by $0.005$. After clearing the positive
+denominator the remaining inequality is concave in $\tau$, so
+the two endpoints suffice.
+
+For smaller $\tau$ we localize the logarithmic estimate in
+frequency with a Gaussian. The corresponding transmission cost
+is ordered under pointwise changes in the optical speed. Upper
+bounds on the speed from the field equations then reduce the
+comparison to propagation through constant-speed intervals.
+This suffices down to $\tau=0.11$.
+
+Below that point, dips of the speed at specified radii either
+give a sufficient gain by the same comparison or restrict the
+possible locations of the last $g=0.35$ crossing before $R=0.15$
+and the next $g=0.10$ crossing. The remaining boxes in
+Table~\ref{tab:temperature} admit the reflecting-wall estimate
+of Sec.~\ref{sec:exterior} with explicit errors. At the inner
+crossing $a\ge 2.28t$ this gives
+\[
+ \mathcal P_0>1+0.70a\ge1+\frac{0.70(2.28)}{4\pi}\tau>1+\tau/8 .
+\]
+The coefficient $1/8$ is convenient for all three ranges.
+We make no claim of sharpness for this constant.

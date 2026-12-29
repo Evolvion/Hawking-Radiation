@@ -1,0 +1,177 @@
+\subsection{A common second-order wave correction}
+
+Use the coordinate in Eq.~\eqref{eq:mixed-coordinate} and the band $J_t$
+of Eq.~\eqref{eq:row-log}. Set
+\[
+ \begin{gathered}
+ H_c=(1+x)^4-1,\\
+ K_t(k)=\frac12\int_{s_a}^\infty(1-\cos(2ks))(-dH_c),\\
+ F_p(s)=\langle1-\cos(2ks)\rangle .
+ \end{gathered}
+\]
+We allow any decomposition $-dx=h\,ds+d\nu$ with
+$0\le h\le Kt/s^2$ and $d\nu\ge0$. Put
+$\mathcal D=\int_{s_a}^\infty\min(1,s^2)\,d\nu=O(t)$.
+In particular one may take $h=h_*$ from Eq.~\eqref{eq:shift}.
+Equation~\eqref{eq:mass-of-x} implies $0\le K_t(k)\le Kt(1+k^2)$.
+
+\begin{lemma}\label{lem:log-wave}
+Assume Eq.~\eqref{eq:mass-of-x} and the wall estimates in
+Eq.~\eqref{eq:row-log}. Then
+\[
+ \mathcal P_0=\langle N_a\rangle+
+ \frac12\int_{s_a}^\infty F_p(s)(-dH_c)
+ +O(t^2)+o(t^2\Lambda)+o(1)\mathcal D .
+\]
+Suppose in addition that $\mathcal D=O(t^2\Lambda)$ and
+\[
+ \frac{x(s)}t\longrightarrow
+ \xi(s)=\frac{\beta}{A_*(e^{\beta s}-1)},\qquad
+ \frac{N_a(k)-1}t\longrightarrow\pi\mu_* k
+\]
+locally uniformly for $s,k>0$, respectively, and that uniformly on
+$J_t$,
+$m=kt(\Pi+o(1/\Lambda))+O(k^2t^2)$.
+Then the entire remainder equals $t^2\mathcal C_{\rm w}+o(t^2)$.
+The constant depends only on $\rho,\Pi,A_*,\mu_*$ and hence is the
+same for any two such sequences at the same wall.
+\end{lemma}
+
+\begin{proof}
+For the horizon wave put $Z=ir^2\phi_y/(k\phi)$, $J=Z-1$.
+Thus $Z=\phi_s/(ik\phi)$ up to $s=1$ and
+$Z=r^2\phi_s/(ik\phi)$ thereafter. Flux and Eq.~\eqref{eq:wall} give
+\[
+ \begin{gathered}
+ \Re Z=|\phi|^{-2},\qquad \Im m=k^2t^2 N_a,\\
+ \frac D{N_a}=\frac{\Re Z(s_a)}{|1-im Z(s_a)|^2}.
+ \end{gathered}
+\]
+The two singular values in Eq.~\eqref{eq:transfer} lie in $[r^{-2},1]$.
+The row norms squared thus differ from one by $O(x)$ and the row
+inner product is $O(x)$. This gives $|J|\le Kx$.
+Also $\Re(1/Z)=1/(r^4|\phi_y/k|^2)\ge r^{-4}$, so
+$\Re(1/Z-im)\ge\Re(1/Z)$ and
+$D/N_a\le\rho^4$ at every frequency.
+
+\paragraph*{The end nearest the horizon.}
+For $s\ge1$ put $\eta=(r^2-Z)/(r^2+Z)$. Then
+\[
+ \eta_s=(r_s/r)(1-\eta^2)-2ik\eta,\qquad \eta(\infty)=0 .
+\]
+Write $x_1=x(1)=O(t)$ and introduce the integrals
+\[
+ I_j=\int_1^\infty e^{2ik(u-1)}x(u)^j(-dx(u)).
+\]
+Since $|\eta|\le Kx$, integration gives
+$\eta(1)=I_0-I_1+O(t^3)$ uniformly in $k$. Define
+\[
+ P_s=\frac12\int_s^\infty(1-e^{2ik(u-s)})(-dH_c(u)).
+\]
+Expanding $Z(1)=(1+x_1)^2(1-\eta(1))/(1+\eta(1))$ gives
+\[
+ J(1)-P_1=-2x_1^2+8I_1-4x_1I_0+2I_0^2+O(t^3).
+\]
+This is $O(t^2)$. Under the stronger hypotheses its quotient by
+$t^2$ has a common limit for every fixed $k$. Indeed on
+$[b,\infty)$ for any $b>0$, the finite measures $-dx/t$ converge
+weakly to $-d\xi$ by convergence of their tails at every positive
+point and $\xi(\infty)=0$. Thus $I_j/t^{j+1}$ converges to the
+corresponding integral with $\xi$.
+
+\paragraph*{Propagation to the wall.}
+On $s_a\le s\le1$ the equation $J_s=ik(H_c-2J-J^2)$ gives
+\begin{equation}\label{eq:shared-propagation}
+ J(s)=P_s+e^{2ik(1-s)}[J(1)-P_1]
+      +ik\int_s^1 e^{2ik(u-s)}J(u)^2\,du .
+\end{equation}
+This follows by integrating the $H_c$ term by parts. Directly
+from the differential equation with its linear integrating factor,
+$|J(s)|\le K(t+k\int_s^1 x)$ since $H_c+|J|^2\le Kx$.
+Here $x\le\min(\rho,Kt/s^2)$ by Eq.~\eqref{eq:mass-of-x}, so
+$\int_{s_a}^1 x=O(\sqrt t)$. Also
+$x\le Kt/s+z(s)$ with
+$z(s)=\nu([s,\infty))\le\min(x(s),\mathcal D/s^2)$.
+It follows that
+\[
+ \begin{gathered}
+ |J(s_a)|\le K[t+k(t\Lambda+\sqrt{\mathcal D})],\\
+ \int_{s_a}^1\left(\int_s^1 z(u)\,du\right)^2 ds
+ \le4\int_{s_a}^1s^2z(s)^2ds\le K\sqrt t\,\mathcal D .
+ \end{gathered}
+\]
+The middle inequality follows by integration by parts and the Cauchy--Schwarz inequality.
+Consequently
+\[
+ \int_{s_a}^1|J|^2ds\le K(1+k^2)(t^2+\sqrt t\,\mathcal D).
+\]
+Under the stronger hypotheses, Eq.~\eqref{eq:shared-propagation} gives
+for $0<s\le1$ fixed
+\[
+ \frac{J(s)}t\longrightarrow
+ 2\int_s^\infty(1-e^{2ik(u-s)})(-d\xi(u)).
+\]
+This convergence holds in $L^2(0,1)$ for fixed $k$, extending
+$J$ by zero below $s_a$. Indeed the bound on $|J|/t$ is a sum
+of $K(1+k\log(1/s))$ and a term whose squared norm is at most
+$Kk^2t^{-3/2}\mathcal D=o(1)$. Truncation at small $s$ proves
+the assertion. Thus $(J(s_a)-P_{s_a})/t^2$ has a common pointwise
+limit and is bounded by $K(1+k^3)$.
+
+\paragraph*{Phase and denominator.}
+Write $J_a=J(s_a)$. Expanding the denominator
+$1+2\Im(mZ)+|mZ|^2$ on $J_t$ gives
+\begin{align*}
+ D/N_a
+ &=1+\Re[(1+2ik s_a)J_a]-2\Im m-|m|^2+\mathcal R,\\
+ |\mathcal R|
+ &\le K\big[|m-ks_a||J_a|+|m||J_a|^2\\
+ &\qquad{}+(kt)^2|J_a|+(kt)^4\big] .
+\end{align*}
+Here $|m|=O(kt)$, $\Im m=O(k^2t^2)$ and $Z$ is bounded.
+By the estimate for $J_a$ and $2t\sqrt{\mathcal D}\le t^2+\mathcal D$,
+the integrated absolute error against $pN_a$ is
+$o(t^2\Lambda)+o(1)\mathcal D$. Under the stronger hypotheses it is
+$o(t^2)$, since $|J_a|\le Kt(1+k\Lambda)$ and all nonnegative Planck
+moments are finite. The quotient $(-2\Im m-|m|^2)/t^2$ then tends
+to $-k^2(2+\Pi^2)$ with bound $Kk^2$.
+
+The phase factor has a second-order effect even for a fixed wall.
+Exactly,
+\begin{multline*}
+ \Re[(1+2iks_a)P_{s_a}]-K_t(k)\\
+ =-\frac12\Re\Bigg\{[(1+2iks_a)e^{-2iks_a}-1]\\
+ \times\int_{s_a}^\infty e^{2iku}(-dH_c(u))\Bigg\}.
+\end{multline*}
+The right side is $O(k^2t^2)$ and divided by $t^2$ tends to
+$-k^2\Pi^2(\rho^4-1)$, since the total mass $\rho^4-1$ concentrates
+at zero by Eq.~\eqref{eq:mass-of-x}.
+
+In the stronger case $K_t(k)/t$ has the common limit
+$2\int_0^\infty(1-\cos(2ks))(-d\xi(s))$.
+For the part below $\epsilon<1$ use
+$\int_{s_a}^\epsilon s^2(-dH_c)/t\le K(\epsilon+\mathcal D/t)$.
+Thus $(N_a-1)K_t/t^2$ has a common pointwise limit and is dominated
+on $J_t$ by $K(k+k^{-2})(1+k^2)$, integrable against $p$.
+All the other scaled terms with common limits above admit polynomial
+bounds on $J_t$, where $N_a$ is bounded and tends to one.
+Dominated convergence gives the claimed common correction on the
+band. Without the stronger hypotheses, the same estimates and
+Eq.~\eqref{eq:shared-propagation} give the first remainder bound.
+
+\paragraph*{The frequency tails.}
+Above $6\Lambda$, $N_a$ is bounded by the disk estimate, so the discarded
+integral is $o(t^2)$ by $D/N_a\le\rho^4$ and Planck decay.
+Below $K_0\sqrt t$ use $B=h_0/(K_0\sqrt t)$, within the controlled
+speed region in Eq.~\eqref{eq:row-log}. Here $|J_a|=O(t)$ from
+$\int_{s_a}^1x=O(\sqrt t)$. The disk at $B$ gives
+$|m|\le K(ak+z_1^2/k^2)$ with $z_1=a/B^2$. The global bound on
+$D/N_a$ therefore gives
+\[
+ |D/N_a-1|\le K\left(t+\frac{z_1^2}{k^2+z_1^2}\right).
+\]
+The two low-frequency resolvent estimates preceding
+Eq.~\eqref{eq:negligible} bound the integral of $p|D-N_a|$ there by
+$O(t/B^3+z_1/B^2)=o(t^2)$. The contribution of $pK_t$ there
+is $O(t^{5/2})$. This completes both assertions.
+\end{proof}
