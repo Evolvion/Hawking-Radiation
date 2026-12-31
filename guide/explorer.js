@@ -231,3 +231,15 @@
   $('browse').hidden=false;
   search(); navigate(true);
 })();
+
+/* Evolvion guide interface */
+;(() => {
+  if (typeof document === 'undefined' || !document.currentScript || document.getElementById('evg-assets')) return
+  const css = document.createElement('link'), js = document.createElement('script')
+  css.id = 'evg-assets'
+  css.rel = 'stylesheet'
+  css.href = 'guide/evolvion.css?v=f3889b6a3647'
+  js.src = 'guide/evolvion.js?v=f3889b6a3647'
+  document.head.append(css, js)
+})()
+/* End Evolvion guide interface */
